@@ -1,0 +1,39 @@
+# Can Göloğlu (Can Gologlu)
+
+> Machinegod Whisperer, Former Artisanal Developer, and Medical Doctor (M.D., Başkent University) based in Türkiye, working remotely worldwide on agentic systems, local LLM inference, verification harnesses, and zero-bloat web engineering.
+
+## Identity & Contact
+
+- Name: Can Göloğlu (ASCII: Can Gologlu, handle: cango91)
+- Pronunciation hint (English): roughly "Jahn Gyoh-loh-loo"
+- Location: Türkiye (remote worldwide)
+- Languages: English, Turkish
+- Website: https://can.xn--glolu-jua30a.com/ (can.göloğlu.com)
+- Email: can@göloğlu.com (punycode: can@xn--glolu-jua30a.com)
+- GitHub: https://github.com/cango91
+- LinkedIn: https://www.linkedin.com/in/can-gologlu/
+- Resumé (EN, PDF): https://can.xn--glolu-jua30a.com/can-gologlu-resume-en.pdf
+- Resumé (TR, PDF): https://can.xn--glolu-jua30a.com/can-gologlu-resume-tr.pdf
+
+## Background
+
+- **2025-Now (Agentic Orchestration):** Framing engineering problems, building verification harnesses that catch LLM regressions and bluffs, and steering coding agents from user-facing bugs down to systems code across Zig, Rust, Kotlin, Python, TypeScript, and plain HTML/CSS/JS.
+- **2022-2025 (Full-Stack Engineering):** Built production software in Python, TypeScript, C#/.NET, Vue, React, Django, and Postgres. Contributed OpenAI Whisper auto-transcription, OpenAPI v3 specs, CI/CD pipelines, and logging dashboards to Bayanat (SJAC), an open-source war-crimes and human-rights documentation platform.
+- **2015-2021 (Medicine & Clinical AI):** Graduated from Başkent University Faculty of Medicine (M.D.). Worked as a general practitioner, clinical systems designer, and Data Science Team Lead at Acıbadem Technology on AI-assisted ICU software and diabetic retinopathy classifiers.
+
+## Highlighted Work
+
+- [mlx-serve PR #1712](https://github.com/ddalcu/mlx-serve/pull/1712): Dialect-scoped think splitting and atomic token-ID routing (`AtomicStream`) in Zig for Apple Silicon local LLM serving across OpenAI (`/v1/chat`), Anthropic (`/v1/messages`), and Responses (`/v1/responses`) APIs. Verified with 6,377+ tests, 4,910-record tool replay, and live M3 Max 128 GB byte-identical stream/non-stream runs after review cycles with Eyeball-Bot and MLXServe-PRBot.
+- [Detracktor](https://github.com/cango91/Detracktor) ([Google Play](https://play.google.com/store/apps/details?id=com.gologlu.detracktor)): Kotlin Android app that strips tracking parameters from shared URLs on demand, shipped via AI-assisted development.
+- [Bayanat (SJAC)](https://github.com/sjacorg/bayanat): Self-hosted open-source platform for documenting human-rights violations and war crimes (Python, Vue, OpenAI Whisper, OASv3.x, CI/CD, logging).
+- [file-bundle](https://github.com/cango91/file-bundle): Fast Rust CLI utility that bundles multi-file directory trees via glob patterns into a single text payload for LLM context.
+- [Video Summarizer](https://github.com/cango91/video-summary): Local YouTube video summarizer with a Gradio UI and Apple Silicon PyTorch/Transformers backend.
+- [eyeConnect](https://github.com/cango91/eye-connect): Telemedicine app connecting field clinicians with specialists, using encryption at rest and TensorFlow/OpenCV diabetic retinopathy classification.
+- [PresenTly](https://github.com/GA-Oct-hackathon-team-3/backend): 1st-place hackathon winner ("Automate Your Life"), AI birthday gift finder built in 5 days by 6 developers and 4 UX designers (OpenAI API, TypeScript, AWS).
+- [Convault](https://github.com/cango91/convault-backend): End-to-end encrypted real-time chat using Web Crypto API, Socket.io, and a singly-linked-list encrypted metadata design.
+- [Klondike Solitaire](https://cango91.github.io/solitaire/src/index.html) & [email-verify](https://pypi.org/project/email-verify/): Vanilla HTML/CSS/JS Solitaire and an open-source Django package on PyPI.
+
+## Site Architecture Notes
+
+- Built with plain HTML, CSS, and vanilla JavaScript (0 npm packages, single TCP IW10 round-trip < 14.6 kB gzipped).
+- Accessible: semantic landmarks, keyboard navigation, bilingual EN/TR ARIA labels, and on-demand OpenDyslexic reading mode.

@@ -1,0 +1,8 @@
+# Local-only tooling (sync, budget check, resumé build) — not part of the public site
+scripts/
+resumes/
+
+# Misc
+node_modules/
+.DS_Store
+*.log
