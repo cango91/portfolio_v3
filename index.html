@@ -91,7 +91,8 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 .sec-h span{font:600 .76rem/1.2 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
 .grid-2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;align-items:start}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.grid-2>*,.grid-3>*,.pgrid>*,.origin>*,.contact-grid>*{min-width:0}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid-2>*,.grid-3>*,.lab-grid>*,.hgrid>*,.pgrid>*,.origin>*,.contact-grid>*{min-width:0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rad);padding:1.2rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,transform .2s var(--ease)}
 .card:hover{border-color:var(--border-hi)}
 .card h3{margin:0 0 .45rem;font-size:1.06rem;letter-spacing:-.015em}
@@ -120,10 +121,14 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:1rem}
 .pcard{display:flex;flex-direction:column;justify-content:space-between;gap:.85rem}
 .pcard.hide{display:none}
-.pcard .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
 .pcard .plinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem;font:600 .77rem/1 var(--mono);align-items:center}
 .pcard .plinks button{background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .55rem;border-radius:6px;font:inherit;cursor:pointer}
 .pcard .plinks button:hover{border-color:var(--cyan);color:var(--cyan)}
+.horizon{margin-top:1rem;border-style:dashed;border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--border)}
+.hgrid h4{margin:0 0 .25rem;font:700 .84rem/1.3 var(--mono);color:var(--text)}
+.hgrid p{font-size:.86rem}
 .origin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;align-items:start}
 .avatar{width:150px;height:150px;border-radius:20px;object-fit:cover;border:2px solid var(--border-hi);box-shadow:0 0 32px rgba(56,232,212,.16),0 0 18px rgba(255,46,84,.12)}
 .oracle{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px dashed var(--border-hi);background:var(--surface-hi);display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font:500 .81rem/1.45 var(--mono)}
@@ -140,7 +145,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);font:600 .85rem/1 var(--mono)}
 .dlg-b{padding:.75rem;text-align:center}
 .dlg-b img{max-width:100%;max-height:74vh;border-radius:8px;display:block;margin:0 auto}
-@media(max-width:860px){.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:860px){.grid-2,.grid-3,.lab-grid,.hgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}}
 @media(max-width:560px){.origin{grid-template-columns:minmax(0,1fr)}.avatar{width:112px;height:112px}.ico-btn{padding:.38rem .48rem;font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -159,6 +164,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       <a href="#diplomacy" data-i18n="nav_dip">Bot Diplomacy</a>
       <a href="#evolution" data-i18n="nav_evo">Evolution</a>
       <a href="#artifacts" data-i18n="nav_art">Artifacts</a>
+      <a href="#homelab" data-i18n="nav_lab">Home Lab</a>
       <a href="#origin" data-i18n="nav_ori">Origin</a>
       <a href="#ping" data-i18n="nav_ping">Ping</a>
     </nav>
@@ -408,6 +414,71 @@ After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
         </div>
       </article>
     </div>
+  </section>
+
+  <section id="homelab">
+    <div class="sec-h">
+      <h2 data-i18n="lab_h">The Home Lab</h2>
+      <span data-i18n="lab_sub">M3 Max · 128 GB · Offline-First Bench</span>
+    </div>
+    <div class="lab-grid">
+      <article class="card pcard">
+        <div>
+          <div class="top-row"><h3>second_brain</h3><span class="tag" data-i18n="st_live">LIVE</span></div>
+          <p data-i18n="lab_sb">Karpathy-style persistent wiki maintained by local models. Raw sources stay immutable while local pipelines ingest web pages, vision-transcribed PDFs, and Whisper/diarized YouTube frames into a qmd hybrid BM25 + vector + LLM search graph.</p>
+          <div class="tag-row"><span class="tag">Local Bench</span><span class="tag">Whisper · Vision</span><span class="tag">qmd</span></div>
+        </div>
+      </article>
+
+      <article class="card pcard">
+        <div>
+          <div class="top-row"><h3>Arcane Arena</h3><span class="tag a" data-i18n="st_demo">PAUSED · DEMO</span></div>
+          <p data-i18n="lab_game">Fully agentic game-dev attempt: a deterministic pure-Rust sim bridged into Godot 4.7, built through Godot, Aseprite, and ComfyUI MCPs with asset recipe sidecars and local Qwen coding lanes. Playable 2-player duel demo; paused before repo cleanup.</p>
+          <div class="tag-row"><span class="tag">Rust · Godot 4.7</span><span class="tag">Multi-MCP</span><span class="tag a">Private Bench</span></div>
+        </div>
+        <div class="plinks">
+          <button type="button" data-shot="screenshots/arcaneArena.webp" data-title="Arcane Arena" aria-label="Preview Arcane Arena screenshot" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard">
+        <div>
+          <div class="top-row"><h3>audioboard</h3><span class="tag" data-i18n="st_live">LIVE</span></div>
+          <p data-i18n="lab_aud">Single-binary native Rust soundboard (kira + egui) built for running tabletop RPG sessions. Independent music, ambient, and polyphonic SFX buses with choke groups, one-click scenes, hotkeys, and locked Live vs. Prep modes — zero AI required.</p>
+          <div class="tag-row"><span class="tag">Rust · kira · egui</span><span class="tag">TTRPG</span><span class="tag">Personal Tool</span></div>
+        </div>
+      </article>
+
+      <article class="card pcard">
+        <div>
+          <div class="top-row"><h3>local-rsi-lab</h3><span class="tag r" data-i18n="st_seed">SEEDED</span></div>
+          <p data-i18n="lab_rsi">Early harness scaffold for conservative local self-improvement around mlx-serve, OpenCode, and frozen local Qwen models: raw-response capture, control-token forensics, deterministic evals, and a gated candidate ledger. Built; live evolution loops not yet proven.</p>
+          <div class="tag-row"><span class="tag">Python · mlx-serve</span><span class="tag">Eval Harness</span><span class="tag r">Untested</span></div>
+        </div>
+      </article>
+    </div>
+
+    <article class="card horizon">
+      <div class="top-row">
+        <h3 data-i18n="hor_h">Horizon // Outside the Silicon Realm</h3>
+        <span class="tag a" data-i18n="st_hor">AMBITIOUS · UNBUILT</span>
+      </div>
+      <p data-i18n="hor_p">Sitting honestly somewhere between hardware budget, lab-safety reality, and stubborn singularitarian optimism: once local agents can run tight eval loops in code, the obvious next frontier for an M.D. is bringing closed-loop agency back to atoms and cells.</p>
+      <div class="hgrid">
+        <div>
+          <h4 data-i18n="hor_1t">Infinite-axis 3D printing</h4>
+          <p data-i18n="hor_1p">Non-planar fabrication steered by CAD and toolpath agents.</p>
+        </div>
+        <div>
+          <h4 data-i18n="hor_2t">Low-cost DIY cell lab</h4>
+          <p data-i18n="hor_2p">Open-hardware microscopy, sterile bench, and reproducible wetware protocols.</p>
+        </div>
+        <div>
+          <h4 data-i18n="hor_3t">Autonomous experimentation</h4>
+          <p data-i18n="hor_3p">Local vision and sensors closing the hypothesis → run → verify loop on the physical plane.</p>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section id="origin">
