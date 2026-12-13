@@ -203,7 +203,7 @@
       sr_beat: '{n} adımdan {i}. seçildi.',
       oracles: [
         'Tanı: akut React bağımlılık şişkinliği. Reçete: 1 TCP turunda saf HTML.',
-        'Eyeball-Bot M3 Max kurbanı sonrası onayladı. 6.377 testin tamamı sağ çıktı.',
+        'Eyeball-Bot kurban olarak M3 Max istedi, ayinden sonra PR\'ı onayladı. 6.377 testin tamamı sağ çıktı.',
         'Bu portföy render edilirken hiçbir node_modules klasörü zarar görmedi.',
         'Eski zanaatkâr div hizalayıcısı, şimdi 35B parametreli düşünceleri denetliyor.',
         'Taslak LinkedIn gönderisi silindi: "Bouldering minderine düşmek bana tokenizer\'lar hakkında ne öğretti?"',
@@ -218,7 +218,22 @@
 
   let lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
   if (!I18N[lang]) lang = 'en';
+  // Whisper oracle: draw from a shuffled deck (Fisher–Yates) so each visit
+  // starts on a random gag and every unique phrase appears exactly once per
+  // pass, in uniformly random order, with no repeats until the deck is spent.
   let oracleIdx = 0;
+  let oracleDeck = [];
+  function drawOracle(list) {
+    if (!oracleDeck.length) {
+      oracleDeck = list.map((_, i) => i);
+      for (let i = oracleDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [oracleDeck[i], oracleDeck[j]] = [oracleDeck[j], oracleDeck[i]];
+      }
+    }
+    oracleIdx = oracleDeck.pop();
+    return list[oracleIdx];
+  }
   let dysFontLoaded = false;
   const srStatus = $('#sr-status');
 
@@ -484,10 +499,8 @@
 
   // Whisper oracle
   $('#btn-oracle')?.addEventListener('click', () => {
-    const list = I18N[lang].oracles;
-    oracleIdx = (oracleIdx + 1) % list.length;
     const ora = $('#oracle-txt');
-    if (ora) ora.textContent = list[oracleIdx];
+    if (ora) ora.textContent = drawOracle(I18N[lang].oracles);
     const r = $('#btn-oracle').getBoundingClientRect();
     window.__pulseField?.(r.left, r.top);
   });
@@ -518,5 +531,6 @@
     $$('main section[id]').forEach((s) => io.observe(s));
   }
 
+  drawOracle(I18N[lang].oracles);
   applyLang(lang);
 })();
