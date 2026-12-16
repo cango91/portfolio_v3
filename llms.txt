@@ -24,6 +24,7 @@
 ## Highlighted Work
 
 - [mlx-serve PR #1712](https://github.com/ddalcu/mlx-serve/pull/1712): Dialect-scoped think splitting and atomic token-ID routing (`AtomicStream`) in Zig for Apple Silicon local LLM serving across OpenAI (`/v1/chat`), Anthropic (`/v1/messages`), and Responses (`/v1/responses`) APIs. Verified with 6,377+ tests, 4,910-record tool replay, and live M3 Max 128 GB byte-identical stream/non-stream runs after review cycles with Eyeball-Bot and MLXServe-PRBot.
+- [llm-wiki-template](https://github.com/cango91/llm-wiki-template): Model-agnostic scaffold for an LLM-maintained Markdown wiki. Python scripts handle deterministic indexing, deduplication, pre-commit lint, and commits while Rust `llmwiki-tool` guards the link graph.
 - [Detracktor](https://github.com/cango91/Detracktor) ([Google Play](https://play.google.com/store/apps/details?id=com.gologlu.detracktor)): Kotlin Android app that strips tracking parameters from shared URLs on demand, shipped via AI-assisted development.
 - [Bayanat (SJAC)](https://github.com/sjacorg/bayanat): Self-hosted open-source platform for documenting human-rights violations and war crimes (Python, Vue, OpenAI Whisper, OASv3.x, CI/CD, logging).
 - [file-bundle](https://github.com/cango91/file-bundle): Fast Rust CLI utility that bundles multi-file directory trees via glob patterns into a single text payload for LLM context.
@@ -35,11 +36,16 @@
 
 ## Home Lab (M3 Max · 128 GB · Offline-First)
 
-- **second_brain (Live, local bench):** Karpathy-style persistent personal wiki maintained by local models (immutable raw sources, webrip, vision-transcribed PDFs, Whisper/diarized YouTube frame ingest, and `qmd` hybrid BM25 + vector + LLM search).
+- **second_brain (Live, local bench):** Karpathy-style persistent personal wiki maintained by local models (immutable raw sources, webrip, vision-transcribed PDFs, Whisper/diarized YouTube frame ingest, and `qmd` hybrid BM25 + vector + LLM search). Public template: [github.com/cango91/llm-wiki-template](https://github.com/cango91/llm-wiki-template).
 - **Arcane Arena (Paused · Demo, private bench):** Fully agentic game-dev attempt pairing a deterministic pure-Rust simulation with Godot 4.7 via Godot, Aseprite, and ComfyUI MCPs, recipe sidecars, and local Qwen coding lanes. Playable 2-player cavern duel tech demo exists; paused before repo cleanup.
 - **audioboard (Live, personal tool):** Single-binary native Rust soundboard (`kira` + `egui`) for tabletop RPG GMing with independent music/ambient/SFX buses, choke groups, scenes, hotkeys, and locked Live vs. Prep modes.
 - **local-rsi-lab (Seeded, untested):** Early harness scaffold for conservative local self-improvement around `mlx-serve`, OpenCode, and frozen local Qwen models (raw-response capture, control-token forensics, deterministic evals, gated candidate ledger).
 - **Beyond Silicon Horizon (Ambitious · Unbuilt):** Long-horizon physical-plane ambitions combining medical training with local closed-loop agency: infinite-axis 3D printing, a low-cost DIY cell lab, and autonomous home experimentation.
+
+## Lab Notes
+
+- [Lab Notes Index](https://can.xn--glolu-jua30a.com/notes/) (`notes/manifest.json`)
+- [Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It](https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/) ([raw Markdown](https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/index.md)) — 2026-12-16. Empirical failure analysis of running Qwen4-35B-A3B 8-bit on a 707-page local Markdown wiki, the Python + Rust deterministic harness refactor, post-refactor Turkish multimodal stress test (`eao2sNafFoM`), and connections to 2026 research (`arXiv:2605.25480`, `arXiv:2606.14275`, `arXiv:2607.04576`).
 
 ## Site Architecture Notes
 

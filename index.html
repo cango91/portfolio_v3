@@ -126,6 +126,9 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 .pcard .plinks button{background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .55rem;border-radius:6px;font:inherit;cursor:pointer}
 .pcard .plinks button:hover{border-color:var(--cyan);color:var(--cyan)}
 .horizon{margin-top:1rem;border-style:dashed;border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
+.nmini{list-style:none;margin:.85rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--border);display:grid;gap:.5rem}
+.nmini li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.9rem}
+.nmini time{font:600 .73rem/1 var(--mono);color:var(--muted)}
 .hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--border)}
 .hgrid h4{margin:0 0 .25rem;font:700 .84rem/1.3 var(--mono);color:var(--text)}
 .hgrid p{font-size:.86rem}
@@ -165,6 +168,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       <a href="#evolution" data-i18n="nav_evo">Evolution</a>
       <a href="#artifacts" data-i18n="nav_art">Artifacts</a>
       <a href="#homelab" data-i18n="nav_lab">Home Lab</a>
+      <a href="notes/" data-i18n="nav_notes">Notes</a>
       <a href="#origin" data-i18n="nav_ori">Origin</a>
       <a href="#ping" data-i18n="nav_ping">Ping</a>
     </nav>
@@ -297,7 +301,7 @@ After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
       <span data-i18n="art_sub">Recent agent-built ships &amp; pre-AI fossils</span>
     </div>
     <div class="filters" role="group" aria-label="Filter projects" data-i18n-aria="aria_filters">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="f_all">All (9)</button>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="f_all">All (10)</button>
       <button class="chip" type="button" data-filter="ai" aria-pressed="false" data-i18n="f_ai">AI &amp; Agents</button>
       <button class="chip" type="button" data-filter="sys" aria-pressed="false" data-i18n="f_sys">Systems &amp; Privacy</button>
       <button class="chip" type="button" data-filter="health" aria-pressed="false" data-i18n="f_health">Health &amp; Impact</button>
@@ -313,6 +317,18 @@ After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
         <div class="plinks">
           <a href="https://github.com/ddalcu/mlx-serve/pull/1712" target="_blank" rel="noreferrer noopener">PR #1712 ↗</a>
           <a href="https://github.com/cango91/mlx-serve" target="_blank" rel="noreferrer noopener">Fork ↗</a>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="ai sys">
+        <div>
+          <div class="top-row"><h3>llm-wiki-template</h3><span class="tag">2026</span></div>
+          <p data-i18n="p_wiki">Model-agnostic scaffold for an LLM-maintained Markdown wiki: Python handles indexing, deduplication, pre-commit lint, and commits, while Rust llmwiki-tool guards the link graph.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Rust</span><span class="tag a">Harness</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <a href="notes/scaling-local-llm-wiki/" data-i18n="read_note">Lab Note →</a>
         </div>
       </article>
 
@@ -428,6 +444,10 @@ After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
           <p data-i18n="lab_sb">Karpathy-style persistent wiki maintained by local models. Raw sources stay immutable while local pipelines ingest web pages, vision-transcribed PDFs, and Whisper/diarized YouTube frames into a qmd hybrid BM25 + vector + LLM search graph.</p>
           <div class="tag-row"><span class="tag">Local Bench</span><span class="tag">Whisper · Vision</span><span class="tag">qmd</span></div>
         </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener" data-i18n="tpl_link">Public Template ↗</a>
+          <a href="notes/scaling-local-llm-wiki/" data-i18n="read_note">Lab Note →</a>
+        </div>
       </article>
 
       <article class="card pcard">
@@ -457,6 +477,17 @@ After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
         </div>
       </article>
     </div>
+
+    <article class="card" style="margin-top:1rem" id="lab-notes">
+      <div class="top-row">
+        <h3 data-i18n="notes_h">Lab Notes // Field Logs</h3>
+        <a href="notes/" style="font:600 .78rem/1 var(--mono)" data-i18n="notes_all">All notes →</a>
+      </div>
+      <p data-i18n="notes_p">Bench logs and failure autopsies from local models and tools, whether or not they belong to a listed project.</p>
+      <ul class="nmini" id="notes-list">
+        <li><a href="notes/scaling-local-llm-wiki/">Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It</a><time datetime="2026-12-16">2026-12-16</time></li>
+      </ul>
+    </article>
 
     <article class="card horizon">
       <div class="top-row">

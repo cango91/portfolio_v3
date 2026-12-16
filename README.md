@@ -8,7 +8,8 @@ Plain HTML, CSS, and vanilla JavaScript — zero frameworks, zero `node_modules`
 - **Interactive Canvas Neural Field (`js/canvas.js`)**: Deferred, zero-dependency 2D `<canvas>` attention graph with propagating cyan/crimson token pulses, click/pointer prompt ripples, and an understated ECG/entropy telemetry wave. Automatically pauses on hidden tabs and respects `prefers-reduced-motion` and Dyslexia reading mode.
 - **Zero-Bloat Progressive Enhancement (`js/app.js`)**: Bilingual `EN / TR` switching, Dark / Light / Dyslexia accessibility modes (on-demand OpenDyslexic font), interactive `mlx-serve #1712` bot-diplomacy replay, project filters, on-demand lazy screenshot lightbox, and a live `PerformanceNavigationTiming` wire-budget readout.
 - **Accessible**: Semantic landmarks, skip link, keyboard-operable transcript, localized ARIA labels, polite live-region announcements, and focus-managed dialogs.
-- **SEO & agent-friendly**: Canonical URL, Open Graph / Twitter cards, JSON-LD `Person` schema, `sitemap.xml`, and an `llms.txt` summary for LLM crawlers.
+- **Static Lab Notes (`/notes/`)**: Author Markdown notes with YAML frontmatter under `notes-src/*.md` and run `python3 scripts/build-notes.py` (stdlib Python only) to emit `notes/index.html`, standalone `notes/<slug>/index.html` + `index.md` alternates, and `notes/manifest.json` (lazily hydrated on the homepage so `index.html` stays under 14.6 kB IW10 as notes grow).
+- **SEO & agent-friendly**: Canonical URL, Open Graph / Twitter cards, JSON-LD `Person` / `TechArticle` schema, `sitemap.xml`, and an `llms.txt` summary for LLM crawlers.
 
 ## Local Preview
 

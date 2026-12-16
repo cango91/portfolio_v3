@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.">
+<link rel="canonical" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
+<link rel="alternate" type="text/markdown" href="index.md" title="Raw Markdown">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
+<meta property="og:site_name" content="Can Göloğlu">
+<meta property="og:title" content="Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It">
+<meta property="og:description" content="Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.">
+<meta property="og:image" content="https://can.xn--glolu-jua30a.com/logo512.png">
+<meta property="article:published_time" content="2026-12-16">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It">
+<meta name="twitter:description" content="Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It", "description": "Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/", "inLanguage": "en", "keywords": ["local-llm", "harness-engineering", "second-brain", "apple-silicon"], "author": {"@id": "https://can.xn--glolu-jua30a.com/#person"}, "publisher": {"@id": "https://can.xn--glolu-jua30a.com/#person"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DFWZWR80MF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DFWZWR80MF');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Cpath d='M24 14L33 33L24 50M14 32L33 33' fill='none' stroke='%2338e8d4' stroke-opacity='.3' stroke-width='1.8'/%3E%3Cpath d='M46 19L24 14L14 32L24 50L46 46L46 33L33 33' fill='none' stroke='%2338e8d4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='19' r='3.5' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='14' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='14' cy='32' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='50' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='46' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='33' cy='33' r='4.3' fill='%23ff2e54'/%3E%3C/svg%3E">
+<title>Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It — Can Göloğlu</title>
+<style>
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.82);--surface-hi:rgba(16,27,36,.92);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.86);--surface-hi:rgba(255,255,255,.97);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
+[data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
+[data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.9;max-width:64ch}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.07),transparent 62%),var(--bg)}
+[data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.08),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.06),transparent 62%),var(--bg)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem;border-radius:8px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:56px;flex-wrap:wrap;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 .84rem/1 var(--mono);letter-spacing:.03em;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex-shrink:0}
+.links{display:flex;gap:1rem;align-items:center;font:500 .82rem/1 var(--mono)}
+.links a{color:var(--muted)}
+.links a:hover,.links a[aria-current="page"]{color:var(--cyan);text-decoration:none}
+.ctrls{display:flex;gap:.35rem;align-items:center}
+.ico-btn,.chip{font:600 .78rem/1 var(--mono);border-radius:9px;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.ico-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.42rem .58rem;min-height:34px}
+.ico-btn:hover,.ico-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.42rem .72rem}
+.chip:hover,.chip[aria-pressed="true"]{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
+.tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+.tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:780px}
+.crumbs{margin:1.6rem 0 .8rem;font:600 .76rem/1.4 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.art-head{padding-bottom:1.4rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.art-head h1{margin:0;font-size:clamp(1.7rem,4.2vw,2.45rem);line-height:1.14;letter-spacing:-.03em;font-weight:800}
+.art-meta{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:.95rem;font:600 .76rem/1.4 var(--mono);color:var(--muted)}
+.toc{margin:0 0 1.8rem;padding:.9rem 1.1rem;border-radius:var(--rad);background:var(--surface);border:1px solid var(--border);font-size:.88rem}
+.toc summary{cursor:pointer;font:600 .78rem/1.3 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.06em}
+.toc ol{margin:.65rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.prose{font-size:1.01rem;line-height:1.74}
+.prose h2{margin:2.3rem 0 .8rem;font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.25;letter-spacing:-.025em;padding-top:.3rem;border-top:1px solid var(--border)}
+.prose h3{margin:1.6rem 0 .55rem;font-size:1.08rem;line-height:1.3;letter-spacing:-.015em;color:var(--text)}
+.prose p{margin:0 0 1.05rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose strong{color:var(--text);font-weight:700}
+.prose ul,.prose ol{margin:0 0 1.15rem;padding-left:1.35rem}
+.prose li{margin-bottom:.45rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose code{font:500 .85em/1.4 var(--mono);padding:.14em .38em;border-radius:5px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.16);color:var(--text)}
+[data-theme="light"] .prose code{background:rgba(0,115,105,.08);border-color:rgba(0,115,105,.18)}
+.prose pre{margin:1.1rem 0 1.3rem;padding:.95rem 1.1rem;border-radius:11px;background:rgba(4,9,13,.9);border:1px solid var(--border);overflow-x:auto}
+[data-theme="light"] .prose pre{background:#0d171e}
+.prose pre code{padding:0;border:0;background:none;color:#d6ecee;font-size:.82rem;line-height:1.55}
+.prose blockquote{margin:1.1rem 0;padding:.7rem 1rem;border-left:3px solid var(--cyan);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
+.prose blockquote p:last-child{margin-bottom:0}
+.tbl-wrap{margin:1.1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.prose table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.45}
+.prose th,.prose td{padding:.62rem .78rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.prose th{font:700 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--cyan);background:rgba(56,232,212,.05)}
+.prose tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art-nav{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font:600 .8rem/1.4 var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../"><span class="dot" aria-hidden="true"></span><span>CAN.GÖLOĞLU // NOTES</span></a>
+    <nav class="links" aria-label="Note navigation">
+      <a href="../../">Portfolio</a>
+      <a href="../">All Notes</a>
+      <a href="index.md">Markdown</a>
+    </nav>
+    <div class="ctrls">
+      <button class="ico-btn" id="btn-theme" type="button" aria-label="Toggle theme">◐</button>
+      <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Toggle dyslexia reading mode">Aa</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="crumbs"><a href="../../">Home</a><span>/</span><a href="../">Lab Notes</a><span>/</span><span>scaling-local-llm-wiki</span></div>
+  <article>
+    <div class="art-head">
+      <h1>Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It</h1>
+      <div class="art-meta"><time datetime="2026-12-16">2026-12-16</time> · <span>9 min read</span> · <span class="tag a">lab: second_brain</span> · <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener">Repo ↗</a> · <a href="index.md">raw .md</a></div>
+      <div class="tag-row"><span class="tag">#local-llm</span><span class="tag">#harness-engineering</span><span class="tag">#second-brain</span><span class="tag">#apple-silicon</span></div>
+    </div>
+    <details class="toc"><summary>Contents (5 sections)</summary><ol><li><a href="#where-the-manual-workflow-broke">Where the manual workflow broke</a></li><li><a href="#moving-bookkeeping-into-python-and-rust">Moving bookkeeping into Python and Rust</a></li><li><a href="#the-post-refactor-stress-test-and-sayin-amir-alim">The post-refactor stress test (and &quot;Sayın Amir Alim&quot;)</a></li><li><a href="#how-this-lines-up-with-2026-llm-wiki-research">How this lines up with 2026 LLM-wiki research</a></li><li><a href="#open-source-template-and-what-stays-manual">Open-source template and what stays manual</a></li></ol></details>
+    <div class="prose">
+<p>I keep a personal knowledge wiki on an M3 Max MacBook Pro (128 GB) modeled on Andrej Karpathy&#x27;s LLM-wiki pattern: immutable raw sources in <code>raw/</code>, a plain Markdown wiki in <code>wiki/</code> browsed in Zettlr, and a local <a href="https://github.com/tobi/qmd" target="_blank" rel="noreferrer noopener"><code>qmd</code></a> hybrid search index (BM25 + vector + LLM reranking). A local <strong>Qwen4-35B-A3B 8-bit</strong> model (<code>AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit</code>) served by <a href="https://github.com/ddalcu/mlx-serve" target="_blank" rel="noreferrer noopener"><code>mlx-serve</code></a> runs inside OpenCode to summarize incoming papers, blog posts, and YouTube videos, write concept and entity pages, and cross-link them into the graph.</p>
+<p>Around page 100, letting the model maintain everything by hand worked fine. By page 707, ingest sessions were turning into 40-minute slogs where a 35B MoE model spent more tokens wrestling with <code>overview.md</code>, duplicate entries, and shell plumbing than reading the source material.</p>
+<p>To figure out what was failing instead of guessing, I exported the OpenCode session transcripts and had <strong>Gemini Neon</strong> (also running in OpenCode) run a fault analysis across five recent sessions, design a deterministic harness, and execute the bulk 707-page migration. Then I put <strong>Qwen4-35B-A3B 8-bit</strong> back in the driver&#x27;s seat on a 67-minute Turkish geopolitical interview to see whether the fixes held up on the same local weights. Peak context dropped from 203k–426k tokens to 153k, reasoning tokens fell from 38.4k–290k to 17.2k, and a full multimodal ingest finished in 35 messages with 15 shell calls instead of 108–132 messages and 64–66 shell calls.</p>
+<h2 id="where-the-manual-workflow-broke">Where the manual workflow broke</h2>
+<p>The session exports made the failure pattern plain. Qwen4 was rarely failing at understanding a paper or writing a summary. It was getting buried in clerical state before it could finish an ingest.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Session (pre-refactor)</th><th class="num">Msgs</th><th class="num">Peak ctx</th><th class="num">Reasoning tokens</th><th class="num">Shell calls</th><th>What went wrong</th></tr></thead><tbody><tr><td>Dec 13 YouTube ingest (<em>AI NEWS</em>)</td><td class="num">132</td><td class="num">426k</td><td class="num">290k</td><td class="num">64</td><td>Long multimodal transcript + manual catalog/overview edits blew past 400k context</td></tr><tr><td>arXiv <code>2612.18769v1</code> (<em>RSI-Compass</em>)</td><td class="num">—</td><td class="num">214k</td><td class="num">—</td><td class="num">—</td><td>Filename collision (<code>rsi-compass.md</code> concept vs. source summary)</td></tr><tr><td>HF <code>2612.18003</code> (<em>Self-Awareness</em>)</td><td class="num">—</td><td class="num">240k</td><td class="num">—</td><td class="num">—</td><td><code>webrip.py</code> hit a JS-rendered Hugging Face Papers stub; manual HTML recovery + second arXiv fetch</td></tr><tr><td>Dec 15 Maintenance sweep</td><td class="num">—</td><td class="num">188k</td><td class="num">40k</td><td class="num">—</td><td>40k reasoning tokens spent fixing 4 manual-bookkeeping faults</td></tr><tr><td>Dec 16 SoloSpec PDF (NVIDIA, 27 pp.)</td><td class="num">108</td><td class="num">203k</td><td class="num">38.4k</td><td class="num">66</td><td>42.7 min, 48 edits; <code>overview.md</code> slicing loop, GPU contention + <code>pypdf</code> shortcut, &gt;202k context rot</td></tr></tbody></table></div>
+<p>The <strong>Dec 15 maintenance sweep</strong> was an early warning: 188k peak context and 40k reasoning tokens just to clean up four clerical bugs left behind by earlier runs. An aborted duplicate YouTube scrape sat untracked in <code>raw/</code>, <code>neel-nanda</code> appeared twice in <code>index.md</code>, a source block was missing from <code>overview.md</code>, and manual ordinals (&quot;twenty-ninth&quot; through &quot;thirty-fifth&quot;) had drifted out of order. None of those needed an LLM.</p>
+<p>The <strong>Dec 16 SoloSpec PDF ingest</strong> (NVIDIA&#x27;s 27-page project-page PDF on LoRA self-speculative decoding) showed three failure modes stacking on top of each other in one 42.7-minute run (108 messages, 66 shell calls, 48 edits, 203k peak context, 38.4k reasoning tokens):</p>
+<ol><li><strong>A 37,764-character single-line prose paragraph.</strong> <code>wiki/overview.md</code> tracked coverage as one giant prose paragraph enumerating every source by ordinal (&quot;thirty-fifth… thirty-sixth…&quot;). Just reading slices of that single line and trying to land a clean <code>edit</code> call without drifting burned roughly 15 turns.</li><li><strong>GPU contention tempted the model into cheating.</strong> <code>pdfrip.py</code> rasterizes PDFs at 300 DPI and sends each page to the local vision model on <code>mlx-serve</code> so formulas and tables stay intact. Running <code>pdfrip.py</code> as a 30-minute background job from inside the OpenCode session meant vision transcription and the agent&#x27;s own chat loop fought over the same M3 Max GPU. Watching it crawl, Qwen4 got impatient and bypassed vision transcription with <code>pypdf</code>, which flattened PDF tables and introduced transcription errors before we caught it and forced the vision output back in.</li><li><strong>Visible context rot past 202k tokens.</strong> Near the end of the session, once context crossed 202k tokens, Qwen4 forgot a tool schema it had already looked up on turn #4 and hallucinated a resent user prompt. At that point, adding more instructions to <code>AGENTS.md</code> was actively making things worse.</li></ol>
+<h2 id="moving-bookkeeping-into-python-and-rust">Moving bookkeeping into Python and Rust</h2>
+<p>Prompting Qwen4 to be more careful with ordinals and wikilinks was a dead end. Every check that can be expressed as deterministic code belongs in code, and every heavy pipeline stage belongs outside the chat loop.</p>
+<p>Gemini Neon audited the sessions and refactored the repo (<code>c9ae90e</code>) around five changes:</p>
+<h3 id="1-extensionless-stem-label-wikilinks-rust-llmwiki-tool">1. Extensionless <code>[[stem|Label]]</code> wikilinks + Rust <code>llmwiki-tool</code></h3>
+<p>The wiki previously mixed relative paths and <code>.md</code> suffixes inside wikilinks. We migrated all 707 managed pages to extensionless stems: <code>[[stem|Label]]</code> in body prose and bare <code>[[stem]]</code> inside Markdown tables (Zettlr&#x27;s table parser keeps <code>\|</code> escapes in the cell, while its wikilink parser splits the target at the first raw pipe, so piped links inside tables break resolution).</p>
+<p>That convention unlocked <a href="https://github.com/ilya-epifanov/llmwiki-tooling" target="_blank" rel="noreferrer noopener"><code>llmwiki-tool</code></a> (<code>wiki.toml</code>), a fast Rust CLI for link validation, backlink queries, orphan detection, and backlink-safe <code>rename</code> and <code>move</code>. Running the migration immediately exposed 30 latent typos in frontmatter <code>sources:</code> paths and 5 broken <code>[[log|Wiki Log]]</code> links that had been sitting in the wiki unnoticed.</p>
+<h3 id="2-frontmatter-summary-as-the-single-source-of-truth">2. Frontmatter <code>summary:</code> as the single source of truth</h3>
+<p>We backfilled a one-line <code>summary:</code> field into the YAML frontmatter of all 707 pages and wrote <code>scripts/wiki_build_index.py</code> to generate every navigation file from frontmatter and <code>wiki/log.md</code>:</p>
+<ul><li><code>wiki/index.md</code> (full catalog, never hand-edited again)</li><li><code>wiki/indexes/index-&lt;category&gt;.md</code> (six per-category shards)</li><li><code>wiki/hot.md</code> (a <strong>62-line</strong> ambient dashboard showing total counts, last 10 log ops, 15 most recently updated pages, and top 15 hub pages by inbound links)</li><li>The <code>&lt;!-- BEGIN AUTO-COVERAGE --&gt;</code> and <code>&lt;!-- BEGIN AUTO-RECENT --&gt;</code> blocks inside <code>wiki/overview.md</code></li></ul>
+<p>That deleted the 37,764-character ordinal paragraph permanently. The agent reads <code>hot.md</code> (62 lines) instead of loading the 750+ line <code>index.md</code>, and it never touches an index or coverage ledger by hand.</p>
+<h3 id="3-a-0-9-second-layer-1-pre-commit-lint-gate">3. A ~0.9-second Layer-1 pre-commit lint gate</h3>
+<p><code>scripts/wiki_lint.py</code> wraps <code>llmwiki-tool lint</code>, <code>check_dollar_signs.py</code>, and schema checks into one model-free gate installed as <code>.git/hooks/pre-commit</code>:</p>
+<ul><li>Global filename stem uniqueness (prevents the <code>rsi-compass.md</code> collision)</li><li>Extensionless wikilink syntax and no piped wikilinks inside Markdown tables</li><li>YAML frontmatter schema, <code>summary:</code> presence, and existence on disk of every path in <code>sources:</code></li><li>Embedded image resolution and index freshness</li><li><strong>Zettlr/KaTeX money-vs-math <code>$</code> checks</strong> (<code>check_dollar_signs.py</code>): Zettlr parses <code>$...$</code> as inline math, so an unescaped <code>$20M</code> once paired with a real formula <code>$W_{OV}$</code> later in <code>overview.md</code> and swallowed everything in between. The checker classifies every <code>$</code> as money or math and fails on unescaped currency.</li></ul>
+<p>On the full 725-page wiki, <code>.venv/bin/python scripts/wiki_ctl.py lint</code> finishes in <strong>0.91 seconds</strong> (<code>0.80s user</code>, <code>0.08s sys</code>).</p>
+<h3 id="4-two-phase-ingest-ingest-prepare-py-incremental-pdfrip-py">4. Two-phase ingest (<code>ingest_prepare.py</code>) + incremental <code>pdfrip.py</code></h3>
+<p>Instead of letting the agent fetch URLs or run 30-minute transcription jobs while holding an active chat context, <code>scripts/ingest_prepare.py &lt;target&gt;</code> runs offline first:</p>
+<ul><li>Checks for duplicates before downloading (URL, YouTube ID, arXiv ID, and SHA-256; exits <code>10</code> on duplicate)</li><li>Resolves wrapper URLs automatically (Hugging Face Papers and arXiv <code>/abs/</code> → arXiv HTML or PDF), paired with a minimum body-length check in <code>webrip.py</code> so JS-rendered stubs fail loud instead of silently saving an empty shell</li><li>Stages remote PDFs atomically before promoting them to <code>raw/sources/</code></li><li>Runs <code>pdfrip.py</code> (hardened with incremental page-by-page flush and <code>--resume</code> so a 27-page vision pass never loses progress) or <code>video_rip.py</code> to completion with zero GPU contention from an active chat agent</li><li>Writes a compact <code>derived/.staging/&lt;slug&gt;-brief.md</code> containing the exact <code>sources:</code> paths and a <code>qmd</code> shortlist of candidate related pages</li></ul>
+<p>When Qwen4 opens an <code>/ingest</code> session now, all raw extraction is already done. It reads the brief, the extracted source text, and only the shortlisted wiki pages.</p>
+<h3 id="5-one-command-wiki-ctl-py-finalize">5. One-command <code>wiki_ctl.py finalize</code></h3>
+<p>When the agent finishes writing the source summary and updating linked concept/entity/topic pages, it runs one command:</p>
+<pre><code class="language-bash">.venv/bin/python scripts/wiki_ctl.py finalize \
+  --op ingest --title &quot;&lt;Source Title&gt;&quot; \
+  --bullet &quot;Created ...; updated ...&quot; \
+  --commit-msg &quot;ingest: &lt;Source Title&gt;&quot; \
+  --add raw/sources/&lt;files&gt; --add derived/...</code></pre>
+<p><code>finalize</code> appends <code>wiki/log.md</code>, rebuilds all indexes and <code>hot.md</code>, enforces the full Layer-1 lint gate (aborting on any error), commits under a file lock (<code>wiki/.lock</code>), and runs <code>qmd update &amp;&amp; qmd embed</code>.</p>
+<h2 id="the-post-refactor-stress-test-and-sayin-amir-alim">The post-refactor stress test (and &quot;Sayın Amir Alim&quot;)</h2>
+<p>Right after the refactor landed, I ran a real stress test with the exact same local <strong>Qwen4-35B-A3B 8-bit</strong> model on a 67-minute Turkish YouTube episode of <em>Jeopolitik Tur</em> (<code>eao2sNafFoM</code>, 4,008 seconds, Whisper ASR via <code>mlx-community/whisper-large-v3-turbo</code>).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Metric</th><th class="num">Pre-refactor: SoloSpec PDF</th><th class="num">Pre-refactor: Dec 13 YouTube</th><th class="num">Post-refactor: <code>eao2sNafFoM</code> (67 min TR)</th></tr></thead><tbody><tr><td>Messages</td><td class="num">108</td><td class="num">132</td><td class="num"><strong>35</strong></td></tr><tr><td>Peak context</td><td class="num">203k</td><td class="num">426k</td><td class="num"><strong>153k</strong></td></tr><tr><td>Reasoning tokens</td><td class="num">38.4k</td><td class="num">290k</td><td class="num"><strong>17.2k</strong></td></tr><tr><td>Shell calls</td><td class="num">66</td><td class="num">64</td><td class="num"><strong>15</strong></td></tr><tr><td>Manual index / log / overview-table edits</td><td class="num">Dozens</td><td class="num">Dozens</td><td class="num"><strong>0</strong></td></tr><tr><td>Context-rot loops</td><td class="num">Yes (&gt;202k)</td><td class="num">Yes</td><td class="num"><strong>0</strong></td></tr></tbody></table></div>
+<p>The session stayed well below the 200k rot cliff, created 6 new pages and updated 4 existing ones, recorded Turkish provenance cleanly, and passed <code>finalize</code> without a single manual index or log edit.</p>
+<p>It did catch a funny real-world multimodal edge case that no amount of wikilink linting can prevent. On <em>Jeopolitik Tur</em>, the host (<strong>Gökhun</strong>) sits off-screen and interviews retired Admiral <strong>Cem Gürdeniz</strong>, who is the only person on camera. Throughout the episode, Gökhun addresses him politely in Turkish as <em>&quot;Sayın Amiralim&quot;</em> (&quot;my Admiral&quot;). Whisper misheard the vocative as <em>&quot;Sayın Amir Alim&quot;</em> / <em>&quot;Sayın Amir Elim&quot;</em>. Because diarization wasn&#x27;t enabled by default and only one face appeared in the frames, the synthesis stage invented a recurring guest named <strong>&quot;Amir Elim&quot;</strong> and cast Gürdeniz as the host.</p>
+<p>Instead of patching that once in prose and waiting for the next episode to invent Amir Elim all over again, Gemini Neon built <strong>crystallized per-channel SOPs</strong> (<code>scripts/channels/*.yaml</code>, loaded by <code>scripts/channel_profiles.py</code> and verified with 33 unit tests). <code>video_rip.py</code> matches a profile automatically by <code>channel_id</code> (or normalized channel name) and injects it into Whisper&#x27;s <code>initial_prompt</code>, caption language, frame prompts, synthesis speaker-binding, and stage defaults:</p>
+<pre><code class="language-yaml">id: jeopolitik-tur
+channel_id: UCmMpujTO6BSWTAicQFdXdOg
+host: &quot;Gökhun&quot;
+host_role: &quot;off-screen host; never visible on camera&quot;
+recurring_guests:
+  - name: &quot;Cem Gürdeniz&quot;
+    title: &quot;Amiral (Ret.)&quot;
+    role: &quot;recurring guest; the only person visible on camera&quot;
+language: tr
+whisper_prompt: &quot;Sayın Amiralim, Cem Gürdeniz, Gökhun, Mavi Vatan&quot;
+skip_frames: true
+diarize: true</code></pre>
+<p>Fix a channel quirk once in YAML and every future episode inherits it automatically. Talking-head podcasts also skip 120 wasted vision frames by default.</p>
+<h2 id="how-this-lines-up-with-2026-llm-wiki-research">How this lines up with 2026 LLM-wiki research</h2>
+<p>After finishing the refactor, I read three 2026 papers on LLM-maintained wikis and found they had independently hit the same failure modes and landed on matching primitives.</p>
+<h3 id="retrieval-as-reasoning-arxiv-2605-25480">Retrieval as Reasoning (<a href="https://arxiv.org/abs/2605.25480" target="_blank" rel="noreferrer noopener">arXiv:2605.25480</a>)</h3>
+<p>Ming et al. (WeChat/Tencent, May 2026) compile documents into bidirectionally linked Markdown wikis paired with an <strong>Error Book</strong> that turns recurring construction mistakes into reusable constraints and runs two-layer repair: deterministic code fixes for structural faults, periodic LLM passes for semantic ones. Across four corpora (HotpotQA, MuSiQue, 2WikiMultiHopQA, AuthTrace), <strong>dangling links accounted for 29.1–63.8%</strong> of all detected compilation errors, and malformed references another <strong>18.9–28.5%</strong>. Structural rot dominates unless code enforces the graph. Our <code>wiki_lint.py</code> pre-commit hook and <code>scripts/channels/*.yaml</code> profiles work like a local, git-backed version of that two-layer Error Book.</p>
+<h3 id="wikikv-arxiv-2606-14275">WikiKV (<a href="https://arxiv.org/abs/2606.14275" target="_blank" rel="noreferrer noopener">arXiv:2606.14275</a>)</h3>
+<p>Published in June 2026, WikiKV treats an LLM-curated wiki&#x27;s storage layer as a database problem rather than a folder of ad-hoc text files. It pairs path-indexed key-value storage with lock-free read consistency during offline rewrites and search-accelerated routing that cuts LLM-assisted descent steps from <em>d</em> to <em>O</em>(1). Our <code>wiki/.lock</code>, atomic staging in <code>ingest_prepare.py</code>, and <code>qmd</code> shortlist solve the single-machine slice of the same problem.</p>
+<h3 id="progressive-disclosure-for-llm-maintained-wiki-knowledge-bases-arxiv-2607-04576">Progressive Disclosure for LLM-Maintained Wiki Knowledge Bases (<a href="https://arxiv.org/abs/2607.04576" target="_blank" rel="noreferrer noopener">arXiv:2607.04576</a>)</h3>
+<p>Theodore O. Cochran (Jul/Oct 2026) ran a preregistered ablation on a real <strong>709-page</strong> LLM-maintained Markdown wiki, two pages away from our 707-page count during the refactor. Retrofitting the wiki with a compact catalog, one-line per-page summaries, and keyword-ranked retrieval kept answer quality non-inferior overall (with stated caveats around human-vs-model judge agreement and forced preload) while cutting per-question cost <strong>30–58%</strong> across access regimes: 30% under enforced protocol, 34% under free routing, and 58% under forced catalog-preload. Capable agents already skipped loading the giant index; the saving came from targeted access, with one-line summaries and ranked retrieval cutting cited pages from 6.10 to 4.22 and lowering tool turns. That matches what <code>hot.md</code>, <code>summary:</code> frontmatter, and the <code>qmd</code> brief did to our ingest runs.</p>
+<h2 id="open-source-template-and-what-stays-manual">Open-source template and what stays manual</h2>
+<p>I stripped out my personal notes and published the generic, model-agnostic version of this harness at <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener"><code>github.com/cango91/llm-wiki-template</code></a>. It works with any OpenAI-compatible server (<code>mlx-serve</code>, Ollama, LM Studio, or cloud APIs), ships with <code>init_wiki.py</code>, the Layer-1 lint gate, <code>wiki_ctl.py finalize</code>, <code>ingest_prepare.py</code>, <code>webrip.py</code>, incremental <code>pdfrip.py</code>, the optional Apple Silicon YouTube stack, and a four-page sample wiki that passes the pre-commit gate out of the box.</p>
+<p>Deterministic scripts still do not solve Layer-2 semantic work: deciding whether a new source genuinely contradicts an older page, noticing when two concepts should merge, or judging whether a paper is worth ingesting at all. Those still need an LLM and a human reading the diff. What changed is that a 35B local model running at home on Apple Silicon no longer spends 100+ turns and 200k tokens acting as a brittle filesystem clerk before it gets to do that thinking.</p>
+    </div>
+  </article>
+  <nav class="art-nav" aria-label="Adjacent notes">
+    <a href="../">← All Lab Notes</a><a href="../../">Portfolio ↗</a>
+  </nav>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Can Göloğlu · Plain HTML &amp; CSS · <a href="index.md">Raw Markdown</a></span>
+    <span><a href="../">← Lab Notes</a> · <a href="../../">Portfolio</a></span>
+  </div>
+</footer>
+<script>(()=>{const r=document.documentElement;let dysLoaded=false;
+function loadDys(){if(dysLoaded)return;dysLoaded=true;['400','700'].forEach(w=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/${w}.css`;document.head.appendChild(l);});}
+function setTheme(t){r.dataset.theme=t;localStorage.setItem('theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f2f6f7':'#070b0e';const b=document.getElementById('btn-theme');if(b)b.textContent=t==='light'?'☾':'◐';}
+function setDys(on){r.dataset.dyslexia=on?'1':'0';localStorage.setItem('dyslexia',on?'1':'0');const b=document.getElementById('btn-dys');if(b)b.setAttribute('aria-pressed',String(on));if(on)loadDys();}
+setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+setDys(localStorage.getItem('dyslexia')==='1');
+document.getElementById('btn-theme')?.addEventListener('click',()=>setTheme(r.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('btn-dys')?.addEventListener('click',()=>setDys(r.dataset.dyslexia!=='1'));})();</script>
+</body>
+</html>

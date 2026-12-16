@@ -7,6 +7,7 @@
       nav_evo: 'Evolution',
       nav_art: 'Artifacts',
       nav_lab: 'Home Lab',
+      nav_notes: 'Notes',
       nav_ori: 'Origin',
       nav_ping: 'Ping',
       btn_pulse: '⚡ Pulse',
@@ -45,13 +46,16 @@
       e3_p: 'I barely type syntax by hand anymore. Most of the work goes into framing the problem and writing verification harnesses that catch a model the second it starts confidently bluffing, so I can steer agents from a user bug straight down into Zig, Rust, Kotlin, Python, or plain web code.',
       art_h: 'Selected Artifacts',
       art_sub: 'Recent agent-built ships & pre-AI fossils',
-      f_all: 'All (9)',
+      f_all: 'All (10)',
       f_ai: 'AI & Agents',
       f_sys: 'Systems & Privacy',
       f_health: 'Health & Impact',
       f_craft: 'Artisanal Era',
       preview: 'Preview',
       p_mlx: 'Dialect-scoped think splitting and atomic token-ID routing (AtomicStream) in Zig across OpenAI, Anthropic, and Responses streaming APIs for Apple Silicon.',
+      p_wiki: 'Model-agnostic scaffold for an LLM-maintained Markdown wiki: Python handles indexing, deduplication, pre-commit lint, and commits, while Rust llmwiki-tool guards the link graph.',
+      read_note: 'Lab Note →',
+      tpl_link: 'Public Template ↗',
       p_det: 'Android app that strips tracking junk off URLs before you share them, because nobody needs a 400-character link to view a video of talking cats. Shipped to Google Play with AI-assisted coding.',
       p_bay: 'Self-hosted open-source platform for documenting human-rights violations and war crimes. I built OpenAI Whisper auto-transcription, OASv3.x API docs, CI/CD, and logging dashboards.',
       p_fb: "Fast Rust CLI that globs a directory tree into one text payload so you can dump a repo's context into an LLM without twenty copy-pastes.",
@@ -70,6 +74,9 @@
       lab_game: 'Fully agentic game-dev attempt: a deterministic pure-Rust sim bridged into Godot 4.7, built through Godot, Aseprite, and ComfyUI MCPs with asset recipe sidecars and local Qwen coding lanes. Playable 2-player duel demo; paused before repo cleanup.',
       lab_aud: 'Single-binary native Rust soundboard (kira + egui) built for running tabletop RPG sessions. Independent music, ambient, and polyphonic SFX buses with choke groups, one-click scenes, hotkeys, and locked Live vs. Prep modes — zero AI required.',
       lab_rsi: 'Early harness scaffold for conservative local self-improvement around mlx-serve, OpenCode, and frozen local Qwen models: raw-response capture, control-token forensics, deterministic evals, and a gated candidate ledger. Built; live evolution loops not yet proven.',
+      notes_h: 'Lab Notes // Field Logs',
+      notes_all: 'All notes →',
+      notes_p: 'Bench logs and failure autopsies from local models and tools, whether or not they belong to a listed project.',
       hor_h: 'Horizon // Outside the Silicon Realm',
       hor_p: 'Sitting honestly somewhere between hardware budget, lab-safety reality, and stubborn singularitarian optimism: once local agents can run tight eval loops in code, the obvious next frontier for an M.D. is bringing closed-loop agency back to atoms and cells.',
       hor_1t: 'Infinite-axis 3D printing',
@@ -131,6 +138,7 @@
       nav_evo: 'Evrim',
       nav_art: 'Üretimler',
       nav_lab: 'Ev Labı',
+      nav_notes: 'Notlar',
       nav_ori: 'Hikâye',
       nav_ping: 'İletişim',
       btn_pulse: '⚡ Nabız',
@@ -169,13 +177,16 @@
       e3_p: "Artık neredeyse hiç elle sözdizimi yazmıyorum. İşin çoğu problemi doğru kurmak ve model kendinden emin şekilde blöf yapmaya başladığı anda onu yakalayacak doğrulama testleri yazmak; böylece kullanıcı hatasından sistem koduna kadar ajanları yönlendirip Zig, Rust, Kotlin, Python ve saf web'de ürün çıkarıyorum.",
       art_h: 'Seçilmiş Üretimler',
       art_sub: 'Güncel ajan işleri & YZ öncesi fosiller',
-      f_all: 'Tümü (9)',
+      f_all: 'Tümü (10)',
       f_ai: 'YZ & Ajanlar',
       f_sys: 'Sistem & Gizlilik',
       f_health: 'Sağlık & Etki',
       f_craft: 'Zanaat Dönemi',
       preview: 'Önizle',
       p_mlx: "Apple Silicon için Zig tabanlı mlx-serve'de diyalekt bazlı düşünme ayrımı ve atomik token-ID yönlendirmesi (AtomicStream).",
+      p_wiki: "LLM'lerin bakımını yaptığı Markdown wiki'ler için modelden bağımsız şablon: indeksleme, tekrar engelleme, pre-commit kontrolü ve commit işlerini Python yürütür; bağlantı grafını Rust llmwiki-tool korur.",
+      read_note: 'Lab Notu →',
+      tpl_link: 'Açık Şablon ↗',
       p_det: "Paylaşmadan önce URL'lerdeki takip çöplerini tek dokunuşla temizleyen Android uygulaması. YZ destekli geliştirilip Google Play'de yayınlandı.",
       p_bay: 'İnsan hakları ihlallerini ve savaş suçlarını belgeleyen açık kaynak platform. OpenAI Whisper otomatik transkripsiyonu, OASv3.x API belgeleri, CI/CD ve log panosu geliştirdim.',
       p_fb: "Glob kalıplarıyla bir klasör ağacını tek metin paketinde toplayan hızlı Rust CLI aracı; LLM'e bağlam verirken yirmi kez kopyala-yapıştır yapmamak için.",
@@ -194,6 +205,9 @@
       lab_game: "Tamamen ajantik oyun geliştirme denemesi: Godot 4.7'ye bağlanan deterministik saf Rust simülasyonu; Godot, Aseprite ve ComfyUI MCP'leri, tarif yan dosyaları ve yerel Qwen kodlama hatlarıyla geliştirildi. Oynanabilir 2 oyunculu düello demosu var; repo temizliği öncesi duraklatıldı.",
       lab_aud: 'Masaüstü FRP oyunlarını yönetmek için tek ikili dosyada yerel Rust ses masası (kira + egui). Bağımsız müzik, ortam ve çok sesli efekt veriyolları, choke grupları, tek tıkla sahneler, kısayollar ve kilitli Canlı/Hazırlık modları — sıfır yapay zekâ.',
       lab_rsi: 'mlx-serve, OpenCode ve dondurulmuş yerel Qwen modelleri etrafında temkinli yerel öz-iyileştirme deney iskeleti: ham yanıt kaydı, kontrol-token adli incelemesi, deterministik değerlendirmeler ve kapılı aday defteri. İskelet hazır; canlı evrim döngüleri henüz kanıtlanmadı.',
+      notes_h: 'Lab Notları // Tezgâh Kayıtları',
+      notes_all: 'Tüm notlar →',
+      notes_p: 'Yerel modeller ve araçlardan çıkan tezgâh kayıtları ve arıza analizleri; yukarıdaki projelere bağlı olanlar da, bağımsız notlar da burada.',
       hor_h: 'Ufuk // Silikon Dışındaki Tezgâh',
       hor_p: 'Donanım bütçesi, laboratuvar güvenliği gerçeği ve inatçı bir tekillik iyimserliği arasında bir yerde: yerel ajanlar kodda sıkı doğrulama döngüleri kurabildiğine göre, bir tıp doktoru için sıradaki doğal sınır kapalı döngülü ajanlığı yeniden atomlara ve hücrelere taşımak.',
       hor_1t: 'Sonsuz eksenli 3B baskı',
@@ -430,9 +444,9 @@
       if (footWire) footWire.textContent = `HTML wire: ${kb} kB (${pct}% of IW10)`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
-      if (wireVal) wireVal.textContent = `~11.2 kB gzip · 1 RTT ✓${ms}`;
-      if (wireBar) wireBar.style.width = '77%';
-      if (footWire) footWire.textContent = `~11.2 kB gzip (${rawKb} kB raw dev)`;
+      if (wireVal) wireVal.textContent = `~13.1 kB gzip · 1 RTT ✓${ms}`;
+      if (wireBar) wireBar.style.width = '90%';
+      if (footWire) footWire.textContent = `~13.1 kB gzip (${rawKb} kB raw dev)`;
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));
@@ -567,6 +581,37 @@
       });
     }, { rootMargin: '-35% 0px -55% 0px' });
     $$('main section[id]').forEach((s) => io.observe(s));
+  }
+
+  // Lazy on-demand Lab Notes hydration (keeps index.html flat as notes grow)
+  const notesCard = $('#lab-notes');
+  const notesList = $('#notes-list');
+  if (notesCard && notesList && 'IntersectionObserver' in window) {
+    const nio = new IntersectionObserver(async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      nio.disconnect();
+      try {
+        const res = await fetch('notes/manifest.json');
+        if (!res.ok) return;
+        const items = await res.json();
+        if (!Array.isArray(items) || !items.length) return;
+        notesList.textContent = '';
+        items.slice(0, 5).forEach((item) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.textContent = item.title;
+          const tm = document.createElement('time');
+          tm.dateTime = item.date;
+          tm.textContent = item.date;
+          li.append(a, tm);
+          notesList.appendChild(li);
+        });
+      } catch {
+        // Static fallback link remains intact
+      }
+    }, { rootMargin: '200px 0px' });
+    nio.observe(notesCard);
   }
 
   drawOracle(I18N[lang].oracles);

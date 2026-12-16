@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="Home lab engineering notes by Can Göloğlu: empirical benchmarks, local LLM harnesses, and systems write-ups.">
+<link rel="canonical" href="https://can.xn--glolu-jua30a.com/notes/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/">
+<meta property="og:site_name" content="Can Göloğlu">
+<meta property="og:title" content="Lab Notes — Can Göloğlu">
+<meta property="og:description" content="Home lab engineering notes: empirical benchmarks, local LLM harnesses, and systems write-ups.">
+<meta property="og:image" content="https://can.xn--glolu-jua30a.com/logo512.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DFWZWR80MF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DFWZWR80MF');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Cpath d='M24 14L33 33L24 50M14 32L33 33' fill='none' stroke='%2338e8d4' stroke-opacity='.3' stroke-width='1.8'/%3E%3Cpath d='M46 19L24 14L14 32L24 50L46 46L46 33L33 33' fill='none' stroke='%2338e8d4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='19' r='3.5' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='14' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='14' cy='32' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='50' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='46' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='33' cy='33' r='4.3' fill='%23ff2e54'/%3E%3C/svg%3E">
+<title>Lab Notes — Can Göloğlu</title>
+<style>
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.82);--surface-hi:rgba(16,27,36,.92);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.86);--surface-hi:rgba(255,255,255,.97);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
+[data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
+[data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.9;max-width:64ch}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.07),transparent 62%),var(--bg)}
+[data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.08),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.06),transparent 62%),var(--bg)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem;border-radius:8px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:56px;flex-wrap:wrap;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 .84rem/1 var(--mono);letter-spacing:.03em;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex-shrink:0}
+.links{display:flex;gap:1rem;align-items:center;font:500 .82rem/1 var(--mono)}
+.links a{color:var(--muted)}
+.links a:hover,.links a[aria-current="page"]{color:var(--cyan);text-decoration:none}
+.ctrls{display:flex;gap:.35rem;align-items:center}
+.ico-btn,.chip{font:600 .78rem/1 var(--mono);border-radius:9px;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.ico-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.42rem .58rem;min-height:34px}
+.ico-btn:hover,.ico-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.42rem .72rem}
+.chip:hover,.chip[aria-pressed="true"]{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
+.tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+.tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hero{padding:clamp(2.2rem,6vh,3.8rem) 0 1.4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .7rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:600 .72rem/1.2 var(--mono);color:var(--cyan);margin-bottom:1rem}
+h1{margin:0;font-size:clamp(1.9rem,4.8vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.lead{margin:.9rem 0 0;max-width:62ch;color:var(--muted);font-size:1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.5rem 0 1.2rem}
+.nlist{display:flex;flex-direction:column;gap:1rem}
+.ncard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rad);padding:1.25rem;transition:border-color .2s}
+.ncard:hover{border-color:var(--border-hi)}
+.ncard.hide{display:none}
+.nmeta{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;font:600 .74rem/1.3 var(--mono);color:var(--muted);margin-bottom:.5rem}
+.ncard h2{margin:0 0 .5rem;font-size:clamp(1.15rem,2.4vw,1.38rem);line-height:1.25;letter-spacing:-.02em}
+.ncard h2 a{color:var(--text)}
+.ncard h2 a:hover{color:var(--cyan);text-decoration:none}
+.ncard p{margin:0;color:var(--muted);font-size:.95rem}
+.nlinks{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.95rem;font:600 .78rem/1 var(--mono);align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span><span>CAN.GÖLOĞLU // NOTES</span></a>
+    <nav class="links" aria-label="Notes navigation">
+      <a href="../" data-i18n="nav_home">Portfolio</a>
+      <a href="./" aria-current="page" data-i18n="nav_notes">Lab Notes</a>
+      <a href="manifest.json">JSON</a>
+    </nav>
+    <div class="ctrls">
+      <button class="ico-btn" id="btn-theme" type="button" aria-label="Toggle theme">◐</button>
+      <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Toggle dyslexia reading mode">Aa</button>
+      <button class="ico-btn" id="btn-lang" type="button" aria-label="Switch language">TR</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="eyebrow">FIELD NOTES &amp; BENCH LOGS</span></div>
+    <h1 data-i18n="h1">Lab Notes</h1>
+    <p class="lead" data-i18n="lead">Write-ups from the home lab: real measurements, harness failures, and fixes from running local models and tools on an M3 Max. Some belong to portfolio projects; others are standalone notes.</p>
+  </section>
+  <div class="filters" role="group" aria-label="Filter notes by tag">
+    <button class="chip" type="button" data-tag="all" aria-pressed="true" data-i18n="all">All (1)</button><button class="chip" type="button" data-tag="local-llm" aria-pressed="false">#local-llm</button><button class="chip" type="button" data-tag="harness-engineering" aria-pressed="false">#harness-engineering</button><button class="chip" type="button" data-tag="second-brain" aria-pressed="false">#second-brain</button><button class="chip" type="button" data-tag="apple-silicon" aria-pressed="false">#apple-silicon</button>
+  </div>
+  <section class="nlist" aria-label="Published lab notes">
+    <article class="ncard" data-tags="local-llm harness-engineering second-brain apple-silicon"><div class="nmeta"><time datetime="2026-12-16">2026-12-16</time> · <span>9 min read</span> · <span class="tag a">lab: second_brain</span></div><h2><a href="scaling-local-llm-wiki/">Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It</a></h2><p data-en="Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35." data-tr="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.</p><div class="tag-row"><span class="tag">#local-llm</span><span class="tag">#harness-engineering</span><span class="tag">#second-brain</span><span class="tag">#apple-silicon</span></div><div class="nlinks"><a href="scaling-local-llm-wiki/" data-i18n="read">Read note →</a><a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener">GitHub ↗</a><a href="scaling-local-llm-wiki/index.md">raw .md</a></div></article>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Can Göloğlu · 0 npm packages · static HTML + raw Markdown</span>
+    <span><a href="../">← Back to portfolio</a></span>
+  </div>
+</footer>
+<script>(()=>{const r=document.documentElement;let dysLoaded=false;
+function loadDys(){if(dysLoaded)return;dysLoaded=true;['400','700'].forEach(w=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/${w}.css`;document.head.appendChild(l);});}
+function setTheme(t){r.dataset.theme=t;localStorage.setItem('theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f2f6f7':'#070b0e';const b=document.getElementById('btn-theme');if(b)b.textContent=t==='light'?'☾':'◐';}
+function setDys(on){r.dataset.dyslexia=on?'1':'0';localStorage.setItem('dyslexia',on?'1':'0');const b=document.getElementById('btn-dys');if(b)b.setAttribute('aria-pressed',String(on));if(on)loadDys();}
+setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+setDys(localStorage.getItem('dyslexia')==='1');
+document.getElementById('btn-theme')?.addEventListener('click',()=>setTheme(r.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('btn-dys')?.addEventListener('click',()=>setDys(r.dataset.dyslexia!=='1'));
+const I18N={
+  en:{title:'Lab Notes — Can Göloğlu',eyebrow:'FIELD NOTES & BENCH LOGS',h1:'Lab Notes',lead:'Write-ups from the home lab: real measurements, harness failures, and fixes from running local models and tools on an M3 Max. Some belong to portfolio projects; others are standalone notes.',nav_home:'Portfolio',nav_notes:'Lab Notes',all:'All ('+1+')',read:'Read note →',lang_btn:'TR'},
+  tr:{title:'Laboratuvar Notları — Can Göloğlu',eyebrow:'SAHA NOTLARI & TEZGÂH KAYITLARI',h1:'Laboratuvar Notları',lead:'Ev laboratuvarından yazılar: 128 GB M3 Max üzerinde yerel modeller ve araçlar koştururken aldığım ölçümler, bozulan şeyler ve yazdığım düzeltmeler. Bazıları portföydeki projelere bağlı, bazıları bağımsız notlar.',nav_home:'Portföy',nav_notes:'Notlar',all:'Tümü ('+1+')',read:'Notu oku →',lang_btn:'EN'}
+};
+let lang=localStorage.getItem('lang')||(navigator.language?.toLowerCase().startsWith('tr')?'tr':'en');
+if(!I18N[lang])lang='en';
+function applyLang(l){lang=l;localStorage.setItem('lang',l);r.lang=l;const d=I18N[l];document.title=d.title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(d[k]!==undefined)el.textContent=d[k];});
+  document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=l==='tr'?(el.dataset.tr||el.dataset.en):el.dataset.en;});
+  const bl=document.getElementById('btn-lang');if(bl)bl.textContent=d.lang_btn;
+}
+document.getElementById('btn-lang')?.addEventListener('click',()=>applyLang(lang==='en'?'tr':'en'));
+const chips=Array.from(document.querySelectorAll('.filters .chip'));
+const cards=Array.from(document.querySelectorAll('.ncard'));
+chips.forEach(c=>c.addEventListener('click',()=>{const t=c.dataset.tag;chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));cards.forEach(card=>{const list=(card.dataset.tags||'').split(' ');card.classList.toggle('hide',t!=='all'&&!list.includes(t));});}));
+applyLang(lang);})();</script>
+</body>
+</html>

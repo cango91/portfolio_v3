@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It",
+    "slug": "scaling-local-llm-wiki",
+    "url": "notes/scaling-local-llm-wiki/",
+    "md_url": "notes/scaling-local-llm-wiki/index.md",
+    "date": "2026-12-16",
+    "summary": "Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.",
+    "summary_tr": "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi.",
+    "tags": [
+      "local-llm",
+      "harness-engineering",
+      "second-brain",
+      "apple-silicon"
+    ],
+    "project": "second_brain",
+    "repo": "https://github.com/cango91/llm-wiki-template",
+    "reading_time": "9 min read"
+  }
+]
