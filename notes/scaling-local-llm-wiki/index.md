@@ -67,11 +67,11 @@ That deleted the 37,764-character ordinal paragraph permanently. The agent reads
 
 `scripts/wiki_lint.py` wraps `llmwiki-tool lint`, `check_dollar_signs.py`, and schema checks into one model-free gate installed as `.git/hooks/pre-commit`:
 
-- Global filename stem uniqueness (prevents the `rsi-compass.md` collision)
+- Global filename stem uniqueness (two pages once shared the stem `rsi-compass.md`: a concept page and a source summary)
 - Extensionless wikilink syntax and no piped wikilinks inside Markdown tables
 - YAML frontmatter schema, `summary:` presence, and existence on disk of every path in `sources:`
 - Embedded image resolution and index freshness
-- **Zettlr/KaTeX money-vs-math `$` checks** (`check_dollar_signs.py`): Zettlr parses `$...$` as inline math, so an unescaped `$20M` once paired with a real formula `$W_{OV}$` later in `overview.md` and swallowed everything in between. The checker classifies every `$` as money or math and fails on unescaped currency.
+- **Zettlr/KaTeX money-vs-math `$` checks** (`check_dollar_signs.py`): Zettlr parses `$...$` as inline math, so an unescaped `$20M` once paired with a real formula later in `overview.md` and swallowed everything in between. The checker classifies every `$` as money or math and fails on unescaped currency.
 
 On the full 725-page wiki, `.venv/bin/python scripts/wiki_ctl.py lint` finishes in **0.91 seconds** (`0.80s user`, `0.08s sys`).
 
