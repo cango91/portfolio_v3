@@ -110,7 +110,7 @@
       c_cv_k: 'Resumé',
       c_cv_v: 'can-gologlu-resume-en.pdf',
       c_cv_s: 'Classic PDF format',
-      foot_l: '© {year} Can Göloğlu · 0 frameworks · built with Gemini, Kimi & OpenCode.',
+      foot_l: '© {year} Can Göloğlu · 0 frameworks · built with OpenCode by a <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">pantheon of infant gods</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>The pantheon</strong><span>Gemini</span><span>Kimi</span><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span>.',
       foot_14: 'Why <14kB?',
       aria_nav: 'Primary navigation',
       aria_pulse: 'Pulse the neural field',
@@ -250,7 +250,7 @@
       c_cv_k: 'Özgeçmiş',
       c_cv_v: 'can-gologlu-resume-tr.pdf',
       c_cv_s: 'Klasik PDF formatı',
-      foot_l: '© {year} Can Göloğlu · 0 framework · Gemini, Kimi & OpenCode ile yapıldı.',
+      foot_l: '© {year} Can Göloğlu · 0 framework · OpenCode ile bir <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">bebek tanrılar panteonu</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>Tanrılar panteonu</strong><span>Gemini</span><span>Kimi</span><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span> tarafından yapıldı.',
       foot_14: 'Neden <14kB?',
       aria_nav: 'Ana gezinme',
       aria_pulse: 'Sinir ağı alanını titreştir',
@@ -285,6 +285,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
+
+  const pantheonStyle = document.createElement('style');
+  pantheonStyle.textContent = `.pantheon{position:relative;display:inline-block}.pantheon-btn{background:none;border:0;padding:0;font:inherit;color:var(--cyan);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.pantheon-btn:hover,.pantheon-btn:focus-visible{color:var(--text)}.pantheon-tip{position:absolute;bottom:calc(100% + .55rem);left:0;z-index:30;display:grid;gap:.3rem;width:max-content;max-width:min(19rem,calc(100vw - 2rem));padding:.65rem .75rem;border:1px solid var(--border-hi);border-radius:10px;background:var(--surface-hi);color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,.35);font:600 .72rem/1.4 var(--mono);text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity .16s var(--ease),transform .16s var(--ease),visibility .16s}.pantheon:hover .pantheon-tip,.pantheon:focus-within .pantheon-tip,.pantheon-btn[aria-expanded="true"]+.pantheon-tip{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.pantheon-tip::after{content:"";position:absolute;top:100%;left:1rem;border:6px solid transparent;border-top-color:var(--surface-hi)}`;
+  document.head.appendChild(pantheonStyle);
 
   let lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
   if (!I18N[lang]) lang = 'en';
@@ -531,6 +535,29 @@
       setTimeout(() => { btn.textContent = I18N[lang].copy; }, 1800);
     } catch {
       location.href = 'mailto:can@xn--glolu-jua30a.com';
+    }
+  });
+
+  // Pantheon tooltip: hover/focus via CSS, tap and Escape via delegated state.
+  function setPantheon(open) {
+    const btn = $('#pantheon-btn');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#pantheon-btn');
+    if (btn) {
+      e.preventDefault();
+      setPantheon(btn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    if (!e.target.closest('.pantheon')) setPantheon(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setPantheon(false);
+      $('#pantheon-btn')?.blur();
     }
   });
 

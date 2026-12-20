@@ -2,6 +2,8 @@
 
 Plain HTML, CSS, and vanilla JavaScript — zero frameworks, zero `node_modules`, zero render-blocking external assets.
 
+Licensed under [MITNC-1.0](LICENSE): MIT-style terms for everyone except Anthropic, PBC and its Excluded Parties. See the [license source](https://github.com/the-shop/mitnc).
+
 ## Design Goals
 
 - **Single-RTT First Meaningful Paint (< 14 kB TCP IW10)**: All critical CSS and the entire semantic HTML document live in `index.html`, compressing well under the ~14.6 kB TCP Initial Window (even after HTTP response headers).
@@ -9,6 +11,7 @@ Plain HTML, CSS, and vanilla JavaScript — zero frameworks, zero `node_modules`
 - **Zero-Bloat Progressive Enhancement (`js/app.js`)**: Bilingual `EN / TR` switching, Dark / Light / Dyslexia accessibility modes (on-demand OpenDyslexic font), project filters, on-demand lazy screenshot lightbox, and a live `PerformanceNavigationTiming` wire-budget readout.
 - **Accessible**: Semantic landmarks, skip link, localized ARIA labels, polite live-region announcements, and focus-managed dialogs.
 - **Static Lab Notes (`/notes/`)**: Author Markdown notes with YAML frontmatter under `notes-src/*.md` and run `python3 scripts/build-notes.py` (stdlib Python only) to emit `notes/index.html`, standalone `notes/<slug>/index.html` + `index.md` alternates, and `notes/manifest.json` (lazily hydrated on the homepage so `index.html` stays under 14.6 kB IW10 as notes grow). An optional `notes-src/<slug>.tr.md` companion builds a fully localized `notes/<slug>/tr/` article and connects all index/manifest language links and progressively enhances article toggles to swap in place without losing scroll position. Optional `arxiv` frontmatter adds the publication link to the article, index, and manifest when available.
+- **Comment-preserving deployment minification (`scripts/minify-site.py`)**: `sync-pages.sh` minifies the target's HTML, JS, and CSS after rsync, preserving comments, prose, `<pre>` content, and the no-JS fallback; `check-budget.sh` then validates the minified target.
 - **SEO & agent-friendly**: Canonical URL, Open Graph / Twitter cards, JSON-LD `Person` / `TechArticle` schema, `sitemap.xml`, and an `llms.txt` summary for LLM crawlers.
 
 ## Local Preview

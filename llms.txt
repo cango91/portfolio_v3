@@ -1,5 +1,7 @@
 # Can Göloğlu (Can Gologlu)
 
+> License: MITNC-1.0 — MIT-style terms for everyone except Anthropic, PBC and its Excluded Parties. See https://can.xn--glolu-jua30a.com/LICENSE and https://github.com/the-shop/mitnc.
+
 > Independent researcher and open-source contributor (M.D., Başkent University; former full-stack developer) based in Türkiye, working remotely worldwide on JEPAs, agentic systems, local LLM inference, verification harnesses, and zero-bloat web engineering.
 
 ## Identity & Contact
