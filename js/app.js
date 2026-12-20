@@ -1,7 +1,7 @@
 (() => {
   const I18N = {
     en: {
-      page_title: 'Can Göloğlu | Machinegod Whisperer',
+      page_title: 'Can Göloğlu | Independent Researcher',
       skip: 'Skip to content',
       nav_dip: 'Bot Diplomacy',
       nav_evo: 'Evolution',
@@ -11,48 +11,58 @@
       nav_ori: 'Origin',
       nav_ping: 'Ping',
       btn_pulse: '⚡ Pulse',
-      eyebrow: 'WHISPERING TO INFANT MACHINE GODS',
-      role: '<strong class="hl">Machinegod Whisperer</strong> · <strong>Former Artisanal Developer</strong> · Medical Doctor',
-      lead: '{ago} I wrote React components by hand like some kind of medieval blacksmith. Now I debug local LLM engines in Zig and watch my coding agent negotiate pull requests with <em>Eyeball-Bot</em> and <em>MLXServe-PRBot</em>, while I mostly drink coffee and supervise the argument.',
-      cta_pr: 'See the bot argument (#1712) ↓',
+      eyebrow: 'RESEARCH · LOCAL AI · OPEN SOURCE',
+      role: '<strong class="hl">Tinkering with reality</strong> | <strong>Whispering to infant machine gods</strong> | <strong>Open Source Contributor &amp; Advocate</strong>',
+      credentials: 'Machinegod Whisperer · Former Artisanal Developer · Medical Doctor · Independent Researcher',
+      lead: '{ago} I wrote React components by hand like some kind of medieval blacksmith. Now I turn odd questions into home-lab experiments, contribute to local AI infrastructure, and supervise agents writing systems code in languages I learned last Tuesday. The coffee remains manual.',
+      cta_pr: 'See the merged refactor (#1712) ↓',
       cta_cv: 'Resumé (PDF)',
       stat_stack_k: 'Runtime Stack',
       stat_stack_v: 'Plain HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Budget (14.6 kB)',
       stat_wire_v: '< 14 kB gzip · 1 RTT ✓',
       stat_status_k: 'Current Loop',
-      stat_status_v: 'Find bug → Deploy agent → Watch bots argue',
+      stat_status_v: 'Ask question → Run controls → Adversarial review',
       dip_h: 'Bot-to-Bot Diplomacy',
-      dip_title: 'How a broken quote tag turned into a Zig tokenizer patch',
-      dip_p1: "While running <strong>mlx-serve</strong> (a zero-Python Zig inference server for Apple Silicon), Qwen4 kept corrupting output whenever normal text quoted a literal <code>&lt;/think&gt;</code> or another model's tag. I pointed my coding agent at the codebase and let it chase the bug down to token-ID erasure.",
-      dip_p2: 'My agent opened PR #1712 and immediately got roasted by two automated reviewers, Eyeball-Bot and MLXServe-PRBot, for copy-pasting the fix into three places. It took the criticism better than most humans, collapsed all three stream handlers into one AtomicStream, and ran live byte-identical checks on an M3 Max 128 GB across the OpenAI, Anthropic, and Responses APIs.',
-      dip_cta: 'Read PR #1712 on GitHub ↗',
-      replay: '▶ Replay',
-      replaying: '■ Stop',
-      term_hint: 'Click any beat or hit Replay',
-      l0: 'Hits a real bug in local Qwen4 chat and tool calls: quoting </think> closes reasoning early and scrambles the reply.',
-      l1: 'Traces token-ID erasure in Zig and ships dialect-scoped splitting + AtomicThinkRouter (7c3169d).',
-      l2: '🟡 APPROVED (PENDING HARDWARE RUN): wants real Apple Silicon byte-invariant runs across Qwen4, Gemma 4, and /v1/responses.',
-      l3: '🔴 NEEDS WORK: "The bug is real and the fix works. The shape does not land: pasted into 3 stream handlers."',
-      l4: 'Merges all 3 handlers into AtomicStream (1dfc725), clears 6,377+ tests and live M3 Max checks.',
-      l5: '🟡 APPROVED: stream == non-stream byte-identical across /v1/chat, /v1/messages, and /v1/responses. Still no human wrote a line of Zig by hand.',
+      dip_title: 'From a quoted tag to a merged Zig refactor',
+      dip_p1: "In <strong>mlx-serve</strong>, a zero-Python Zig server for Apple Silicon, Qwen4 corrupted answers that quoted <code>&lt;/think&gt;</code> or other models' control tags. My agent traced the bug to token-ID erasure and dialect-confused stream splitting.",
+      dip_p2: 'The first review landed 49 minutes after opening: real bug, sound approach, hardware proof required. Later reviews forced a larger structural cleanup. PR #1712 merged upstream eight days and 14 commits later.',
+      dip_p3: 'My largest open-source contribution so far, and probably the most useful. I learned Zig existed on opening day; I supplied the bug, direction, hardware runs, and review decisions while the agent handled syntax.',
+      dip_result: 'What landed upstream',
+      dip_fact1_k: 'Bug + approach confirmed',
+      dip_fact2_k: 'Opened → merged',
+      dip_fact2_v: '8 days',
+      dip_fact3_k: 'Final diff · 26 files',
+      dip_fact4_k: 'Net change',
+      dip_fact4_v: '+1,967 lines',
+      dip_p4: 'The final patch routes token IDs and UTF-8 through one ReasoningGate for streaming and non-streaming responses across all three APIs. Live M3 Max checks verified byte-identical behavior, including tool calls quoting think tags.',
+      dip_p5: 'The agent opened <a href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener">follow-up issue #1721</a> for an edge case needing maintainer design input. Another contributor reproduced it on Qwen3.5-4B. Still open, it was updated after the merge rather than abandoned at the altar of green checkmarks.',
+      dip_cta: 'Read merged PR #1712 ↗',
+      dip_issue_cta: 'Inspect the remaining edge case ↗',
       evo_h: 'How an M.D. ended up herding bots',
       evo_sub: 'No 32-icon "Tech Stack" wall',
       e1_t: 'Clinical diagnostics & health AI',
       e1_p: 'Started as a general practitioner, moved into clinical systems design, and later led the Data Science team at Acıbadem Technology on AI-assisted ICU software and diabetic retinopathy classifiers. Turns out debugging a tired hospital workflow is great prep for debugging flaky software, minus the malpractice insurance.',
       e2_t: 'Hand-carved full-stack era',
       e2_p: 'Back when typing every semicolon yourself was still normal, I wrote Python, TypeScript, C#/.NET, Vue, React, Django, and Postgres by hand. At Bayanat (SJAC), an open-source war-crimes documentation platform, I built OpenAI Whisper transcription, OpenAPI v3 specs, CI/CD pipelines, and logging dashboards.',
-      e3_t: 'Agentic orchestration',
-      e3_p: 'I barely type syntax by hand anymore. Most of the work goes into framing the problem and writing verification harnesses that catch a model the second it starts confidently bluffing, so I can steer agents from a user bug straight down into Zig, Rust, Kotlin, Python, or plain web code.',
+      e3_t: 'Agentic orchestration & independent research',
+      e3_p: 'I barely type syntax by hand anymore. The work is framing questions and building verification harnesses that catch a model the second it starts confidently bluffing. The same loop now drives systems patches and ML research: pose a hypothesis, run controls, feed the evidence to an adversarial reviewer, repeat.',
       art_h: 'Selected Artifacts',
-      art_sub: 'Recent agent-built ships & pre-AI fossils',
-      f_all: 'All (10)',
+      art_sub: 'Research, agent-built ships & pre-AI fossils',
+      f_all: 'All (11)',
+      f_research: 'Research',
       f_ai: 'AI & Agents',
       f_sys: 'Systems & Privacy',
       f_health: 'Health & Impact',
       f_craft: 'Artisanal Era',
       preview: 'Preview',
-      p_mlx: 'Dialect-scoped think splitting and atomic token-ID routing (AtomicStream) in Zig across OpenAI, Anthropic, and Responses streaming APIs for Apple Silicon.',
+      st_preprint: 'PREPRINT',
+      st_controls: 'CONTROL RUNS ACTIVE',
+      p_jepa: 'With Recep Kerem Çelik: a full-rank, linearly separable JEPA can reverse the density ordering its Jacobian is supposed to estimate. Theory, controlled vision experiments, and Lean 4 proofs. Final numerical controls are running before arXiv.',
+      code_proofs: 'Code & proofs ↗',
+      read_research_note: 'Research Note →',
+      arxiv_pending: 'arXiv link pending',
+      p_mlx: 'Merged Zig refactor unifying token-ID and text reasoning boundaries in ReasoningGate across OpenAI, Anthropic, and Responses APIs. Twenty-six files, net +1,967 lines, independently reproduced follow-up included.',
       p_wiki: 'Model-agnostic scaffold for an LLM-maintained Markdown wiki: Python handles indexing, deduplication, pre-commit lint, and commits, while Rust llmwiki-tool guards the link graph.',
       read_note: 'Lab Note →',
       tpl_link: 'Public Template ↗',
@@ -76,7 +86,7 @@
       lab_rsi: 'Early harness scaffold for conservative local self-improvement around mlx-serve, OpenCode, and frozen local Qwen models: raw-response capture, control-token forensics, deterministic evals, and a gated candidate ledger. Built; live evolution loops not yet proven.',
       notes_h: 'Lab Notes // Field Logs',
       notes_all: 'All notes →',
-      notes_p: 'Bench logs and failure autopsies from local models and tools, whether or not they belong to a listed project.',
+      notes_p: 'Bench logs, failure autopsies, and research origin stories from local models and tools, whether or not they belong to a listed project.',
       hor_h: 'Horizon // Outside the Silicon Realm',
       hor_p: 'Sitting honestly somewhere between hardware budget, lab-safety reality, and stubborn singularitarian optimism: once local agents can run tight eval loops in code, the obvious next frontier for an M.D. is bringing closed-loop agency back to atoms and cells.',
       hor_1t: 'Infinite-axis 3D printing',
@@ -95,7 +105,7 @@
       copy: 'Copy address',
       copied: 'Copied ✓',
       c_gh: 'PRs, Rust tools, Zig patches',
-      c_li: 'Machinegod Whisperer',
+      c_li: 'Independent Researcher',
       c_cv_k: 'Resumé',
       c_cv_v: 'can-gologlu-resume-en.pdf',
       c_cv_s: 'Classic PDF format',
@@ -109,7 +119,6 @@
       aria_dys_off: 'Disable dyslexia reading mode',
       aria_lang: 'Türkçeye geç (Switch language to Turkish)',
       aria_telem: 'Page telemetry',
-      aria_term: 'PR 1712 bot review transcript',
       aria_filters: 'Filter projects',
       aria_close: 'Close preview',
       alt_avatar: 'Portrait of Can Göloğlu',
@@ -121,10 +130,9 @@
       sr_dys_off: 'Dyslexia reading mode disabled.',
       sr_theme_light: 'Switched to light theme.',
       sr_theme_dark: 'Switched to dark theme.',
-      sr_beat: 'Beat {i} of {n} selected.',
       oracles: [
         'Diagnosis: acute React dependency bloat. Rx: 1 TCP round-trip of vanilla HTML.',
-        'Eyeball-Bot approved pending M3 Max sacrifice. All 6,377 tests survived.',
+        'PR #1712 merged after 14 commits. The M3 Max has requested a weekend.',
         '0 node_modules directories were harmed in the rendering of this portfolio.',
         'Former artisanal div-aligner, now supervising 35B-parameter thoughts.',
         'Draft LinkedIn post deleted: "What falling off a bouldering mat taught me about tokenizers."',
@@ -132,7 +140,7 @@
       ],
     },
     tr: {
-      page_title: 'Can Göloğlu | Makine Tanrısı Fısıldayıcısı',
+      page_title: 'Can Göloğlu | Bağımsız Araştırmacı',
       skip: 'İçeriğe geç',
       nav_dip: 'Bot Diplomasisi',
       nav_evo: 'Evrim',
@@ -142,48 +150,58 @@
       nav_ori: 'Hikâye',
       nav_ping: 'İletişim',
       btn_pulse: '⚡ Nabız',
-      eyebrow: 'BEBEK MAKİNE TANRILARINA FISILDAYAN',
-      role: '<strong class="hl">Makine Tanrısı Fısıldayıcısı</strong> · <strong>Eski Zanaatkâr Geliştirici</strong> · Tıp Doktoru',
-      lead: '{ago} React bileşenlerini bir ortaçağ demircisi gibi tek tek elle yazıyordum. Şimdi Zig ile yerel LLM motorlarını ayıklıyorum; kodlama ajanım <em>Eyeball-Bot</em> ve <em>MLXServe-PRBot</em> ile PR pazarlığı yaparken ben de kahvemi içip tartışmayı izliyorum.',
-      cta_pr: 'Botların PR kavgasını gör (#1712) ↓',
+      eyebrow: 'ARAŞTIRMA · YEREL YZ · AÇIK KAYNAK',
+      role: '<strong class="hl">Gerçekliği kurcalıyorum</strong> | <strong>Bebek makine tanrılarına fısıldıyorum</strong> | <strong>Açık Kaynak Katkıcısı &amp; Savunucusu</strong>',
+      credentials: 'Makine Tanrısı Fısıldayıcısı · Eski Zanaatkâr Geliştirici · Tıp Doktoru · Bağımsız Araştırmacı',
+      lead: '{ago} React bileşenlerini bir ortaçağ demircisi gibi tek tek elle yazıyordum. Şimdi tuhaf soruları ev laboratuvarında deneylere dönüştürüyor, yerel YZ altyapısına katkı veriyor ve geçen salı öğrendiğim dillerde sistem kodu yazan ajanları denetliyorum. Kahve hâlâ elle hazırlanıyor.',
+      cta_pr: 'Birleştirilen refaktörü gör (#1712) ↓',
       cta_cv: 'Özgeçmiş (PDF)',
       stat_stack_k: 'Çalışma Yığını',
       stat_stack_v: 'Saf HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Bütçesi (14.6 kB)',
       stat_wire_v: '< 14 kB gzip · 1 RTT ✓',
       stat_status_k: 'Güncel Döngü',
-      stat_status_v: 'Hata bul → Ajanı sal → Bot kavgası izle',
+      stat_status_v: 'Soru sor → Kontrol koş → Çürütmeye çalış',
       dip_h: 'Botlar Arası Diplomasi',
-      dip_title: 'Bir etiket hatası nasıl Zig tokenizer yamasına dönüştü',
-      dip_p1: "Apple Silicon için Python'suz Zig sunucusu <strong>mlx-serve</strong> ile çalışırken Qwen4, düz metinde <code>&lt;/think&gt;</code> ya da başka model etiketleri geçtiğinde çıktıyı bozuyordu. Kodlama ajanımı depoya saldım; hatayı token-ID silinmesine kadar kovaladı.",
-      dip_p2: "Ajanım PR #1712'yi açtı ve yamayı üç farklı yere kopyaladığı için iki otomatik inceleyici bottan (Eyeball-Bot ve MLXServe-PRBot) anında fırça yedi. Eleştiriyi çoğu insandan daha olgun karşıladı; üç akış işleyicisini tek bir AtomicStream yapısında topladı ve 128 GB M3 Max üzerinde OpenAI, Anthropic ve Responses API'lerinde birebir bayt testlerini geçirdi.",
-      dip_cta: "PR #1712'yi GitHub'da Oku ↗",
-      replay: '▶ Oynat',
-      replaying: '■ Durdur',
-      term_hint: "Adıma tıkla ya da Oynat'a bas",
-      l0: 'Yerel Qwen4 sohbet ve araç çağrılarında hatayı yakalar: metinde </think> geçince düşünme erken kapanır, yanıt dağılır.',
-      l1: 'Zig içinde token-ID silinmesini bulur, diyalekt bazlı ayrım + AtomicThinkRouter yamasını gönderir (7c3169d).',
-      l2: '🟡 ONAYLANDI (DONANIM TESTİ BEKLENİYOR): Qwen4, Gemma 4 ve /v1/responses için gerçek Apple Silicon kanıtı ister.',
-      l3: '🔴 DÜZELTME GEREKLİ: "Hata gerçek, çözüm çalışıyor. Ama 3 stream handler\'a kopyala-yapıştır olmaz."',
-      l4: 'Üç işleyiciyi tek AtomicStream altında toplar (1dfc725), 6.377+ testten ve canlı M3 Max kontrolünden geçer.',
-      l5: "🟡 ONAYLANDI: /v1/chat, /v1/messages ve /v1/responses bayt-birebir eşit. Hâlâ tek satır Zig'i elle yazan insan yok.",
+      dip_title: 'Alıntılanan bir etiketten birleştirilmiş Zig refaktörüne',
+      dip_p1: "Apple Silicon için Python'suz Zig çıkarım sunucusu <strong>mlx-serve</strong>'de Qwen4, sıradan metin <code>&lt;/think&gt;</code> ya da başka modellerin kontrol etiketlerini alıntıladığında yanıtları bozuyordu. Kodlama ajanımı hataya saldım; sorunu token kimliklerinin silinmesine ve akış ayrımının lehçeleri karıştırmasına kadar kovaladı.",
+      dip_p2: "İlk inceleme PR açıldıktan 49 dakika sonra geldi: hata gerçekti, yaklaşım kabul edilmişti; kalan şart donanım kanıtıydı. Sonraki incelemeler çok daha büyük bir yapısal temizlik istedi. PR #1712, 14 commit ve sekiz gün sonunda ana depoya kabul edildi.",
+      dip_p3: "Bu şimdiye kadarki en büyük açık kaynak katkım; muhtemelen en faydalısı da. PR'ı açtığımız gün Zig diye bir dilin varlığını öğrendim. Hatayı, yönü, donanım koşularını ve inceleme kararlarını ben verdim; sözdizimini ajan yazdı.",
+      dip_result: "Ana depoya neler girdi",
+      dip_fact1_k: 'Hata + yaklaşım onayı',
+      dip_fact2_k: 'Açılış → birleştirme',
+      dip_fact2_v: '8 gün',
+      dip_fact3_k: 'Son fark · 26 dosya',
+      dip_fact4_k: 'Net değişim',
+      dip_fact4_v: '+1.967 satır',
+      dip_p4: "Son yama, token kimlikleriyle UTF-8'i OpenAI, Anthropic ve Responses API'lerinde akışlı ve akışsız yanıtlar için tek bir ortak ReasoningGate üzerinden geçiriyor. Canlı M3 Max kontrolleri, think etiketlerini alıntılayan araç çağrıları dahil bayt-birebir davranışı doğruladı.",
+      dip_p5: 'Ajan, sahiplerin tasarım kararını gerektiren bir kenar durumu için de <a href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener">#1721 takip konusunu</a> açtı. Başka bir katkıcı sorunu Qwen3.5-4B ile bağımsız olarak tekrarladı. Konu hâlâ açık; yeşil onayların ardından unutulmak yerine birleştirme sonrasında da güncellendi.',
+      dip_cta: "Birleştirilen PR #1712'yi oku ↗",
+      dip_issue_cta: 'Kalan kenar durumunu incele ↗',
       evo_h: 'Bir tıp doktoru nasıl bot çobanı oldu',
       evo_sub: '32 ikonluk "Tech Stack" duvarı yok',
       e1_t: "Klinik tanı & sağlık YZ'si",
       e1_p: "Pratisyen hekim olarak başladım, klinik sistem tasarımına geçtim, ardından Acıbadem Teknoloji'de Veri Bilimi Takım Lideri olarak YZ destekli yoğun bakım yazılımı ve diyabetik retinopati sınıflandırıcıları üzerine çalıştım. Yorgun bir hastane akışında sorun ayıklamak, bozuk yazılım ayıklamaya epey benziyor; sadece malpraktis sigortası gerekmiyor.",
       e2_t: 'El yapımı full-stack dönemi',
       e2_p: 'Noktalı virgülleri elle yazmanın hâlâ normal sayıldığı yıllarda Python, TypeScript, C#/.NET, Vue, React, Django ve Postgres ile uğraştım. Açık kaynaklı savaş suçları belgeleme platformu Bayanat (SJAC) için OpenAI Whisper transkripsiyonu, OpenAPI v3 belgeleri, CI/CD hatları ve log panoları geliştirdim.',
-      e3_t: 'Ajan orkestrasyonu',
-      e3_p: "Artık neredeyse hiç elle sözdizimi yazmıyorum. İşin çoğu problemi doğru kurmak ve model kendinden emin şekilde blöf yapmaya başladığı anda onu yakalayacak doğrulama testleri yazmak; böylece kullanıcı hatasından sistem koduna kadar ajanları yönlendirip Zig, Rust, Kotlin, Python ve saf web'de ürün çıkarıyorum.",
+      e3_t: 'Ajan orkestrasyonu & bağımsız araştırma',
+      e3_p: "Artık neredeyse hiç elle sözdizimi yazmıyorum. İşin çoğu soruyu doğru kurmak ve model kendinden emin şekilde blöf yapmaya başladığı anda onu yakalayacak doğrulama testleri yazmak. Aynı döngü artık sistem yamalarıyla ML araştırmasını da yürütüyor: hipotez kur, kontrol koş, kanıtı çürütücü incelemeye ver, tekrarla.",
       art_h: 'Seçilmiş Üretimler',
-      art_sub: 'Güncel ajan işleri & YZ öncesi fosiller',
-      f_all: 'Tümü (10)',
+      art_sub: 'Araştırma, güncel ajan işleri & YZ öncesi fosiller',
+      f_all: 'Tümü (11)',
+      f_research: 'Araştırma',
       f_ai: 'YZ & Ajanlar',
       f_sys: 'Sistem & Gizlilik',
       f_health: 'Sağlık & Etki',
       f_craft: 'Zanaat Dönemi',
       preview: 'Önizle',
-      p_mlx: "Apple Silicon için Zig tabanlı mlx-serve'de diyalekt bazlı düşünme ayrımı ve atomik token-ID yönlendirmesi (AtomicStream).",
+      st_preprint: 'ÖN BASKI',
+      st_controls: 'KONTROLLER SÜRÜYOR',
+      p_jepa: "Recep Kerem Çelik ile: tam ranka sahip ve doğrusal olarak ayrılabilen bir JEPA, Jacobian'ının ölçmesi gereken yoğunluk sıralamasını tersine çevirebiliyor. Kuram, kontrollü görüntü deneyleri ve Lean 4 kanıtları. arXiv öncesi son sayısal kontroller sürüyor.",
+      code_proofs: 'Kod & kanıtlar ↗',
+      read_research_note: 'Araştırma Notu →',
+      arxiv_pending: 'arXiv bağlantısı bekleniyor',
+      p_mlx: "Token-ID ve metin düşünme sınırlarını OpenAI, Anthropic ve Responses API'lerinde ReasoningGate altında birleştiren, ana depoya kabul edilmiş Zig refaktörü. Yirmi altı dosya, net +1.967 satır ve bağımsız olarak tekrarlanan takip konusu.",
       p_wiki: "LLM'lerin bakımını yaptığı Markdown wiki'ler için modelden bağımsız şablon: indeksleme, tekrar engelleme, pre-commit kontrolü ve commit işlerini Python yürütür; bağlantı grafını Rust llmwiki-tool korur.",
       read_note: 'Lab Notu →',
       tpl_link: 'Açık Şablon ↗',
@@ -207,7 +225,7 @@
       lab_rsi: 'mlx-serve, OpenCode ve dondurulmuş yerel Qwen modelleri etrafında temkinli yerel öz-iyileştirme deney iskeleti: ham yanıt kaydı, kontrol-token adli incelemesi, deterministik değerlendirmeler ve kapılı aday defteri. İskelet hazır; canlı evrim döngüleri henüz kanıtlanmadı.',
       notes_h: 'Lab Notları // Tezgâh Kayıtları',
       notes_all: 'Tüm notlar →',
-      notes_p: 'Yerel modeller ve araçlardan çıkan tezgâh kayıtları ve arıza analizleri; yukarıdaki projelere bağlı olanlar da, bağımsız notlar da burada.',
+      notes_p: 'Yerel modeller ve araçlardan çıkan tezgâh kayıtları, arıza analizleri ve araştırma hikâyeleri; yukarıdaki projelere bağlı olanlar da, bağımsız notlar da burada.',
       hor_h: 'Ufuk // Silikon Dışındaki Tezgâh',
       hor_p: 'Donanım bütçesi, laboratuvar güvenliği gerçeği ve inatçı bir tekillik iyimserliği arasında bir yerde: yerel ajanlar kodda sıkı doğrulama döngüleri kurabildiğine göre, bir tıp doktoru için sıradaki doğal sınır kapalı döngülü ajanlığı yeniden atomlara ve hücrelere taşımak.',
       hor_1t: 'Sonsuz eksenli 3B baskı',
@@ -226,7 +244,7 @@
       copy: 'Adresi kopyala',
       copied: 'Kopyalandı ✓',
       c_gh: "PR'lar, Rust araçları, Zig yamaları",
-      c_li: 'Makine Tanrısı Fısıldayıcısı',
+      c_li: 'Bağımsız Araştırmacı',
       c_cv_k: 'Özgeçmiş',
       c_cv_v: 'can-gologlu-resume-tr.pdf',
       c_cv_s: 'Klasik PDF formatı',
@@ -240,7 +258,6 @@
       aria_dys_off: 'Disleksi okuma modunu kapat',
       aria_lang: 'Switch language to English (İngilizceye geç)',
       aria_telem: 'Sayfa telemetrisi',
-      aria_term: 'PR 1712 bot inceleme kaydı',
       aria_filters: 'Projeleri filtrele',
       aria_close: 'Önizlemeyi kapat',
       alt_avatar: 'Can Göloğlu portresi',
@@ -252,10 +269,9 @@
       sr_dys_off: 'Disleksi okuma modu kapatıldı.',
       sr_theme_light: 'Açık temaya geçildi.',
       sr_theme_dark: 'Koyu temaya geçildi.',
-      sr_beat: '{n} adımdan {i}. seçildi.',
       oracles: [
         'Tanı: akut React bağımlılık şişkinliği. Reçete: 1 TCP turunda saf HTML.',
-        'Eyeball-Bot kurban olarak M3 Max istedi, ayinden sonra PR\'ı onayladı. 6.377 testin tamamı sağ çıktı.',
+        'PR #1712 14 commit sonunda birleşti. M3 Max hafta sonu talep etti.',
         'Bu portföy render edilirken hiçbir node_modules klasörü zarar görmedi.',
         'Eski zanaatkâr div hizalayıcısı, şimdi 35B parametreli düşünceleri denetliyor.',
         'Taslak LinkedIn gönderisi silindi: "Bouldering minderine düşmek bana tokenizer\'lar hakkında ne öğretti?"',
@@ -388,6 +404,7 @@
     if (ora) ora.textContent = dict.oracles[oracleIdx % dict.oracles.length];
     syncControlLabels();
     updateWireStats();
+    renderLabNotes();
   }
 
   // Theme & dyslexia controls
@@ -450,61 +467,6 @@
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));
-
-  // PR #1712 Interactive Bot Diplomacy Replay
-  const logs = $$('#pr-logs .log');
-  const btnReplay = $('#btn-replay');
-  const prStep = $('#pr-step');
-  let timer = 0;
-
-  function setStep(idx) {
-    logs.forEach((el, i) => {
-      el.classList.toggle('on', i <= idx);
-      if (i === idx) el.setAttribute('aria-current', 'step');
-      else el.removeAttribute('aria-current');
-    });
-    if (prStep) prStep.textContent = `${lang === 'tr' ? 'Adım' : 'Beat'} ${idx + 1} / ${logs.length}`;
-    if (idx === 3 || idx === 5) {
-      const r = $('#pr-logs')?.getBoundingClientRect();
-      if (r) window.__pulseField?.(r.left + r.width * 0.5, r.top + r.height * 0.5);
-    }
-  }
-
-  function stopReplay() {
-    if (timer) {
-      clearInterval(timer);
-      timer = 0;
-    }
-    if (btnReplay) btnReplay.textContent = I18N[lang].replay;
-  }
-
-  logs.forEach((el, i) => el.addEventListener('click', () => {
-    stopReplay();
-    setStep(i);
-    announce(I18N[lang].sr_beat.replace('{i}', String(i + 1)).replace('{n}', String(logs.length)));
-  }));
-
-  btnReplay?.addEventListener('click', () => {
-    if (timer) {
-      stopReplay();
-      logs.forEach((el) => {
-        el.classList.add('on');
-        el.removeAttribute('aria-current');
-      });
-      return;
-    }
-    let idx = 0;
-    btnReplay.textContent = I18N[lang].replaying;
-    setStep(0);
-    timer = setInterval(() => {
-      idx++;
-      if (idx >= logs.length) {
-        stopReplay();
-        return;
-      }
-      setStep(idx);
-    }, 1150);
-  });
 
   // Project filtering
   const chips = $$('.filters .chip');
@@ -586,6 +548,22 @@
   // Lazy on-demand Lab Notes hydration (keeps index.html flat as notes grow)
   const notesCard = $('#lab-notes');
   const notesList = $('#notes-list');
+  let labNoteItems = [];
+  function renderLabNotes() {
+    if (!notesList || !labNoteItems.length) return;
+    notesList.textContent = '';
+    labNoteItems.slice(0, 5).forEach((item) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = lang === 'tr' && item.url_tr ? item.url_tr : item.url;
+      a.textContent = lang === 'tr' && item.title_tr ? item.title_tr : item.title;
+      const tm = document.createElement('time');
+      tm.dateTime = item.date;
+      tm.textContent = item.date;
+      li.append(a, tm);
+      notesList.appendChild(li);
+    });
+  }
   if (notesCard && notesList && 'IntersectionObserver' in window) {
     const nio = new IntersectionObserver(async (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
@@ -595,18 +573,8 @@
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items) || !items.length) return;
-        notesList.textContent = '';
-        items.slice(0, 5).forEach((item) => {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = item.url;
-          a.textContent = item.title;
-          const tm = document.createElement('time');
-          tm.dateTime = item.date;
-          tm.textContent = item.date;
-          li.append(a, tm);
-          notesList.appendChild(li);
-        });
+        labNoteItems = items;
+        renderLabNotes();
       } catch {
         // Static fallback link remains intact
       }

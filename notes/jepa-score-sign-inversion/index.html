@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.">
+<link rel="canonical" href="https://can.xn--glolu-jua30a.com/notes/jepa-score-sign-inversion/">
+<link rel="alternate" hreflang="en" href="https://can.xn--glolu-jua30a.com/notes/jepa-score-sign-inversion/">
+<link rel="alternate" hreflang="tr" href="https://can.xn--glolu-jua30a.com/notes/jepa-score-sign-inversion/tr/">
+<link rel="alternate" type="text/markdown" href="index.md" title="Raw Markdown">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/jepa-score-sign-inversion/">
+<meta property="og:site_name" content="Can Göloğlu">
+<meta property="og:title" content="No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident">
+<meta property="og:description" content="Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.">
+<meta property="og:image" content="https://can.xn--glolu-jua30a.com/logo512.png">
+<meta property="article:published_time" content="2026-12-20">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident">
+<meta name="twitter:description" content="Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident", "description": "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://can.xn--glolu-jua30a.com/notes/jepa-score-sign-inversion/", "inLanguage": "en", "keywords": ["ml-research", "jepa", "sigreg", "agentic-research", "lean4"], "author": {"@id": "https://can.xn--glolu-jua30a.com/#person"}, "publisher": {"@id": "https://can.xn--glolu-jua30a.com/#person"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DFWZWR80MF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DFWZWR80MF');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Cpath d='M24 14L33 33L24 50M14 32L33 33' fill='none' stroke='%2338e8d4' stroke-opacity='.3' stroke-width='1.8'/%3E%3Cpath d='M46 19L24 14L14 32L24 50L46 46L46 33L33 33' fill='none' stroke='%2338e8d4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='19' r='3.5' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='14' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='14' cy='32' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='50' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='46' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='33' cy='33' r='4.3' fill='%23ff2e54'/%3E%3C/svg%3E">
+<title>No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident — Can Göloğlu</title>
+<style>
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.82);--surface-hi:rgba(16,27,36,.92);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.86);--surface-hi:rgba(255,255,255,.97);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
+[data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
+[data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.9;max-width:64ch}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.07),transparent 62%),var(--bg)}
+[data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.08),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.06),transparent 62%),var(--bg)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem;border-radius:8px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:56px;flex-wrap:wrap;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 .84rem/1 var(--mono);letter-spacing:.03em;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex-shrink:0}
+.links{display:flex;gap:1rem;align-items:center;font:500 .82rem/1 var(--mono)}
+.links a{color:var(--muted)}
+.links a:hover,.links a[aria-current="page"]{color:var(--cyan);text-decoration:none}
+.ctrls{display:flex;gap:.35rem;align-items:center}
+.ico-btn,.chip{font:600 .78rem/1 var(--mono);border-radius:9px;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.ico-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.42rem .58rem;min-height:34px}
+.ico-btn:hover,.ico-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.42rem .72rem}
+.chip:hover,.chip[aria-pressed="true"]{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
+.tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+.tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:780px}
+.crumbs{margin:1.6rem 0 .8rem;font:600 .76rem/1.4 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.art-head{padding-bottom:1.4rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.art-head h1{margin:0;font-size:clamp(1.7rem,4.2vw,2.45rem);line-height:1.14;letter-spacing:-.03em;font-weight:800}
+.art-meta{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:.95rem;font:600 .76rem/1.4 var(--mono);color:var(--muted)}
+.toc{margin:0 0 1.8rem;padding:.9rem 1.1rem;border-radius:var(--rad);background:var(--surface);border:1px solid var(--border);font-size:.88rem}
+.toc summary{cursor:pointer;font:600 .78rem/1.3 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.06em}
+.toc ol{margin:.65rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.prose{font-size:1.01rem;line-height:1.74}
+.prose h2{margin:2.3rem 0 .8rem;font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.25;letter-spacing:-.025em;padding-top:.3rem;border-top:1px solid var(--border)}
+.prose h3{margin:1.6rem 0 .55rem;font-size:1.08rem;line-height:1.3;letter-spacing:-.015em;color:var(--text)}
+.prose p{margin:0 0 1.05rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose strong{color:var(--text);font-weight:700}
+.prose ul,.prose ol{margin:0 0 1.15rem;padding-left:1.35rem}
+.prose li{margin-bottom:.45rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose code{font:500 .85em/1.4 var(--mono);padding:.14em .38em;border-radius:5px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.16);color:var(--text)}
+[data-theme="light"] .prose code{background:rgba(0,115,105,.08);border-color:rgba(0,115,105,.18)}
+.prose pre{margin:1.1rem 0 1.3rem;padding:.95rem 1.1rem;border-radius:11px;background:rgba(4,9,13,.9);border:1px solid var(--border);overflow-x:auto}
+[data-theme="light"] .prose pre{background:#0d171e}
+.prose pre code{padding:0;border:0;background:none;color:#d6ecee;font-size:.82rem;line-height:1.55}
+.prose blockquote{margin:1.1rem 0;padding:.7rem 1rem;border-left:3px solid var(--cyan);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
+.prose blockquote p:last-child{margin-bottom:0}
+.tbl-wrap{margin:1.1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.prose table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.45}
+.prose th,.prose td{padding:.62rem .78rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.prose th{font:700 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--cyan);background:rgba(56,232,212,.05)}
+.prose tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art-nav{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font:600 .8rem/1.4 var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../"><span class="dot" aria-hidden="true"></span><span>CAN.GÖLOĞLU // NOTES</span></a>
+    <nav class="links" aria-label="Note navigation">
+      <a href="../../">Portfolio</a>
+      <a href="../">All Notes</a>
+      <a href="index.md">Markdown</a>
+    </nav>
+    <div class="ctrls">
+      <button class="ico-btn" id="btn-theme" type="button" aria-label="Toggle theme">◐</button>
+      <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Toggle dyslexia reading mode">Aa</button>
+<a class="ico-btn" href="tr/" hreflang="tr" lang="tr" aria-label="Türkçe oku">TR</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="crumbs"><a href="../../">Home</a><span>/</span><a href="../">Lab Notes</a><span>/</span><span>jepa-score-sign-inversion</span></div>
+  <article>
+    <div class="art-head">
+      <h1>No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident</h1>
+      <div class="art-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>8 min read</span> · <span class="tag a">lab: beyond-dimensional-collapse</span> · <a href="https://github.com/cango91/beyond-dimensional-collapse" target="_blank" rel="noreferrer noopener">Repo ↗</a> · <a href="index.md">raw .md</a></div>
+      <div class="tag-row"><span class="tag">#ml-research</span><span class="tag">#jepa</span><span class="tag">#sigreg</span><span class="tag">#agentic-research</span><span class="tag">#lean4</span></div>
+    </div>
+    <details class="toc"><summary>Contents (5 sections)</summary><ol><li><a href="#21-51-a-wiki-question-with-no-respect-for-evening-plans">21:51: a wiki question with no respect for evening plans</a></li><li><a href="#the-first-hypothesis-failed-usefully">The first hypothesis failed usefully</a></li><li><a href="#what-survived-the-controls">What survived the controls</a></li><li><a href="#my-role-in-the-autonomous-laboratory-usb-cable">My role in the autonomous laboratory: USB cable</a></li><li><a href="#the-singularity-has-a-context-limit">The singularity has a context limit</a></li></ol></details>
+    <div class="prose">
+<p>At 21:51 on 16 December 2026, Recep Kerem Çelik opened a session against my <code>second_brain</code> wiki and typed:</p>
+<blockquote><p>query wiki and explain jepa to a maths major.</p></blockquote>
+<p>A local Qwen4 model searched the wiki and answered. That should have been the end of it. Nine minutes later Kerem asked whether information theory could predict how compact a representation should become from the way information was packed. At 22:10 we were discussing fractional derivatives, fuzzy states, and memory. At 22:25 the idea had its own repository and instructions to build a cheap empirical test.</p>
+<p>Four days later, we have a near-final preprint: <strong>Full Rank Is Not Enough: Jacobian Sign Inversion in Gaussianized JEPAs</strong>, by Kerem and me, with equal contribution. It contains variational bounds, controlled experiments, public TSV ledgers, and Lean 4 proofs checked without <code>sorry</code>. It also contains a warning label from reality: the last control experiments are still running, so some numerical entries may change before the arXiv upload.</p>
+<p>Levent Alpöge can keep Anthropic&#x27;s Claude budget. This particular fire started with a mathematician, a local wiki, and a question that refused to stay answered.</p>
+<h2 id="21-51-a-wiki-question-with-no-respect-for-evening-plans">21:51: a wiki question with no respect for evening plans</h2>
+<p>The timeline is almost offensively short:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody><tr><td>21:51</td><td>Kerem asks the wiki for a mathematical explanation of JEPA.</td></tr><tr><td>22:00</td><td>He asks whether information theory puts a bound on representation compactness.</td></tr><tr><td>22:10</td><td>The discussion becomes fractional memory, fuzzy regimes, and Jacobian estimation.</td></tr><tr><td>22:25</td><td>We create an experiment repo and choose tests that can run on the home lab or cheap compute.</td></tr><tr><td>22:55</td><td>The first synthetic results already include the sign inversion that will outlive the original project.</td></tr></tbody></table></div>
+<p>Kerem&#x27;s contribution to this beginning matters more than the prompt count suggests. &quot;Make a breakthrough&quot; is a useless instruction. His suspicion was specific: if a mapping packs information, its structure should constrain the achievable compactness, and the Jacobian should have something to say about it. That gave the agents somewhere interesting to dig.</p>
+<p>The agents could search literature, formalize alternatives, write training code, and run another seed without negotiating for dinner. I supplied the wiki, the local hardware, and the increasingly questionable decision to keep the session open. Kerem supplied the mathematical itch. The project began because the itch survived contact with an answer.</p>
+<h2 id="the-first-hypothesis-failed-usefully">The first hypothesis failed usefully</h2>
+<p>The original proposal was not the paper we ended up with. We were testing fractional-order memory operators and fuzzy regime adaptation for streaming out-of-distribution detection. Early synthetic runs looked promising enough to produce an abstract, which is the research equivalent of buying furniture before the building inspection.</p>
+<p>Then we removed leakage and added the boring baselines. Fuzzy adaptation collapsed to fixed parameters on real vision streams. Pointwise scores won on fast changes, plain uniform averaging won in steadier regimes, and the broad &quot;fractional memory improves streaming OOD&quot; headline stopped being defensible.</p>
+<p>The controls did something more useful than rescue that idea. In an early LeJEPA run, JEPA-SCORE had a Spearman correlation of <strong>−0.906</strong> with the quantity it was supposed to estimate. The encoder had not simply collapsed into a useless point. Under the right settings, the density-volume ordering reversed while rank and downstream readout still looked healthy.</p>
+<p>We changed the question. Instead of asking how to decorate JEPA-SCORE with fractional memory, we asked when predictive invariance and SIGReg make it point in the wrong direction. The repository eventually became <a href="https://github.com/cango91/beyond-dimensional-collapse" target="_blank" rel="noreferrer noopener"><code>beyond-dimensional-collapse</code></a>, which is considerably more accurate than its first working title and much less convenient to type.</p>
+<h2 id="what-survived-the-controls">What survived the controls</h2>
+<p>JEPA-SCORE uses the encoder Jacobian&#x27;s log-volume: <code>Σₖ log σₖ(J_f(x))</code>. Under a square diffeomorphism and an exact Gaussian pushforward, change of variables connects that volume term to input log-density. LeJEPA adds a particularly interesting tension: predictive view invariance pushes representations to ignore augmentations, while SIGReg pushes their distribution toward an isotropic Gaussian through bounded characteristic-function gradients.</p>
+<p>We found a regime where those forces reverse the density-volume ranking without dimensional collapse. The important part is not that a score failed somewhere; every score fails somewhere if you bully it long enough. The important part is that familiar health checks stay reassuring while the sign is wrong.</p>
+<p>Two results from the current draft make this concrete:</p>
+<ul><li>On FashionMNIST with small geometric jitter, one setting has <strong>RankMe 31.58/32</strong> and <strong>89.1%</strong> backbone linear-probe accuracy. Full 32D JEPA-SCORE scores <strong>0.087 AUROC</strong> on histogram-matched patch-shuffled images, while the leading singular value alone reaches <strong>0.870</strong>.</li><li>On native 224×224 external LeJEPA ViT heads, exact 64D scores fall below chance on patch-shuffled Imagenette (<strong>0.228–0.260</strong>) and NINCO (<strong>0.287–0.345</strong>), while fitted feature-space baselines remain useful. These external checkpoints are not treated as the final word on LeJEPA; a clean native-resolution training control is part of the remaining work.</li></ul>
+<p>The theory gives the empirical anomaly a mechanism rather than a dramatic name. In 1D, we derive an inverse-density slope ceiling, a conditional valley-cliff bound, and a non-collapse window before global amplitude collapse. Bijective KL controls preserve positive density-volume correlation, so non-bijectivity alone does not explain the failure. The central analytical results are formalized in Lean 4 and checked by the kernel.</p>
+<p>The scope stays narrow. The main proposition is local and 1D. Sharp manifold and non-local-view constants remain open. Feature-space baselines need in-distribution anchors. The last numerical controls can still change table entries. None of this proves that JEPA-SCORE never works or that SIGReg is broken. It shows that full rank is not enough evidence that the density interpretation survived training.</p>
+<h2 id="my-role-in-the-autonomous-laboratory-usb-cable">My role in the autonomous laboratory: USB cable</h2>
+<p>There was no single majestic prompt and no autonomous lab meeting where the agents elected a principal investigator. I kept opening focused OpenCode sessions and carrying the relevant material between them: the wiki answer, the repo, the current PDF, raw ledgers, and the latest review.</p>
+<p>One session would adversarially review the paper. The next would fix the feedback. Another would perform an editorial pass and discover that the previous fix had introduced a new contradiction. Gemini and Kimi implemented, derived, criticized, and rewrote. Local Qwen handled the first explanation and parts of the home-lab workflow. Skills such as <code>ml-paper-writing</code>, <code>ml-training-recipes</code>, <code>academic-plotting</code>, and <code>humanizer</code> supplied checklists and constraints.</p>
+<p>My job was to keep each context window small enough to be useful, keep the API bill inside the atmosphere, and insist that claims be checked against code and evidence. Human-in-the-loop sometimes means being the message bus with a credit card.</p>
+<p>The review loop earned its electricity. It caught validation leakage, prose that disagreed with TSV files, missing baselines, overextended proofs, an AI co-author who could not accept legal responsibility, and figure text small enough to qualify as microfilm. Each criticism needed its own verification; a confident adversarial review can be wrong in the same confident tone as a confident abstract.</p>
+<p>That is also why the repository contains deterministic ledgers and the paper contains formal proofs. The authors reviewed the mathematical claims, citations, tests, and empirical entries. Lean checked the formalized results mechanically. Gemini and Kimi did a great deal of work, but they do not get to hide behind the keyboard when a number is wrong. Neither do we.</p>
+<h2 id="the-singularity-has-a-context-limit">The singularity has a context limit</h2>
+<p>A physician and a mathematician can now sit at a home machine and cover literature search, experiment implementation, mathematical derivation checks, Lean formalization, plotting, and hostile editorial review in days. The individual research unit has acquired an alarming amount of leverage. I find that genuinely fascinating, especially when the same machine also runs a soundboard for tabletop games.</p>
+<p>The leverage does not make a draft correct, peer-reviewed, or important by declaration. It makes iteration cheap enough that weak ideas can be killed quickly and interesting anomalies can be pursued before the evening disappears completely. The scarce inputs are still the question, the judgment that an anomaly deserves another seed, and the willingness to let a beloved hypothesis die when the control run tells it to.</p>
+<p>Kerem&#x27;s intuition started the loop. The agents supplied breadth and stamina. I supplied context plumbing, hardware, and the occasional instruction to stop admiring our own abstract. The resulting preprint belongs to the humans, including any mistakes that survive this final round.</p>
+<p>When the controls settle, the arXiv link will replace the pending label on the portfolio&#x27;s artifact card. Until then, the <a href="https://github.com/cango91/beyond-dimensional-collapse" target="_blank" rel="noreferrer noopener">public repository</a> has the code, TSV ledgers, figure scripts, and Lean proofs. Numbers quoted here describe the current draft and will move with it if the final experiments demand a correction.</p>
+    </div>
+  </article>
+  <nav class="art-nav" aria-label="Adjacent notes">
+    <a href="../">← All Lab Notes</a><a href="../scaling-local-llm-wiki/">← Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It</a><a href="../../">Portfolio ↗</a>
+  </nav>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Can Göloğlu · Plain HTML &amp; CSS · <a href="index.md">Raw Markdown</a></span>
+    <span><a href="../">← Lab Notes</a> · <a href="../../">Portfolio ↗</a></span>
+  </div>
+</footer>
+<script>(()=>{const r=document.documentElement;let dysLoaded=false;
+function loadDys(){if(dysLoaded)return;dysLoaded=true;['400','700'].forEach(w=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/${w}.css`;document.head.appendChild(l);});}
+function setTheme(t){r.dataset.theme=t;localStorage.setItem('theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f2f6f7':'#070b0e';const b=document.getElementById('btn-theme');if(b)b.textContent=t==='light'?'☾':'◐';}
+function setDys(on){r.dataset.dyslexia=on?'1':'0';localStorage.setItem('dyslexia',on?'1':'0');const b=document.getElementById('btn-dys');if(b)b.setAttribute('aria-pressed',String(on));if(on)loadDys();}
+setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+setDys(localStorage.getItem('dyslexia')==='1');
+document.getElementById('btn-theme')?.addEventListener('click',()=>setTheme(r.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('btn-dys')?.addEventListener('click',()=>setDys(r.dataset.dyslexia!=='1'));})();</script>
+</body>
+</html>

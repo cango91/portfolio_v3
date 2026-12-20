@@ -1,9 +1,36 @@
 [
   {
+    "title": "No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident",
+    "title_tr": "Arif'in Manchester'a Attığı Golü Ararken... JEPA-SCORE ve SIGReg'in sınırlarını keşfettim",
+    "slug": "jepa-score-sign-inversion",
+    "url": "notes/jepa-score-sign-inversion/",
+    "url_tr": "notes/jepa-score-sign-inversion/tr/",
+    "md_url": "notes/jepa-score-sign-inversion/index.md",
+    "md_url_tr": "notes/jepa-score-sign-inversion/tr/index.md",
+    "date": "2026-12-20",
+    "summary": "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.",
+    "summary_tr": "Kerem'in JEPA sorusu, kontrollerde ölen kesirli-bellek fikri, tam ranklı işaret tersinmesi ve bağlam penceresi kuryeliğine dönüşen araştırma süreci.",
+    "tags": [
+      "ml-research",
+      "jepa",
+      "sigreg",
+      "agentic-research",
+      "lean4"
+    ],
+    "project": "beyond-dimensional-collapse",
+    "repo": "https://github.com/cango91/beyond-dimensional-collapse",
+    "arxiv": "",
+    "reading_time": "8 min read",
+    "reading_time_tr": "8 dk okuma"
+  },
+  {
     "title": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It",
+    "title_tr": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It",
     "slug": "scaling-local-llm-wiki",
     "url": "notes/scaling-local-llm-wiki/",
+    "url_tr": "notes/scaling-local-llm-wiki/",
     "md_url": "notes/scaling-local-llm-wiki/index.md",
+    "md_url_tr": "notes/scaling-local-llm-wiki/index.md",
     "date": "2026-12-16",
     "summary": "Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.",
     "summary_tr": "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi.",
@@ -15,6 +42,8 @@
     ],
     "project": "second_brain",
     "repo": "https://github.com/cango91/llm-wiki-template",
-    "reading_time": "9 min read"
+    "arxiv": "",
+    "reading_time": "9 min read",
+    "reading_time_tr": "9 min read"
   }
 ]
