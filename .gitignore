@@ -2,6 +2,10 @@
 scripts/
 resumes/
 
+# Track the IW10-related scripts
+!scripts/check-budget.sh
+!scripts/minify-site.py
+
 # Misc
 node_modules/
 .DS_Store
