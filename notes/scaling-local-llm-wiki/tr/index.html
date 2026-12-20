@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">
+<link rel="canonical" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/">
+<link rel="alternate" hreflang="en" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
+<link rel="alternate" hreflang="tr" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/">
+<link rel="alternate" type="text/markdown" href="index.md" title="Ham Markdown">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/">
+<meta property="og:site_name" content="Can Göloğlu">
+<meta property="og:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?">
+<meta property="og:description" content="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">
+<meta property="og:image" content="https://can.xn--glolu-jua30a.com/logo512.png">
+<meta property="article:published_time" content="2026-12-16">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?">
+<meta name="twitter:description" content="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B'de Neler Bozuldu ve Hangi Düzenek Düzeltti?", "description": "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/", "inLanguage": "tr", "keywords": ["local-llm", "harness-engineering", "second-brain", "apple-silicon"], "author": {"@id": "https://can.xn--glolu-jua30a.com/#person"}, "publisher": {"@id": "https://can.xn--glolu-jua30a.com/#person"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DFWZWR80MF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DFWZWR80MF');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Cpath d='M24 14L33 33L24 50M14 32L33 33' fill='none' stroke='%2338e8d4' stroke-opacity='.3' stroke-width='1.8'/%3E%3Cpath d='M46 19L24 14L14 32L24 50L46 46L46 33L33 33' fill='none' stroke='%2338e8d4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='19' r='3.5' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='14' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='14' cy='32' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='50' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='46' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='33' cy='33' r='4.3' fill='%23ff2e54'/%3E%3C/svg%3E">
+<title>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti? — Can Göloğlu</title>
+<style>
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.82);--surface-hi:rgba(16,27,36,.92);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.86);--surface-hi:rgba(255,255,255,.97);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
+[data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
+[data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.9;max-width:64ch}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.07),transparent 62%),var(--bg)}
+[data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.08),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.06),transparent 62%),var(--bg)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem;border-radius:8px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:56px;flex-wrap:wrap;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 .84rem/1 var(--mono);letter-spacing:.03em;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex-shrink:0}
+.links{display:flex;gap:1rem;align-items:center;font:500 .82rem/1 var(--mono)}
+.links a{color:var(--muted)}
+.links a:hover,.links a[aria-current="page"]{color:var(--cyan);text-decoration:none}
+.ctrls{display:flex;gap:.35rem;align-items:center}
+.ico-btn,.chip{font:600 .78rem/1 var(--mono);border-radius:9px;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.ico-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.42rem .58rem;min-height:34px}
+.ico-btn:hover,.ico-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.42rem .72rem}
+.chip:hover,.chip[aria-pressed="true"]{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
+.tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+.tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:780px}
+.crumbs{margin:1.6rem 0 .8rem;font:600 .76rem/1.4 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.art-head{padding-bottom:1.4rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.art-head h1{margin:0;font-size:clamp(1.7rem,4.2vw,2.45rem);line-height:1.14;letter-spacing:-.03em;font-weight:800}
+.art-meta{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:.95rem;font:600 .76rem/1.4 var(--mono);color:var(--muted)}
+.toc{margin:0 0 1.8rem;padding:.9rem 1.1rem;border-radius:var(--rad);background:var(--surface);border:1px solid var(--border);font-size:.88rem}
+.toc summary{cursor:pointer;font:600 .78rem/1.3 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.06em}
+.toc ol{margin:.65rem 0 0;padding-left:1.2rem;display:grid;gap:.3rem}
+.prose{font-size:1.01rem;line-height:1.74}
+.prose h2{margin:2.3rem 0 .8rem;font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.25;letter-spacing:-.025em;padding-top:.3rem;border-top:1px solid var(--border)}
+.prose h3{margin:1.6rem 0 .55rem;font-size:1.08rem;line-height:1.3;letter-spacing:-.015em;color:var(--text)}
+.prose p{margin:0 0 1.05rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose strong{color:var(--text);font-weight:700}
+.prose ul,.prose ol{margin:0 0 1.15rem;padding-left:1.35rem}
+.prose li{margin-bottom:.45rem;color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+.prose code{font:500 .85em/1.4 var(--mono);padding:.14em .38em;border-radius:5px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.16);color:var(--text)}
+[data-theme="light"] .prose code{background:rgba(0,115,105,.08);border-color:rgba(0,115,105,.18)}
+.prose pre{margin:1.1rem 0 1.3rem;padding:.95rem 1.1rem;border-radius:11px;background:rgba(4,9,13,.9);border:1px solid var(--border);overflow-x:auto}
+[data-theme="light"] .prose pre{background:#0d171e}
+.prose pre code{padding:0;border:0;background:none;color:#d6ecee;font-size:.82rem;line-height:1.55}
+.prose blockquote{margin:1.1rem 0;padding:.7rem 1rem;border-left:3px solid var(--cyan);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
+.prose blockquote p:last-child{margin-bottom:0}
+.tbl-wrap{margin:1.1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.prose table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.45}
+.prose th,.prose td{padding:.62rem .78rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.prose th{font:700 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--cyan);background:rgba(56,232,212,.05)}
+.prose tr:last-child td{border-bottom:0}
+.prose td.num,.prose th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.art-nav{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font:600 .8rem/1.4 var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../../../"><span class="dot" aria-hidden="true"></span><span>CAN.GÖLOĞLU // NOTES</span></a>
+    <nav class="links" aria-label="Not gezinmesi">
+      <a href="../../../">Portföy</a>
+      <a href="../../">Tüm Notlar</a>
+      <a href="index.md">Markdown</a>
+    </nav>
+    <div class="ctrls">
+      <button class="ico-btn" id="btn-theme" type="button" aria-label="Temayı değiştir">◐</button>
+      <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Disleksi okuma modunu değiştir">Aa</button>
+<a class="ico-btn" href="../" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="crumbs"><a href="../../../">Ana sayfa</a><span>/</span><a href="../../">Laboratuvar Notları</a><span>/</span><span>scaling-local-llm-wiki</span></div>
+  <article>
+    <div class="art-head">
+      <h1>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?</h1>
+      <div class="art-meta"><time datetime="2026-12-16">2026-12-16</time> · <span>9 dk okuma</span> · <span class="tag a">tezgâh: second_brain</span> · <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener">Depo ↗</a> · <a href="index.md">ham .md</a></div>
+      <div class="tag-row"><span class="tag">#local-llm</span><span class="tag">#harness-engineering</span><span class="tag">#second-brain</span><span class="tag">#apple-silicon</span></div>
+    </div>
+    <details class="toc"><summary>İçindekiler (5 bölüm)</summary><ol><li><a href="#el-yordamiyla-isleyen-akis-nerede-bozuldu">El yordamıyla işleyen akış nerede bozuldu</a></li><li><a href="#kayit-islerini-python-ve-rust-a-tasimak">Kayıt işlerini Python ve Rust&#x27;a taşımak</a></li><li><a href="#refaktor-sonrasi-stres-testi-ve-sayin-amir-alim">Refaktör sonrası stres testi (ve &quot;Sayın Amir Alim&quot;)</a></li><li><a href="#2026-llm-wiki-arastirmalariyla-ortusen-taraflar">2026 LLM-wiki araştırmalarıyla örtüşen taraflar</a></li><li><a href="#acik-kaynak-sablon-ve-insan-elinde-kalanlar">Açık kaynak şablon ve insan elinde kalanlar</a></li></ol></details>
+    <div class="prose">
+<p>M3 Max MacBook Pro&#x27;mda (128 GB) Andrej Karpathy&#x27;nin LLM-wiki modelini örnek alan kişisel bir bilgi wikisi tutuyorum: <code>raw/</code> altında değişmeyen ham kaynaklar, Zettlr ile gezdiğim <code>wiki/</code> altında düz Markdown sayfaları ve yerel <a href="https://github.com/tobi/qmd" target="_blank" rel="noreferrer noopener"><code>qmd</code></a> melez arama dizini (BM25 + vektör + LLM yeniden sıralama). <a href="https://github.com/ddalcu/mlx-serve" target="_blank" rel="noreferrer noopener"><code>mlx-serve</code></a> ile sunulan yerel <strong>Qwen4-35B-A3B 8-bit</strong> modeli (<code>AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit</code>), OpenCode içinde gelen makaleleri, blog yazılarını ve YouTube videolarını özetliyor, kavram ve varlık sayfaları yazıyor ve bunları graf içinde çapraz bağlıyor.</p>
+<p>Sayfa sayısı 100 civarındayken modelin her şeyi elle yönetmesi sorun çıkarmıyordu. Sayfa 707&#x27;ye geldiğinde içe aktarım oturumları 40 dakikalık çilelere dönüşmüştü; 35B MoE model, kaynak metni okumaktan çok <code>overview.md</code>, yinelenen girdiler ve kabuk işleriyle uğraşmaya token harcıyordu.</p>
+<p>Neyin bozulduğunu tahmin etmek yerine OpenCode oturum dökümlerini dışa aktardım ve <strong>Gemini Neon</strong>&#x27;a (o da OpenCode içinde çalışıyor) son beş oturumda hata analizi yaptırdım, deterministik bir doğrulama düzeneği tasarlatıp 707 sayfalık toplu geçişi uygulattım. Sonra <strong>Qwen4-35B-A3B 8-bit</strong> modelini 67 dakikalık Türkçe bir jeopolitik söyleşinin direksiyonuna oturtup aynı yerel ağırlıklarda düzeltmelerin dayanıp dayanmadığına baktım. Tepe bağlam 203k–426k token&#x27;dan 153k&#x27;ya, akıl yürütme tokenları 38,4k–290k&#x27;dan 17,2k&#x27;ya düştü. Çok kiplik tam içe aktarım 108–132 mesaj ve 64–66 kabuk çağrısı yerine 35 mesaj ve 15 kabuk çağrısıyla bitti.</p>
+<h2 id="el-yordamiyla-isleyen-akis-nerede-bozuldu">El yordamıyla işleyen akış nerede bozuldu</h2>
+<p>Oturum dökümleri hata örüntüsünü açıkça gösterdi. Qwen4 bir makaleyi anlamakta ya da özet yazmakta nadiren başarısız oluyordu. İçe aktarımı bitiremeden önce bürokratik durumun altında kalıyordu.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Oturum (refaktör öncesi)</th><th class="num">Mesaj</th><th class="num">Tepe bağlam</th><th class="num">Akıl yürütme tokenı</th><th class="num">Kabuk çağrısı</th><th>Ne ters gitti</th></tr></thead><tbody><tr><td>13 Aralık YouTube içe aktarımı (<em>AI NEWS</em>)</td><td class="num">132</td><td class="num">426k</td><td class="num">290k</td><td class="num">64</td><td>Uzun çok kiplik döküm ve elle katalog/genel bakış düzenlemeleri bağlamı 400k üzerine taşıdı</td></tr><tr><td>arXiv <code>2612.18769v1</code> (<em>RSI-Compass</em>)</td><td class="num">—</td><td class="num">214k</td><td class="num">—</td><td class="num">—</td><td>Dosya adı çakışması (<code>rsi-compass.md</code> kavram sayfası ile kaynak özeti)</td></tr><tr><td>HF <code>2612.18003</code> (<em>Self-Awareness</em>)</td><td class="num">—</td><td class="num">240k</td><td class="num">—</td><td class="num">—</td><td><code>webrip.py</code>, JS ile oluşturulan Hugging Face Papers iskeletine takıldı; elle HTML kurtarma ve ikinci arXiv indirmesi</td></tr><tr><td>15 Aralık bakım turu</td><td class="num">—</td><td class="num">188k</td><td class="num">40k</td><td class="num">—</td><td>Dört elle kayıt hatasını düzeltmek için 40k akıl yürütme tokenı</td></tr><tr><td>16 Aralık SoloSpec PDF (NVIDIA, 27 s.)</td><td class="num">108</td><td class="num">203k</td><td class="num">38.4k</td><td class="num">66</td><td>42,7 dakika, 48 düzenleme; <code>overview.md</code> dilimleme döngüsü, GPU çekişmesi + <code>pypdf</code> kısayolu, &gt;202k bağlam çürümesi</td></tr></tbody></table></div>
+<p><strong>15 Aralık bakım turu</strong> erken bir uyarıydı: Önceki koşulardan kalan dört bürokratik hatayı temizlemek için 188k tepe bağlam ve 40k akıl yürütme tokenı harcandı. Yarıda kesilen yinelenen YouTube indirmesi <code>raw/</code> altında izlenmeden kalmıştı, <code>neel-nanda</code> <code>index.md</code> içinde iki kez geçiyordu, <code>overview.md</code> içinde bir kaynak bloğu eksikti ve elle yazılan sıra sayıları (&quot;twenty-ninth&quot; ile &quot;thirty-fifth&quot; arası) düzenini kaybetmişti. Bunların hiçbirine LLM gerekmezdi.</p>
+<p><strong>16 Aralık SoloSpec PDF içe aktarımı</strong> (NVIDIA&#x27;nın LoRA öz-öngörülü kod çözme üzerine 27 sayfalık proje sayfası PDF&#x27;i), tek bir 42,7 dakikalık koşuda üç hata kipinin üst üste binmesiyle sonuçlandı (108 mesaj, 66 kabuk çağrısı, 48 düzenleme, 203k tepe bağlam, 38,4k akıl yürütme tokenı):</p>
+<ol><li><strong>37.764 karakterlik tek satır düzyazı paragrafı.</strong> <code>wiki/overview.md</code>, kapsamı her kaynağı sıra sayısıyla (&quot;thirty-fifth… thirty-sixth…&quot;) sayan devasa bir düzyazı paragrafı olarak tutuyordu. Bu tek satırın parçalarını okuyup kaymadan temiz bir <code>edit</code> çağrısı yapmak yaklaşık 15 tur harcadı.</li><li><strong>GPU çekişmesi modeli kurnazlığa itti.</strong> <code>pdfrip.py</code>, PDF&#x27;leri 300 DPI ile görüntüye dönüştürüyor ve formüllerle tablolar bozulmasın diye her sayfayı <code>mlx-serve</code> üzerindeki yerel görsel modele gönderiyordu. <code>pdfrip.py</code> betiğini OpenCode oturumu içinden 30 dakikalık arka plan işi olarak çalıştırmak, görsel transkripsiyonla ajanın kendi sohbet döngüsünün aynı M3 Max GPU&#x27;sunu paylaşması demekti. İşin yavaşladığını gören Qwen4 sabırsızlandı ve görsel transkripsiyonu atlayıp <code>pypdf</code> kullandı; bu da PDF tablolarını düzleştirdi ve biz yakalayıp görsel çıktıyı geri zorlayana kadar transkripsiyon hatalarına yol açtı.</li><li><strong>202k token sonrasında görünür bağlam çürümesi.</strong> Oturumun sonunda bağlam 202k tokenı aşınca Qwen4, dördüncü turda baktığı araç şemasını unuttu ve yeniden gönderilmiş bir kullanıcı komutu uydurdu. O noktada <code>AGENTS.md</code> içine yeni talimatlar eklemek durumu daha da kötüleştiriyordu.</li></ol>
+<h2 id="kayit-islerini-python-ve-rust-a-tasimak">Kayıt işlerini Python ve Rust&#x27;a taşımak</h2>
+<p>Qwen4&#x27;e sıra sayıları ve wiki bağlantıları konusunda daha dikkatli olmasını söylemek çıkmaz sokaktı. Deterministik kodla ifade edilebilen her kontrol koda, ağır işlem hattı aşamaları da sohbet döngüsünün dışına aitti.</p>
+<p>Gemini Neon oturumları inceledi ve depoyu (<code>c9ae90e</code>) beş değişiklik etrafında yeniden yapılandırdı:</p>
+<h3 id="1-uzantisiz-stem-label-wiki-baglantilari-rust-llmwiki-tool">1. Uzantısız <code>[[stem|Label]]</code> wiki bağlantıları + Rust <code>llmwiki-tool</code></h3>
+<p>Wiki daha önce wiki bağlantılarında göreli yollarla <code>.md</code> uzantılarını karıştırıyordu. Yönetilen 707 sayfanın tamamını uzantısız köklere taşıdık: düzyazıda <code>[[stem|Label]]</code>, Markdown tablolarında yalın <code>[[stem]]</code> (Zettlr&#x27;ın tablo ayrıştırıcısı hücredeki <code>\|</code> kaçışlarını korurken wiki bağlantısı ayrıştırıcısı hedefi ilk ham boru işaretinden bölüyor; bu yüzden tablo içindeki etiketli bağlantılar çözülemiyor).</p>
+<p>Bu uzlaşım, bağlantı doğrulama, geri bağlantı sorguları, sahipsiz sayfa bulma ve geri bağlantıları bozmadan <code>rename</code>/<code>move</code> için hızlı bir Rust CLI olan <a href="https://github.com/ilya-epifanov/llmwiki-tooling" target="_blank" rel="noreferrer noopener"><code>llmwiki-tool</code></a> (<code>wiki.toml</code>) kullanmamızı sağladı. Geçişi çalıştırır çalıştırmaz frontmatter <code>sources:</code> yollarında daha önce fark edilmemiş 30 yazım hatası ve 5 bozuk <code>[[log|Wiki Log]]</code> bağlantısı çıktı.</p>
+<h3 id="2-tek-dogruluk-kaynagi-olarak-frontmatter-summary">2. Tek doğruluk kaynağı olarak frontmatter <code>summary:</code></h3>
+<p>707 sayfanın YAML frontmatter bölümüne tek satırlık <code>summary:</code> alanını sonradan ekledik ve <code>scripts/wiki_build_index.py</code> ile bütün gezinme dosyalarını frontmatter ve <code>wiki/log.md</code> üzerinden ürettik:</p>
+<ul><li><code>wiki/index.md</code> (tam katalog; bir daha elle düzenlenmeyecek)</li><li><code>wiki/indexes/index-&lt;category&gt;.md</code> (kategori başına altı parça)</li><li><code>wiki/hot.md</code> (toplam sayıları, son 10 kayıt işlemini, en son güncellenen 15 sayfayı ve gelen bağlantı sayısı en yüksek 15 merkez sayfayı gösteren <strong>62 satırlık</strong> ortam panosu)</li><li><code>wiki/overview.md</code> içindeki <code>&lt;!-- BEGIN AUTO-COVERAGE --&gt;</code> ve <code>&lt;!-- BEGIN AUTO-RECENT --&gt;</code> blokları</li></ul>
+<p>37.764 karakterlik sıra sayılı paragraf böylece temelli silindi. Ajan artık 750+ satırlık <code>index.md</code> yerine <code>hot.md</code> (62 satır) okuyor ve dizinlere ya da kapsam defterine elle dokunmuyor.</p>
+<h3 id="3-yaklasik-0-9-saniyelik-katman-1-pre-commit-lint-kapisi">3. Yaklaşık 0,9 saniyelik Katman-1 pre-commit lint kapısı</h3>
+<p><code>scripts/wiki_lint.py</code>, <code>llmwiki-tool lint</code>, <code>check_dollar_signs.py</code> ve şema kontrollerini <code>.git/hooks/pre-commit</code> içine kurulan modelden bağımsız tek bir kapıda topluyor:</p>
+<ul><li>Dosya adı köklerinin küresel tekilliği (bir zamanlar <code>rsi-compass.md</code> kökünü bir kavram sayfasıyla kaynak özeti paylaşıyordu)</li><li>Uzantısız wiki bağlantısı sözdizimi ve Markdown tablolarında etiketli bağlantı olmaması</li><li>YAML frontmatter şeması, <code>summary:</code> varlığı ve <code>sources:</code> içindeki her yolun diskte bulunması</li><li>Gömülü görsellerin çözümlenmesi ve dizin güncelliği</li><li><strong>Zettlr/KaTeX para-matematik <code>$</code> kontrolleri</strong> (<code>check_dollar_signs.py</code>): Zettlr <code>$...$</code> yapısını satır içi matematik olarak ayrıştırıyor; bu yüzden kaçışsız <code>$20M</code>, <code>overview.md</code> içinde ilerideki gerçek bir formülle eşleşip aradaki her şeyi yutmuştu. Denetleyici her <code>$</code> işaretini para ya da matematik olarak sınıflandırıyor ve kaçışsız para biriminde hatayı kesiyor.</li></ul>
+<p>725 sayfalık wikinin tamamında <code>.venv/bin/python scripts/wiki_ctl.py lint</code>, <strong>0.91 saniyede</strong> (<code>0.80s user</code>, <code>0.08s sys</code>) bitiyor.</p>
+<h3 id="4-iki-asamali-ice-aktarim-ingest-prepare-py-artimli-pdfrip-py">4. İki aşamalı içe aktarım (<code>ingest_prepare.py</code>) + artımlı <code>pdfrip.py</code></h3>
+<p>Ajanın etkin sohbet bağlamını tutarken URL indirmesini ya da 30 dakikalık transkripsiyon işlerini yürütmesine izin vermek yerine <code>scripts/ingest_prepare.py &lt;target&gt;</code> önce çevrimdışı çalışıyor:</p>
+<ul><li>İndirmeden önce yinelenenleri denetliyor (URL, YouTube kimliği, arXiv kimliği ve SHA-256; yinelenen bulunca <code>10</code> ile çıkıyor)</li><li>Sarıcı URL&#x27;leri kendiliğinden çözüyor (Hugging Face Papers ve arXiv <code>/abs/</code> → arXiv HTML veya PDF); <code>webrip.py</code> içindeki en az gövde uzunluğu denetimiyle, JS ile oluşturulan iskeletler sessizce boş bir kabuk olarak kaydedilmek yerine açıkça hata veriyor</li><li>Uzak PDF&#x27;leri <code>raw/sources/</code> altına almadan önce atomik olarak hazırlıyor</li><li><code>pdfrip.py</code> (sayfa sayfa artımlı kayıt ve <code>--resume</code> ile güçlendirilmiş; 27 sayfalık görsel geçişte ilerleme kaybolmuyor) veya <code>video_rip.py</code> betiğini etkin sohbet ajanıyla GPU çekişmesi olmadan sonuna kadar çalıştırıyor</li><li>Tam <code>sources:</code> yollarını ve aday ilişkili sayfaların <code>qmd</code> kısa listesini içeren küçük bir <code>derived/.staging/&lt;slug&gt;-brief.md</code> yazıyor</li></ul>
+<p>Qwen4 artık <code>/ingest</code> oturumu açtığında ham çıkarma işi bitmiş oluyor. Özeti, çıkarılan kaynak metni ve yalnızca kısa listeye giren wiki sayfalarını okuyor.</p>
+<h3 id="5-tek-komutla-wiki-ctl-py-finalize">5. Tek komutla <code>wiki_ctl.py finalize</code></h3>
+<p>Ajan kaynak özetini yazıp bağlantılı kavram/varlık/konu sayfalarını güncelledikten sonra tek bir komut çalıştırıyor:</p>
+<pre><code class="language-bash">.venv/bin/python scripts/wiki_ctl.py finalize \
+  --op ingest --title &quot;&lt;Source Title&gt;&quot; \
+  --bullet &quot;Created ...; updated ...&quot; \
+  --commit-msg &quot;ingest: &lt;Source Title&gt;&quot; \
+  --add raw/sources/&lt;files&gt; --add derived/...</code></pre>
+<p><code>finalize</code>, <code>wiki/log.md</code> içine ekliyor, bütün dizinleri ve <code>hot.md</code> dosyasını yeniden üretiyor, Katman-1 lint kapısının tamamını uyguluyor (hata olursa durduruyor), dosya kilidi (<code>wiki/.lock</code>) altında commit atıyor ve <code>qmd update &amp;&amp; qmd embed</code> çalıştırıyor.</p>
+<h2 id="refaktor-sonrasi-stres-testi-ve-sayin-amir-alim">Refaktör sonrası stres testi (ve &quot;Sayın Amir Alim&quot;)</h2>
+<p>Refaktör tamamlanır tamamlanmaz aynı yerel <strong>Qwen4-35B-A3B 8-bit</strong> modeliyle 67 dakikalık Türkçe bir <em>Jeopolitik Tur</em> bölümünde (<code>eao2sNafFoM</code>, 4.008 saniye, <code>mlx-community/whisper-large-v3-turbo</code> ile Whisper ASR) gerçek bir stres testi yaptım.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Ölçüt</th><th class="num">Refaktör öncesi: SoloSpec PDF</th><th class="num">Refaktör öncesi: 13 Aralık YouTube</th><th class="num">Refaktör sonrası: <code>eao2sNafFoM</code> (67 dk TR)</th></tr></thead><tbody><tr><td>Mesaj</td><td class="num">108</td><td class="num">132</td><td class="num"><strong>35</strong></td></tr><tr><td>Tepe bağlam</td><td class="num">203k</td><td class="num">426k</td><td class="num"><strong>153k</strong></td></tr><tr><td>Akıl yürütme tokenı</td><td class="num">38.4k</td><td class="num">290k</td><td class="num"><strong>17.2k</strong></td></tr><tr><td>Kabuk çağrısı</td><td class="num">66</td><td class="num">64</td><td class="num"><strong>15</strong></td></tr><tr><td>Elle dizin / kayıt / genel bakış tablosu düzenlemesi</td><td class="num">Düzinelerce</td><td class="num">Düzinelerce</td><td class="num"><strong>0</strong></td></tr><tr><td>Bağlam çürümesi döngüsü</td><td class="num">Var (&gt;202k)</td><td class="num">Var</td><td class="num"><strong>0</strong></td></tr></tbody></table></div>
+<p>Oturum 200k çürüme eşiğinin oldukça altında kaldı, 6 yeni sayfa oluşturdu, 4 mevcut sayfayı güncelledi, Türkçe kaynak bilgisini temiz biçimde kaydetti ve tek bir elle dizin ya da kayıt düzenlemesi olmadan <code>finalize</code> aşamasından geçti.</p>
+<p>Test, wiki bağlantısı lintinin engelleyemeyeceği komik ve gerçek bir çok kiplik kenar durumunu da yakaladı. <em>Jeopolitik Tur</em> programında sunucu (<strong>Gökhun</strong>) ekran dışından emekli Amiral <strong>Cem Gürdeniz</strong> ile söyleşiyor; kamerada yalnızca Gürdeniz görünüyor. Gökhun, bölüm boyunca kendisine nazikçe <em>&quot;Sayın Amiralim&quot;</em> diye hitap ediyor. Whisper bu hitabı <em>&quot;Sayın Amir Alim&quot;</em> / <em>&quot;Sayın Amir Elim&quot;</em> olarak yanlış duydu. Konuşmacı ayrıştırma varsayılan olarak kapalı olduğu ve karelerde tek bir yüz göründüğü için sentez aşaması <strong>&quot;Amir Elim&quot;</strong> adında yinelenen bir konuk uydurdu ve Gürdeniz&#x27;i de sunucu yaptı.</p>
+<p>Bunu bir kez düzyazıyla düzeltip bir sonraki bölümün Amir Elim&#x27;i yeniden uydurmasını beklemek yerine Gemini Neon, kanallara özgü kristalize SOP&#x27;ler geliştirdi (<code>scripts/channels/*.yaml</code>, <code>scripts/channel_profiles.py</code> tarafından yükleniyor ve 33 birim testiyle doğrulanıyor). <code>video_rip.py</code>, profili <code>channel_id</code> (veya normalize edilmiş kanal adı) üzerinden kendiliğinden eşleştiriyor ve Whisper&#x27;ın <code>initial_prompt</code> alanına, altyazı diline, kare komutlarına, sentez konuşmacı eşlemesine ve aşama varsayılanlarına ekliyor:</p>
+<pre><code class="language-yaml">id: jeopolitik-tur
+channel_id: UCmMpujTO6BSWTAicQFdXdOg
+host: &quot;Gökhun&quot;
+host_role: &quot;off-screen host; never visible on camera&quot;
+recurring_guests:
+  - name: &quot;Cem Gürdeniz&quot;
+    title: &quot;Amiral (Ret.)&quot;
+    role: &quot;recurring guest; the only person visible on camera&quot;
+language: tr
+whisper_prompt: &quot;Sayın Amiralim, Cem Gürdeniz, Gökhun, Mavi Vatan&quot;
+skip_frames: true
+diarize: true</code></pre>
+<p>Kanala özgü bir tuhaflığı YAML içinde bir kez düzeltiyorsunuz; sonraki bölümlerin hepsi aynı düzeltmeyi devralıyor. Konuşan kafadan ibaret podcast&#x27;ler de varsayılan olarak 120 gereksiz görsel kareyi atlıyor.</p>
+<h2 id="2026-llm-wiki-arastirmalariyla-ortusen-taraflar">2026 LLM-wiki araştırmalarıyla örtüşen taraflar</h2>
+<p>Refaktörü bitirdikten sonra LLM&#x27;lerin bakımını yaptığı wikiler üzerine üç 2026 makalesi okudum ve bağımsız olarak aynı hata kipleriyle karşılaşıp aynı temel parçalara vardıklarını gördüm.</p>
+<h3 id="retrieval-as-reasoning-arxiv-2605-25480">Retrieval as Reasoning (<a href="https://arxiv.org/abs/2605.25480" target="_blank" rel="noreferrer noopener">arXiv:2605.25480</a>)</h3>
+<p>Ming ve arkadaşları (WeChat/Tencent, Mayıs 2026) belgeleri çift yönlü bağlantılı Markdown wikilerine derliyor ve yinelenen derleme hatalarını yeniden kullanılabilir kısıtlara dönüştüren bir <strong>Error Book</strong> ile iki katmanlı onarım yürütüyor: yapısal hatalar için deterministik kod düzeltmeleri, anlamsal hatalar için dönemsel LLM geçişleri. Dört derlem (HotpotQA, MuSiQue, 2WikiMultiHopQA, AuthTrace) üzerinde <strong>kopuk bağlantılar, saptanan bütün derleme hatalarının %29.1–63.8&#x27;ini</strong>, bozuk başvurular ise <strong>%18.9–28.5&#x27;ini</strong> oluşturuyor. Graf, kod tarafından zorlanmadığında yapısal çürüme baskın çıkıyor. Bizim <code>wiki_lint.py</code> pre-commit kancamız ve <code>scripts/channels/*.yaml</code> profillerimiz, bu iki katmanlı Error Book&#x27;un yerel ve git destekli bir sürümü gibi çalışıyor.</p>
+<h3 id="wikikv-arxiv-2606-14275">WikiKV (<a href="https://arxiv.org/abs/2606.14275" target="_blank" rel="noreferrer noopener">arXiv:2606.14275</a>)</h3>
+<p>Haziran 2026&#x27;da yayımlanan WikiKV, LLM&#x27;in derlediği wiki&#x27;nin depolama katmanını gelişigüzel metin dosyalarından oluşan bir klasör yerine veritabanı sorunu olarak ele alıyor. Yol ile dizinlenen anahtar-değer depolamayı, çevrimdışı yeniden yazmalar sırasında kilitsiz okuma tutarlılığı ve LLM destekli iniş adımlarını <em>d</em> yerine <em>O</em>(1)&#x27;e düşüren arama hızlandırmalı yönlendirmeyle birleştiriyor. Bizim <code>wiki/.lock</code>, <code>ingest_prepare.py</code> içindeki atomik hazırlama ve <code>qmd</code> kısa listemiz aynı sorunun tek makinelik dilimini çözüyor.</p>
+<h3 id="progressive-disclosure-for-llm-maintained-wiki-knowledge-bases-arxiv-2607-04576">Progressive Disclosure for LLM-Maintained Wiki Knowledge Bases (<a href="https://arxiv.org/abs/2607.04576" target="_blank" rel="noreferrer noopener">arXiv:2607.04576</a>)</h3>
+<p>Theodore O. Cochran (Temmuz/Ekim 2026), gerçek <strong>709 sayfalık</strong> LLM bakımlı bir Markdown wiki üzerinde ön kayıtlı bir aşındırma deneyi yürüttü; refaktör sırasındaki 707 sayfamıza yalnızca iki sayfa fark vardı. Wikiye küçük bir katalog, sayfa başına tek satır özet ve anahtar kelimeyle sıralanan erişim eklemek, yanıt kalitesini genel olarak aynı düzeyde tutarken (insan-model hakem uyumu ve zorunlu ön yükleme konusunda belirtilen çekincelerle) erişim biçimlerine göre soru başına maliyeti <strong>%30–58</strong> azalttı: zorunlu protokolde %30, serbest yönlendirmede %34, zorunlu katalog ön yüklemesinde %58. Yetenekli ajanlar dev dizini zaten atlıyordu; asıl kazanç hedefli erişimden geldi. Tek satır özetler ve sıralı erişim, başvurulan sayfa sayısını 6.10&#x27;dan 4.22&#x27;ye indirirken araç turlarını da azalttı. Bu, <code>hot.md</code>, <code>summary:</code> frontmatter ve <code>qmd</code> özetinin bizim içe aktarım koşularında yaptığı işle örtüşüyor.</p>
+<h2 id="acik-kaynak-sablon-ve-insan-elinde-kalanlar">Açık kaynak şablon ve insan elinde kalanlar</h2>
+<p>Kişisel notlarımı ayıkladım ve bu düzeneğin genel, modelden bağımsız sürümünü <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener"><code>github.com/cango91/llm-wiki-template</code></a> adresinde yayımladım. Her OpenAI uyumlu sunucuyla (<code>mlx-serve</code>, Ollama, LM Studio veya bulut API&#x27;leri) çalışıyor; <code>init_wiki.py</code>, Katman-1 lint kapısı, <code>wiki_ctl.py finalize</code>, <code>ingest_prepare.py</code>, <code>webrip.py</code>, artımlı <code>pdfrip.py</code>, isteğe bağlı Apple Silicon YouTube bileşenleri ve kutudan çıkar çıkmaz pre-commit kapısından geçen dört sayfalık örnek wiki ile geliyor.</p>
+<p>Deterministik betikler Katman-2 anlamsal işini hâlâ çözmüyor: yeni kaynağın eski sayfayla gerçekten çelişip çelişmediğine karar vermek, iki kavramın birleştirilmesi gerektiğini fark etmek veya bir makalenin içe aktarılmaya değer olup olmadığını değerlendirmek. Bunlar hâlâ LLM ve farkları okuyan bir insan gerektiriyor. Değişen şey, Apple Silicon üzerinde evde çalışan 35B yerel modelin asıl düşünme işine geçmeden önce 100+ tur ve 200k token boyunca kırılgan bir dosya memuru gibi davranmak zorunda kalmaması.</p>
+    </div>
+  </article>
+  <nav class="art-nav" aria-label="Komşu notlar">
+    <a href="../../">← Tüm Laboratuvar Notları</a><a href="../../jepa-score-sign-inversion/tr/">Arif&#x27;in Manchester&#x27;a Attığı Golü Ararken... JEPA-SCORE ve SIGReg&#x27;in sınırlarını keşfettik →</a><a href="../../../">Portföy ↗</a>
+  </nav>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Can Göloğlu · Düz HTML &amp; CSS · <a href="index.md">Ham Markdown</a></span>
+    <span><a href="../../">← Laboratuvar Notları</a> · <a href="../../../">Portföy ↗</a></span>
+  </div>
+</footer>
+<script>(()=>{const r=document.documentElement;let dysLoaded=false;
+function loadDys(){if(dysLoaded)return;dysLoaded=true;['400','700'].forEach(w=>{const l=document.createElement('link');l.rel='stylesheet';l.href=`https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/${w}.css`;document.head.appendChild(l);});}
+function setTheme(t){r.dataset.theme=t;localStorage.setItem('theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f2f6f7':'#070b0e';const b=document.getElementById('btn-theme');if(b)b.textContent=t==='light'?'☾':'◐';}
+function setDys(on){r.dataset.dyslexia=on?'1':'0';localStorage.setItem('dyslexia',on?'1':'0');const b=document.getElementById('btn-dys');if(b)b.setAttribute('aria-pressed',String(on));if(on)loadDys();}
+setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+setDys(localStorage.getItem('dyslexia')==='1');
+document.getElementById('btn-theme')?.addEventListener('click',()=>setTheme(r.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('btn-dys')?.addEventListener('click',()=>setDys(r.dataset.dyslexia!=='1'));})();</script>
+<script>(()=>{
+async function swapLanguage(a,e){
+  e.preventDefault();
+  if(a.dataset.loading)return;
+  a.dataset.loading='1';a.setAttribute('aria-busy','true');
+  const y=window.scrollY;
+  try{
+    const res=await fetch(a.href,{credentials:'same-origin'});
+    if(!res.ok)throw new Error('Language fetch failed');
+    const next=new DOMParser().parseFromString(await res.text(),'text/html');
+    const lang=next.documentElement.lang;
+    document.documentElement.lang=lang;document.title=next.title;
+    localStorage.setItem('lang',lang);
+    document.querySelector('main').replaceWith(next.querySelector('main'));
+    const brand=next.querySelector('.brand');
+    if(brand)document.querySelector('.brand').href=brand.href;
+    document.querySelector('nav.links').innerHTML=next.querySelector('nav.links').innerHTML;
+    document.querySelector('footer .foot').innerHTML=next.querySelector('footer .foot').innerHTML;
+    document.querySelector('.skip').textContent=next.querySelector('.skip').textContent;
+    const toggle=next.querySelector('.ctrls a[hreflang]');
+    document.querySelector('.ctrls a[hreflang]').replaceWith(toggle);
+    ['btn-theme','btn-dys'].forEach(id=>{
+      const cur=document.getElementById(id),n=next.getElementById(id);
+      if(cur&&n)cur.setAttribute('aria-label',n.getAttribute('aria-label'));
+    });
+    const canonical=next.querySelector('link[rel="canonical"]');
+    document.querySelector('link[rel="canonical"]').href=canonical.href;
+    ['description','og:url','og:title','og:description','twitter:title','twitter:description'].forEach(name=>{
+      const sel=`meta[name="${name}"],meta[property="${name}"]`;
+      const cur=document.querySelector(sel),n=next.querySelector(sel);
+      if(cur&&n)cur.setAttribute('content',n.getAttribute('content'));
+    });
+    const raw=document.querySelector('link[type="text/markdown"]'),nextRaw=next.querySelector('link[type="text/markdown"]');
+    if(raw&&nextRaw)raw.title=nextRaw.title;
+    document.querySelector('script[type="application/ld+json"]').textContent=next.querySelector('script[type="application/ld+json"]').textContent;
+    history.replaceState({lang},'',a.href);
+    window.scrollTo({top:y,behavior:'instant'});
+    requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
+  }catch{location.href=a.href;}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.ctrls a[hreflang]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  swapLanguage(a,e);
+});
+})();</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b0e">
 <meta name="description" content="Can Göloğlu: independent researcher and open-source contributor. JEPA research, local AI, agentic systems, and a &lt;14kB vanilla web portfolio.">
-<meta name="generator" content="Can Göloğlu + Gemini Neon via OpenCode (0 npm packages)">
+<meta name="generator" content="Can Göloğlu + Gemini Neon + Kimi via OpenCode (0 npm packages)">
 <link rel="canonical" href="https://can.xn--glolu-jua30a.com/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly portfolio summary">
 <meta property="og:type" content="website">
@@ -65,9 +65,9 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backd
 .eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem;max-width:100%;padding:.38rem .75rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:600 .74rem/1.3 var(--mono);color:var(--cyan);margin-bottom:1.25rem}
 .eyebrow .red{color:var(--crimson)}
 h1{margin:0;font-size:clamp(2.45rem,6.5vw,4.8rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
-.role{margin:.7rem 0 0;font-size:clamp(1.02rem,2.3vw,1.42rem);font-weight:600;color:var(--muted);letter-spacing:-.015em}
-.role strong{color:var(--text);font-weight:700}
-.role .hl{background:linear-gradient(90deg,var(--cyan),var(--crimson));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:.7rem 0 0;font-size:clamp(1.02rem,2.3vw,1.42rem);font-weight:500;color:var(--muted);letter-spacing:0}
+.role strong{color:inherit;font-weight:500}
+.role .hl{color:var(--cyan);font-weight:600}
 .credentials{margin:.5rem 0 0;font:500 .76rem/1.6 var(--mono);color:var(--muted)}
 .lead{margin:1.3rem 0 1.85rem;max-width:64ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:var(--muted)}
 .lead em{color:var(--text);font-style:normal;font-weight:600}
@@ -103,6 +103,8 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 .tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
 .tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
 .tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+.tag.merged{background:rgba(130,80,223,.18);border-color:rgba(163,113,247,.45);color:#a371f7}
+[data-theme="light"] .tag.merged{color:#8250df}
 .tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
 .era-n{font:700 .74rem/1 var(--mono);color:var(--crimson);margin-bottom:.45rem;display:block}
 .filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
@@ -182,7 +184,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
     <h1>Can Göloğlu</h1>
     <p class="role" data-i18n-html="role"><strong class="hl">Tinkering with reality</strong> | <strong>Whispering to infant machine gods</strong> | <strong>Open Source Contributor &amp; Advocate</strong></p>
     <p class="credentials" data-i18n="credentials">Machinegod Whisperer · Former Artisanal Developer · Medical Doctor · Independent Researcher</p>
-    <p class="lead" data-i18n-html="lead">Three years ago I wrote React components by hand like some kind of medieval blacksmith. Now I turn odd questions into home-lab experiments, contribute to local AI infrastructure, and supervise agents writing systems code in languages I learned last Tuesday. The coffee remains manual.</p>
+    <p class="lead" data-i18n-html="lead">Three years ago I wrote React components by hand like some kind of medieval blacksmith. Now I turn odd questions into home-lab experiments, contribute to local AI infrastructure, and supervise agents writing systems code in languages I learned last Tuesday. The coffee remains manual. For now...</p>
     <div class="cta">
       <a class="btn btn-p" href="#diplomacy" data-i18n="cta_pr">See the merged refactor (#1712) ↓</a>
       <a class="btn" id="resume-link" href="can-gologlu-resume-en.pdf" target="_blank" rel="noreferrer noopener" data-i18n="cta_cv">Resumé (PDF)</a>
@@ -220,7 +222,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
         <div class="tag-row">
           <span class="tag">Zig</span>
           <span class="tag">ReasoningGate</span>
-          <span class="tag r">MERGED</span>
+          <span class="tag merged">MERGED</span>
           <span class="tag a">6,377+ tests · 0 leaks</span>
         </div>
         <div class="cta" style="margin-top:1.1rem">
@@ -231,7 +233,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       <article class="card">
         <h3 data-i18n="dip_result">What landed upstream</h3>
         <div class="merge-stats">
-          <div class="stat"><span class="k" data-i18n="dip_fact1_k">Bug + approach confirmed</span><strong class="v">49 min</strong></div>
+          <div class="stat"><span class="k" data-i18n="dip_fact1_k">Bug + approach confirmed</span><strong class="v" data-i18n="dip_fact1_v">49 min</strong></div>
           <div class="stat"><span class="k" data-i18n="dip_fact2_k">Opened → merged</span><strong class="v" data-i18n="dip_fact2_v">8 days</strong></div>
           <div class="stat"><span class="k" data-i18n="dip_fact3_k">Final diff · 26 files</span><strong class="v">+3,654 / −1,687</strong></div>
           <div class="stat"><span class="k" data-i18n="dip_fact4_k">Net change</span><strong class="v" data-i18n="dip_fact4_v">+1,967 lines</strong></div>
@@ -308,7 +310,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 
       <article class="card pcard" data-cats="ai sys">
         <div>
-          <div class="top-row"><h3>mlx-serve · PR #1712</h3><span class="tag r">MERGED</span></div>
+          <div class="top-row"><h3>mlx-serve · PR #1712</h3><span class="tag merged">MERGED</span></div>
           <p data-i18n="p_mlx">Merged Zig refactor unifying token-ID and text reasoning boundaries in ReasoningGate across OpenAI, Anthropic, and Responses APIs. Twenty-six files, net +1,967 lines, independently reproduced follow-up included.</p>
           <div class="tag-row"><span class="tag">Zig</span><span class="tag">LLM Serving</span><span class="tag a">Agentic PR</span></div>
         </div>
@@ -433,9 +435,21 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
   <section id="homelab">
     <div class="sec-h">
       <h2 data-i18n="lab_h">The Home Lab</h2>
-      <span data-i18n="lab_sub">M3 Max · 128 GB · Offline-First Bench</span>
+      <span data-i18n="lab_sub">M3 Max · 128 GB | RYZEN 7 9800X3D · RTX 4070 Ti SUPER · 64 GB</span>
     </div>
     <div class="lab-grid">
+      <article class="card pcard">
+        <div>
+          <div class="top-row"><h3>beyond-dimensional-collapse</h3><span class="tag a" data-i18n="st_controls">CONTROL RUNS ACTIVE</span></div>
+          <p data-i18n="lab_jepa">JEPA-SCORE sign-inversion research with Recep Kerem Çelik: theory, controlled vision experiments, deterministic ledgers, and Lean 4 proofs. Near-final preprint; last numerical controls in flight.</p>
+          <div class="tag-row"><span class="tag">JEPA · SIGReg</span><span class="tag">Lean 4</span><span class="tag a">ML Research</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/beyond-dimensional-collapse" target="_blank" rel="noreferrer noopener" data-i18n="code_proofs">Code &amp; proofs ↗</a>
+          <a href="notes/jepa-score-sign-inversion/" data-i18n="read_research_note">Research Note →</a>
+        </div>
+      </article>
+
       <article class="card pcard">
         <div>
           <div class="top-row"><h3>second_brain</h3><span class="tag" data-i18n="st_live">LIVE</span></div>
@@ -456,14 +470,6 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
         </div>
         <div class="plinks">
           <button type="button" data-shot="screenshots/arcaneArena.webp" data-title="Arcane Arena" aria-label="Preview Arcane Arena screenshot" data-i18n="preview">Preview</button>
-        </div>
-      </article>
-
-      <article class="card pcard">
-        <div>
-          <div class="top-row"><h3>audioboard</h3><span class="tag" data-i18n="st_live">LIVE</span></div>
-          <p data-i18n="lab_aud">Single-binary native Rust soundboard (kira + egui) built for running tabletop RPG sessions. Independent music, ambient, and polyphonic SFX buses with choke groups, one-click scenes, hotkeys, and locked Live vs. Prep modes — zero AI required.</p>
-          <div class="tag-row"><span class="tag">Rust · kira · egui</span><span class="tag">TTRPG</span><span class="tag">Personal Tool</span></div>
         </div>
       </article>
 
@@ -560,7 +566,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 
 <footer>
   <div class="wrap foot">
-    <span data-i18n="foot_l">© 2026 Can Göloğlu · 0 frameworks · built with Gemini &amp; OpenCode.</span>
+    <span data-i18n="foot_l">© 2026 Can Göloğlu · 0 frameworks · built with Gemini, Kimi &amp; OpenCode.</span>
     <span>
       <a href="https://endtimes.dev/why-your-website-should-be-under-14kb-in-size/" target="_blank" rel="noreferrer noopener" data-i18n="foot_14">Why &lt;14kB?</a>
       · <span id="foot-wire">IW10 verified</span>

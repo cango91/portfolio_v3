@@ -15,41 +15,41 @@ repo: "https://github.com/cango91/beyond-dimensional-collapse"
 reading_time: "8 min read"
 ---
 
-At 21:51 on 16 December 2026, Recep Kerem Çelik opened a session against my `second_brain` wiki and typed:
+At 9:51 PM on 16 December 2026, Recep Kerem Çelik opened a session against my `second_brain` wiki and typed:
 
 > query wiki and explain jepa to a maths major.
 
-A local Qwen4 model searched the wiki and answered. That should have been the end of it. Nine minutes later Kerem asked whether information theory could predict how compact a representation should become from the way information was packed. At 22:10 we were discussing fractional derivatives, fuzzy states, and memory. At 22:25 the idea had its own repository and instructions to build a cheap empirical test.
+A local Qwen4 model searched the wiki and answered. That should have been the end of it. Nine minutes later Kerem asked whether information theory could predict how compact a representation should become from the way information was packed. At 10:10 PM we were discussing fractional derivatives, fuzzy states, and memory. At 10:25 PM the idea had its own repository and instructions to build a cheap empirical test.
 
 Four days later, we have a near-final preprint: **Full Rank Is Not Enough: Jacobian Sign Inversion in Gaussianized JEPAs**, by Kerem and me, with equal contribution. It contains variational bounds, controlled experiments, public TSV ledgers, and Lean 4 proofs checked without `sorry`. It also contains a warning label from reality: the last control experiments are still running, so some numerical entries may change before the arXiv upload.
 
-Levent Alpöge can keep Anthropic's Claude budget. This particular fire started with a mathematician, a local wiki, and a question that refused to stay answered.
+Levent Alpöge's recent work with Claude is the headline-scale example of a mathematician collaborating with AI. Our home-lab version started with Kerem, a local wiki, and a question that refused to stay answered.
 
-## 21:51: a wiki question with no respect for evening plans
+## 9:51 PM: a wiki question with no respect for evening plans
 
 The timeline is almost offensively short:
 
 | Time | What happened |
 | --- | --- |
-| 21:51 | Kerem asks the wiki for a mathematical explanation of JEPA. |
-| 22:00 | He asks whether information theory puts a bound on representation compactness. |
-| 22:10 | The discussion becomes fractional memory, fuzzy regimes, and Jacobian estimation. |
-| 22:25 | We create an experiment repo and choose tests that can run on the home lab or cheap compute. |
-| 22:55 | The first synthetic results already include the sign inversion that will outlive the original project. |
+| 9:51 PM | Kerem asks the wiki for a mathematical explanation of JEPA. |
+| 10:00 PM | He asks whether information theory puts a bound on representation compactness. |
+| 10:10 PM | The discussion becomes fractional memory, fuzzy regimes, and Jacobian estimation. |
+| 10:25 PM | We create an experiment repo and choose tests that can run on the home lab or cheap compute. |
+| 10:55 PM | The first synthetic results already include the sign inversion that will outlive the original project. |
 
 Kerem's contribution to this beginning matters more than the prompt count suggests. "Make a breakthrough" is a useless instruction. His suspicion was specific: if a mapping packs information, its structure should constrain the achievable compactness, and the Jacobian should have something to say about it. That gave the agents somewhere interesting to dig.
 
-The agents could search literature, formalize alternatives, write training code, and run another seed without negotiating for dinner. I supplied the wiki, the local hardware, and the increasingly questionable decision to keep the session open. Kerem supplied the mathematical itch. The project began because the itch survived contact with an answer.
+The agents could search literature, formalize alternatives, write training code, and run another seed without negotiating for dinner. I supplied the wiki and hardware, then ran focused sessions mostly in sequence, sometimes in parallel. Each was allowed to finish its stated objective; whether that "finished" survived verification was a separate question. Kerem supplied the mathematical itch. The project began because the itch survived contact with an answer.
 
 ## The first hypothesis failed usefully
 
-The original proposal was not the paper we ended up with. We were testing fractional-order memory operators and fuzzy regime adaptation for streaming out-of-distribution detection. Early synthetic runs looked promising enough to produce an abstract, which is the research equivalent of buying furniture before the building inspection.
+The original proposal was not the paper we ended up with. We were testing fractional-order memory operators and fuzzy regime adaptation for streaming out-of-distribution detection. Early synthetic runs looked promising enough to produce an abstract. In hindsight, we were designing door handles before the concrete had been poured.
 
 Then we removed leakage and added the boring baselines. Fuzzy adaptation collapsed to fixed parameters on real vision streams. Pointwise scores won on fast changes, plain uniform averaging won in steadier regimes, and the broad "fractional memory improves streaming OOD" headline stopped being defensible.
 
 The controls did something more useful than rescue that idea. In an early LeJEPA run, JEPA-SCORE had a Spearman correlation of **−0.906** with the quantity it was supposed to estimate. The encoder had not simply collapsed into a useless point. Under the right settings, the density-volume ordering reversed while rank and downstream readout still looked healthy.
 
-We changed the question. Instead of asking how to decorate JEPA-SCORE with fractional memory, we asked when predictive invariance and SIGReg make it point in the wrong direction. The repository eventually became [`beyond-dimensional-collapse`](https://github.com/cango91/beyond-dimensional-collapse), which is considerably more accurate than its first working title and much less convenient to type.
+We changed the question. Instead of asking how to decorate JEPA-SCORE with fractional memory, we asked when predictive invariance and SIGReg make it point in the wrong direction. The repository eventually became [`beyond-dimensional-collapse`](https://github.com/cango91/beyond-dimensional-collapse), a slightly longer but much more accurate name than its first working title.
 
 ## What survived the controls
 
@@ -72,7 +72,7 @@ There was no single majestic prompt and no autonomous lab meeting where the agen
 
 One session would adversarially review the paper. The next would fix the feedback. Another would perform an editorial pass and discover that the previous fix had introduced a new contradiction. Gemini and Kimi implemented, derived, criticized, and rewrote. Local Qwen handled the first explanation and parts of the home-lab workflow. Skills such as `ml-paper-writing`, `ml-training-recipes`, `academic-plotting`, and `humanizer` supplied checklists and constraints.
 
-My job was to keep each context window small enough to be useful, keep the API bill inside the atmosphere, and insist that claims be checked against code and evidence. Human-in-the-loop sometimes means being the message bus with a credit card.
+My job was to keep each context window small enough to be useful, keep the API bill inside the atmosphere, and insist that claims be checked against code and evidence. Human-in-the-loop sometimes meant being a courier with a credit card.
 
 The review loop earned its electricity. It caught validation leakage, prose that disagreed with TSV files, missing baselines, overextended proofs, an AI co-author who could not accept legal responsibility, and figure text small enough to qualify as microfilm. Each criticism needed its own verification; a confident adversarial review can be wrong in the same confident tone as a confident abstract.
 
@@ -80,10 +80,10 @@ That is also why the repository contains deterministic ledgers and the paper con
 
 ## The singularity has a context limit
 
-A physician and a mathematician can now sit at a home machine and cover literature search, experiment implementation, mathematical derivation checks, Lean formalization, plotting, and hostile editorial review in days. The individual research unit has acquired an alarming amount of leverage. I find that genuinely fascinating, especially when the same machine also runs a soundboard for tabletop games.
+A physician and a mathematician can now use the same home setup to improve the systems their agents run on, as in the [mlx-serve refactor](https://github.com/ddalcu/mlx-serve/pull/1712), and to carry an ML question into a preprint. Small research and development teams have acquired an alarming amount of leverage. I find that genuinely fascinating.
 
-The leverage does not make a draft correct, peer-reviewed, or important by declaration. It makes iteration cheap enough that weak ideas can be killed quickly and interesting anomalies can be pursued before the evening disappears completely. The scarce inputs are still the question, the judgment that an anomaly deserves another seed, and the willingness to let a beloved hypothesis die when the control run tells it to.
+The leverage does not make a draft correct, peer-reviewed, or important by declaration. It makes iteration cheap enough that weak ideas can be killed quickly and an intuition can be developed before sunset rather than deferred to another day, week, or year. The scarce inputs are still the question, the judgment that an anomaly deserves another seed, and the willingness to let a beloved hypothesis die when the control run tells it to.
 
-Kerem's intuition started the loop. The agents supplied breadth and stamina. I supplied context plumbing, hardware, and the occasional instruction to stop admiring our own abstract. The resulting preprint belongs to the humans, including any mistakes that survive this final round.
+Kerem's intuition started the loop. The agents supplied breadth and stamina. I supplied context plumbing, hardware, and the occasional instruction to stop admiring our own abstract. The resulting preprint is a symbiotic piece of work, shaped by Kerem's intuition, my context and hardware, and the models' contributions to an extended mind. Responsibility for any remaining mistakes stays with the human authors, who are also the only ones eligible to sign for it.
 
 When the controls settle, the arXiv link will replace the pending label on the portfolio's artifact card. Until then, the [public repository](https://github.com/cango91/beyond-dimensional-collapse) has the code, TSV ledgers, figure scripts, and Lean proofs. Numbers quoted here describe the current draft and will move with it if the final experiments demand a correction.

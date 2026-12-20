@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#070b0e">
 <meta name="description" content="Session logs from running a 707-page local Karpathy-style Markdown wiki on an M3 Max with Qwen4-35B-A3B, why ingest runs melted down past 200k tokens, and how moving bookkeeping into Python and Rust cut sessions from 108–132 messages down to 35.">
 <link rel="canonical" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
-
+<link rel="alternate" hreflang="en" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
+<link rel="alternate" hreflang="tr" href="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/">
 <link rel="alternate" type="text/markdown" href="index.md" title="Raw Markdown">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/">
@@ -102,7 +103,7 @@ footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--bord
     <div class="ctrls">
       <button class="ico-btn" id="btn-theme" type="button" aria-label="Toggle theme">◐</button>
       <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Toggle dyslexia reading mode">Aa</button>
-
+<a class="ico-btn" href="tr/" hreflang="tr" lang="tr" aria-label="Türkçe oku">TR</a>
     </div>
   </div>
 </header>
@@ -201,5 +202,51 @@ setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: ligh
 setDys(localStorage.getItem('dyslexia')==='1');
 document.getElementById('btn-theme')?.addEventListener('click',()=>setTheme(r.dataset.theme==='dark'?'light':'dark'));
 document.getElementById('btn-dys')?.addEventListener('click',()=>setDys(r.dataset.dyslexia!=='1'));})();</script>
+<script>(()=>{
+async function swapLanguage(a,e){
+  e.preventDefault();
+  if(a.dataset.loading)return;
+  a.dataset.loading='1';a.setAttribute('aria-busy','true');
+  const y=window.scrollY;
+  try{
+    const res=await fetch(a.href,{credentials:'same-origin'});
+    if(!res.ok)throw new Error('Language fetch failed');
+    const next=new DOMParser().parseFromString(await res.text(),'text/html');
+    const lang=next.documentElement.lang;
+    document.documentElement.lang=lang;document.title=next.title;
+    localStorage.setItem('lang',lang);
+    document.querySelector('main').replaceWith(next.querySelector('main'));
+    const brand=next.querySelector('.brand');
+    if(brand)document.querySelector('.brand').href=brand.href;
+    document.querySelector('nav.links').innerHTML=next.querySelector('nav.links').innerHTML;
+    document.querySelector('footer .foot').innerHTML=next.querySelector('footer .foot').innerHTML;
+    document.querySelector('.skip').textContent=next.querySelector('.skip').textContent;
+    const toggle=next.querySelector('.ctrls a[hreflang]');
+    document.querySelector('.ctrls a[hreflang]').replaceWith(toggle);
+    ['btn-theme','btn-dys'].forEach(id=>{
+      const cur=document.getElementById(id),n=next.getElementById(id);
+      if(cur&&n)cur.setAttribute('aria-label',n.getAttribute('aria-label'));
+    });
+    const canonical=next.querySelector('link[rel="canonical"]');
+    document.querySelector('link[rel="canonical"]').href=canonical.href;
+    ['description','og:url','og:title','og:description','twitter:title','twitter:description'].forEach(name=>{
+      const sel=`meta[name="${name}"],meta[property="${name}"]`;
+      const cur=document.querySelector(sel),n=next.querySelector(sel);
+      if(cur&&n)cur.setAttribute('content',n.getAttribute('content'));
+    });
+    const raw=document.querySelector('link[type="text/markdown"]'),nextRaw=next.querySelector('link[type="text/markdown"]');
+    if(raw&&nextRaw)raw.title=nextRaw.title;
+    document.querySelector('script[type="application/ld+json"]').textContent=next.querySelector('script[type="application/ld+json"]').textContent;
+    history.replaceState({lang},'',a.href);
+    window.scrollTo({top:y,behavior:'instant'});
+    requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
+  }catch{location.href=a.href;}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.ctrls a[hreflang]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  swapLanguage(a,e);
+});
+})();</script>
 </body>
 </html>
