@@ -1,5 +1,5 @@
 ---
-title: "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B'de Neler Bozuldu ve Hangi Düzenek Düzeltti?"
+title: "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti?"
 slug: "scaling-local-llm-wiki"
 date: "2026-12-16"
 summary: "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi."

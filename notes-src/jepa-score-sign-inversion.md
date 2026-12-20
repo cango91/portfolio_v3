@@ -1,5 +1,5 @@
 ---
-title: "No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident"
+title: "No, You Can’t Have an Alpöge, We Have a Kerem at Home: The JEPA-SCORE Accident"
 slug: "jepa-score-sign-inversion"
 date: "2026-12-20"
 summary: "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill."

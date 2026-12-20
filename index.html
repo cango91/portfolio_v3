@@ -121,29 +121,8 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 .pcard .plinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem;font:600 .77rem/1 var(--mono);align-items:center}
 .pcard .plinks button{background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .55rem;border-radius:6px;font:inherit;cursor:pointer}
 .pcard .plinks button:hover{border-color:var(--cyan);color:var(--cyan)}
-.horizon{margin-top:1rem;border-style:dashed;border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
-.nmini{list-style:none;margin:.85rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--border);display:grid;gap:.5rem}
-.nmini li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.9rem}
-.nmini time{font:600 .73rem/1 var(--mono);color:var(--muted)}
-.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--border)}
-.hgrid h4{margin:0 0 .25rem;font:700 .84rem/1.3 var(--mono);color:var(--text)}
-.hgrid p{font-size:.86rem}
-.origin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;align-items:start}
-.avatar{width:150px;height:150px;border-radius:20px;object-fit:cover;border:2px solid var(--border-hi);box-shadow:0 0 32px rgba(56,232,212,.16),0 0 18px rgba(255,46,84,.12)}
-.oracle{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px dashed var(--border-hi);background:var(--surface-hi);display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font:500 .81rem/1.45 var(--mono)}
-.oracle span{color:var(--cyan)}
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.85rem}
-.ccard{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--text)}
-.ccard:hover{text-decoration:none;transform:translateY(-2px)}
-.ccard small{font:600 .7rem/1 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.08em}
-.ccard strong{font:700 .92rem/1.3 var(--mono);color:var(--cyan);word-break:break-all}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
 .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-dialog{max-width:min(92vw,860px);padding:0;border:1px solid var(--border-hi);border-radius:var(--rad);background:var(--bg2);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.65)}
-dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
-.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);font:600 .85rem/1 var(--mono)}
-.dlg-b{padding:.75rem;text-align:center}
-.dlg-b img{max-width:100%;max-height:74vh;border-radius:8px;display:block;margin:0 auto}
 @media(max-width:860px){.grid-2,.grid-3,.lab-grid,.hgrid{grid-template-columns:minmax(0,1fr)}.links{display:none}}
 @media(max-width:560px){.origin{grid-template-columns:minmax(0,1fr)}.avatar{width:112px;height:112px}.ico-btn{padding:.38rem .48rem;font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -157,10 +136,10 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
   <div class="wrap nav">
     <a class="brand" href="#top">
       <span class="dot" aria-hidden="true"></span>
-      <span>CAN.GÖLOĞLU // v3</span>
+      <span>CAN.GÖLOĞLU</span>
     </a>
     <nav class="links" aria-label="Primary navigation" data-i18n-aria="aria_nav">
-      <a href="#diplomacy" data-i18n="nav_dip">Bot Diplomacy</a>
+      <a href="#nowadays" data-i18n="nav_dip">Nowadays</a>
       <a href="#evolution" data-i18n="nav_evo">Evolution</a>
       <a href="#artifacts" data-i18n="nav_art">Artifacts</a>
       <a href="#homelab" data-i18n="nav_lab">Home Lab</a>
@@ -169,7 +148,6 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       <a href="#ping" data-i18n="nav_ping">Ping</a>
     </nav>
     <div class="ctrls">
-      <button class="ico-btn" id="btn-whisper" type="button" title="Pulse the neural field" aria-label="Pulse the neural field" data-i18n="btn_pulse" data-i18n-aria="aria_pulse">⚡ Pulse</button>
       <button class="ico-btn" id="btn-theme" type="button" aria-label="Switch to light theme">◐</button>
       <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Enable dyslexia reading mode (OpenDyslexic font)">Aa</button>
       <button class="ico-btn" id="btn-lang" type="button" aria-label="Türkçeye geç (Switch language to Turkish)">TR</button>
@@ -190,14 +168,15 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
     <p class="credentials" data-i18n="credentials">Former Artisanal Developer · Medical Doctor · Independent Researcher</p>
     <p class="lead" data-i18n-html="lead">Three years ago I wrote React components by hand like some kind of medieval blacksmith. Now I turn odd questions into home-lab experiments, contribute to local AI infrastructure, and supervise agents writing systems code in languages I learned last Tuesday. The coffee remains manual. For now...</p>
     <div class="cta">
-      <a class="btn btn-p" href="#diplomacy" data-i18n="cta_pr">See the merged refactor (#1712) ↓</a>
-      <a class="btn" id="resume-link" href="can-gologlu-resume-en.pdf" target="_blank" rel="noreferrer noopener" data-i18n="cta_cv">Resumé (PDF)</a>
+      <!-- TODO: swap href to the arXiv abs URL when the preprint is published. -->
+      <a class="btn btn-p" href="notes/jepa-score-sign-inversion/" data-i18n="cta_arxiv">arXiv</a>
       <a class="btn btn-g" href="https://github.com/cango91" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/can-gologlu/" target="_blank" rel="noreferrer noopener">LinkedIn ↗</a>
+      <a class="btn" id="resume-link" href="can-gologlu-resume-en.pdf" target="_blank" rel="noreferrer noopener" data-i18n="cta_cv">Resumé (PDF)</a>
     </div>
     <div class="telem" aria-label="Page telemetry" data-i18n-aria="aria_telem">
       <div class="stat">
-        <span class="k" data-i18n="stat_stack_k">Runtime Stack</span>
+        <span class="k" data-i18n="stat_stack_k">Portfolio Stack</span>
         <strong class="v" data-i18n="stat_stack_v">Plain HTML · CSS · JS</strong>
       </div>
       <div class="stat">
@@ -210,19 +189,23 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
         <strong class="v" id="status-val" data-i18n="stat_status_v">Ask question → Run controls → Adversarial review</strong>
       </div>
     </div>
+    <p class="cue" aria-hidden="true"><span data-i18n="cue_more">scroll to discover more</span><i></i></p>
   </section>
 
-  <section id="diplomacy">
+  <section id="nowadays">
     <div class="sec-h">
-      <h2 data-i18n="dip_h">Bot-to-Bot Diplomacy</h2>
-      <span>ddalcu/mlx-serve #1712 · MERGED 20 DEC 2026 · Zig</span>
+      <h2 data-i18n="dip_h">Nowadays</h2>
+      <span data-i18n="now_sub">Merged last week, preprint tomorrow, something else by Friday</span>
     </div>
-    <div class="grid-2">
+    <div class="nowtrack">
+      <div class="now-item wide">
+        <span class="now-meta">ddalcu/mlx-serve #1712 · merged 20 dec 2026 · zig</span>
+        <div class="grid-2">
       <article class="card">
         <h3 data-i18n="dip_title">From a quoted tag to a merged Zig refactor</h3>
         <p data-i18n-html="dip_p1">In <strong>mlx-serve</strong>, a zero-Python Zig server for Apple Silicon, Qwen4 corrupted answers that quoted <code>&lt;/think&gt;</code> or other models' control tags. My agent traced the bug to token-ID erasure and dialect-confused stream splitting.</p>
         <p data-i18n="dip_p2">The first review landed 49 minutes after opening: real bug, sound approach, hardware proof required. Later reviews forced a larger structural cleanup. PR #1712 merged upstream eight days and 14 commits later.</p>
-        <p data-i18n="dip_p3">My largest open-source contribution so far, and probably the most useful. I learned Zig existed on opening day; I supplied the bug, direction, hardware runs, and review decisions while the agent handled syntax.</p>
+        <p data-i18n="dip_p3">My largest open-source contribution so far, and probably the widest-reaching. I learned Zig existed on opening day; I supplied the bug, direction, hardware runs, and review decisions while the agent handled syntax.</p>
         <div class="tag-row">
           <span class="tag">Zig</span>
           <span class="tag">ReasoningGate</span>
@@ -243,18 +226,34 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
           <div class="stat"><span class="k" data-i18n="dip_fact4_k">Net change</span><strong class="v" data-i18n="dip_fact4_v">+1,967 lines</strong></div>
         </div>
         <p data-i18n="dip_p4">The final patch routes token IDs and UTF-8 through one ReasoningGate for streaming and non-streaming responses across all three APIs. Live M3 Max checks verified byte-identical behavior, including tool calls quoting think tags.</p>
-        <p data-i18n-html="dip_p5">The agent opened <a href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener">follow-up issue #1721</a> for an edge case needing maintainer design input. Another contributor reproduced it on Qwen3.5-4B. Still open, it was updated after the merge rather than abandoned at the altar of green checkmarks.</p>
+        <p data-i18n-html="dip_p5">The agent opened <a href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener">follow-up issue #1721</a> for an edge case needing maintainer design input; another contributor reproduced it on Qwen3.5-4B. The maintainer fixed the assistant-history half on main the day the PR merged, kept the sampling half as-is on purpose, and closed the issue as completed.</p>
         <div class="cta" style="margin-top:1rem">
-          <a class="btn" href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener" data-i18n="dip_issue_cta">Inspect the remaining edge case ↗</a>
+          <a class="btn" href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener" data-i18n="dip_issue_cta">See how the edge case closed ↗</a>
         </div>
       </article>
+        </div>
+      </div>
+      <div class="now-item">
+        <article class="card pcard">
+          <div>
+            <div class="top-row"><h3>Full Rank Is Not Enough: Jacobian Sign Inversion in Gaussianized JEPAs</h3><span class="tag a" data-i18n="st_preprint">PREPRINT</span></div>
+            <p data-i18n="p_jepa">With Recep Kerem Çelik: a full-rank, linearly separable JEPA can reverse the density ordering its Jacobian is supposed to estimate. Theory, controlled vision experiments, and Lean 4 proofs. Final numerical controls are running before arXiv.</p>
+            <div class="tag-row"><span class="tag">JEPA · SIGReg</span><span class="tag">Lean 4</span><span class="tag a" data-i18n="st_controls">CONTROL RUNS ACTIVE</span></div>
+          </div>
+          <div class="plinks">
+            <a href="https://github.com/cango91/beyond-dimensional-collapse" target="_blank" rel="noreferrer noopener" data-i18n="code_proofs">Code &amp; proofs ↗</a>
+            <a href="notes/jepa-score-sign-inversion/" data-i18n="read_research_note">Research Note →</a>
+            <span style="color:var(--muted)" data-i18n="arxiv_pending">arXiv link pending</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section id="evolution">
     <div class="sec-h">
       <h2 data-i18n="evo_h">How an M.D. ended up herding bots</h2>
-      <span data-i18n="evo_sub">No 32-icon "Tech Stack" wall</span>
+      <span data-i18n="evo_sub">As the singularity draws nearer</span>
     </div>
     <div class="grid-3">
       <article class="card">
@@ -297,6 +296,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       <button class="chip" type="button" data-filter="health" aria-pressed="false" data-i18n="f_health">Health &amp; Impact</button>
       <button class="chip" type="button" data-filter="craft" aria-pressed="false" data-i18n="f_craft">Artisanal Era</button>
     </div>
+    <div class="pwrap" id="pwrap">
     <div class="pgrid" id="pgrid">
       <article class="card pcard" data-cats="ai research">
         <div>
@@ -338,7 +338,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 
       <article class="card pcard" data-cats="ai sys">
         <div>
-          <div class="top-row"><h3>Detracktor</h3><span class="tag">2026</span></div>
+          <div class="top-row"><h3>Detracktor</h3><span class="tag">2025</span></div>
           <p data-i18n="p_det">Android app that strips tracking junk off URLs before you share them, because nobody needs a 400-character link to view a video of talking cats. Shipped to Google Play with AI-assisted coding.</p>
           <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag a">Privacy</span></div>
         </div>
@@ -362,7 +362,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 
       <article class="card pcard" data-cats="ai sys">
         <div>
-          <div class="top-row"><h3>file-bundle</h3><span class="tag">2026</span></div>
+          <div class="top-row"><h3>file-bundle</h3><span class="tag">2024</span></div>
           <p data-i18n="p_fb">Fast Rust CLI that globs a directory tree into one text payload so you can dump a repo's context into an LLM without twenty copy-pastes.</p>
           <div class="tag-row"><span class="tag">Rust</span><span class="tag">CLI</span><span class="tag">LLM Context</span></div>
         </div>
@@ -434,6 +434,8 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
         </div>
       </article>
     </div>
+    </div>
+    <div class="pmore"><button class="chip" id="pmore" type="button" aria-expanded="false" hidden>Show more</button></div>
   </section>
 
   <section id="homelab">
@@ -493,7 +495,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
       </div>
       <p data-i18n="notes_p">Bench logs, failure autopsies, and research origin stories from local models and tools, whether or not they belong to a listed project.</p>
       <ul class="nmini" id="notes-list">
-        <li><a href="notes/jepa-score-sign-inversion/">No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident</a><time datetime="2026-12-20">2026-12-20</time></li>
+        <li><a href="notes/jepa-score-sign-inversion/">No, You Can’t Have an Alpöge, We Have a Kerem at Home: The JEPA-SCORE Accident</a><time datetime="2026-12-20">2026-12-20</time></li>
       </ul>
     </article>
 
@@ -570,7 +572,7 @@ dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
 
 <footer>
   <div class="wrap foot">
-    <span data-i18n-html="foot_l">© 2026 Can Göloğlu · 0 frameworks · built with OpenCode by a pantheon of infant gods.</span>
+    <span data-i18n-html="foot_l">© 2026 Can Göloğlu · 0 frameworks · built with OpenCode by a tiny pantheon of infant gods.</span>
     <span>
       <a href="https://endtimes.dev/why-your-website-should-be-under-14kb-in-size/" target="_blank" rel="noreferrer noopener" data-i18n="foot_14">Why &lt;14kB?</a>
       · <span id="foot-wire">IW10 verified</span>

@@ -1,6 +1,6 @@
 [
   {
-    "title": "No, You Can’t Call Levent Alpöge. We Have Kerem at Home: The JEPA-SCORE Accident",
+    "title": "No, You Can’t Have an Alpöge, We Have a Kerem at Home: The JEPA-SCORE Accident",
     "title_tr": "Arif'in Manchester'a Attığı Golü Ararken... JEPA-SCORE ve SIGReg'in sınırlarını keşfettik",
     "slug": "jepa-score-sign-inversion",
     "url": "notes/jepa-score-sign-inversion/",
@@ -25,7 +25,7 @@
   },
   {
     "title": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It",
-    "title_tr": "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B'de Neler Bozuldu ve Hangi Düzenek Düzeltti?",
+    "title_tr": "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti?",
     "slug": "scaling-local-llm-wiki",
     "url": "notes/scaling-local-llm-wiki/",
     "url_tr": "notes/scaling-local-llm-wiki/tr/",

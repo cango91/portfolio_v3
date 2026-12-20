@@ -12,18 +12,18 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/">
 <meta property="og:site_name" content="Can Göloğlu">
-<meta property="og:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?">
+<meta property="og:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti?">
 <meta property="og:description" content="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">
 <meta property="og:image" content="https://can.xn--glolu-jua30a.com/logo512.png">
 <meta property="article:published_time" content="2026-12-16">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?">
+<meta name="twitter:title" content="Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti?">
 <meta name="twitter:description" content="128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust&#x27;a taşıyınca oturumların 108–132 mesajdan 35&#x27;e inmesi.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B'de Neler Bozuldu ve Hangi Düzenek Düzeltti?", "description": "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/", "inLanguage": "tr", "keywords": ["local-llm", "harness-engineering", "second-brain", "apple-silicon"], "author": {"@id": "https://can.xn--glolu-jua30a.com/#person"}, "publisher": {"@id": "https://can.xn--glolu-jua30a.com/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Yerel LLM-Wiki'yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B'de Neden Patladı ve Hangi Düzenek Düzeltti?", "description": "128 GB M3 Max üzerinde Qwen4-35B-A3B ile 707 sayfalık yerel bir Markdown wiki işletirken 200k token sonrası çıkan arızalar ve kayıt işlerini Python ile Rust'a taşıyınca oturumların 108–132 mesajdan 35'e inmesi.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://can.xn--glolu-jua30a.com/notes/scaling-local-llm-wiki/tr/", "inLanguage": "tr", "keywords": ["local-llm", "harness-engineering", "second-brain", "apple-silicon"], "author": {"@id": "https://can.xn--glolu-jua30a.com/#person"}, "publisher": {"@id": "https://can.xn--glolu-jua30a.com/#person"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DFWZWR80MF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DFWZWR80MF');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Cpath d='M24 14L33 33L24 50M14 32L33 33' fill='none' stroke='%2338e8d4' stroke-opacity='.3' stroke-width='1.8'/%3E%3Cpath d='M46 19L24 14L14 32L24 50L46 46L46 33L33 33' fill='none' stroke='%2338e8d4' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='19' r='3.5' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='14' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='14' cy='32' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='24' cy='50' r='3.1' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='46' r='3.3' fill='%2338e8d4'/%3E%3Ccircle cx='33' cy='33' r='4.3' fill='%23ff2e54'/%3E%3C/svg%3E">
-<title>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti? — Can Göloğlu</title>
+<title>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti? — Can Göloğlu</title>
 <style>
 :root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.82);--surface-hi:rgba(16,27,36,.92);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--ease:cubic-bezier(.22,1,.36,1)}
 [data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.86);--surface-hi:rgba(255,255,255,.97);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
@@ -111,7 +111,7 @@ footer{margin-top:3.5rem;padding:1.8rem 0 2.8rem;border-top:1px solid var(--bord
   <div class="crumbs"><a href="../../../">Ana sayfa</a><span>/</span><a href="../../">Laboratuvar Notları</a><span>/</span><span>scaling-local-llm-wiki</span></div>
   <article>
     <div class="art-head">
-      <h1>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B&#x27;de Neler Bozuldu ve Hangi Düzenek Düzeltti?</h1>
+      <h1>Yerel LLM-Wiki&#x27;yi 700 Sayfanın Üzerine Çıkarmak: Qwen4-35B Neden Patladı ve Hangi Düzenek Düzeltti?</h1>
       <div class="art-meta"><time datetime="2026-12-16">2026-12-16</time> · <span>9 dk okuma</span> · <span class="tag a">tezgâh: second_brain</span> · <a href="https://github.com/cango91/llm-wiki-template" target="_blank" rel="noreferrer noopener">Depo ↗</a> · <a href="index.md">ham .md</a></div>
       <div class="tag-row"><span class="tag">#local-llm</span><span class="tag">#harness-engineering</span><span class="tag">#second-brain</span><span class="tag">#apple-silicon</span></div>
     </div>
