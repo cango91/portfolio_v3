@@ -1,5 +1,5 @@
 # Local-only tooling (sync, budget check, resumé build) — not part of the public site
-scripts/
+scripts/*
 resumes/
 
 # Track the IW10-related scripts
