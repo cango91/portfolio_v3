@@ -6,6 +6,7 @@
 
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let width = 0, height = 0, dpr = 1, raf = 0, last = 0, clock = 0;
+  let scrollProgress = 0, scrollRaf = 0;
   let nodes = [], pulses = [], ripples = [];
   let pointer = { x: -9999, y: -9999, active: false };
   let palette = {};
@@ -20,6 +21,8 @@
           node: 0.42,
           wave: 0.16,
           pulse: 0.85,
+          glowCyanAlpha: 0.09,
+          glowRedAlpha: 0.07,
         }
       : {
           cyan: '56,232,212',
@@ -28,11 +31,28 @@
           node: 0.55,
           wave: 0.2,
           pulse: 0.95,
+          glowCyanAlpha: 0.11,
+          glowRedAlpha: 0.09,
         };
   }
 
   function isCalm() {
     return reduceQuery.matches || document.documentElement.dataset.dyslexia === '1';
+  }
+
+  function syncScrollProgress() {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / max));
+    if (progress === scrollProgress) return;
+    scrollProgress = progress;
+    if (isCalm()) renderFrame(0);
+  }
+
+  function queueScrollProgress() {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      syncScrollProgress();
+    });
   }
 
   function initNodes() {
@@ -170,9 +190,25 @@
     ctx.fill();
   }
 
+  function drawAtmosphere() {
+    const progress = isCalm() ? 0 : scrollProgress;
+    const glow = (x, y, radius, color, alpha) => {
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, `rgba(${color},${alpha})`);
+      gradient.addColorStop(1, `rgba(${color},0)`);
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    glow(width * 0.1 - 100, -height * 0.08 - progress * 100, Math.max(420, width * 0.46), palette.cyan, palette.glowCyanAlpha);
+    glow(width * 0.92 + 140, height + 120 - progress * 240, Math.max(360, width * 0.38), palette.crimson, palette.glowRedAlpha);
+  }
+
   function renderFrame(dt) {
     clock += dt;
     ctx.clearRect(0, 0, width, height);
+    drawAtmosphere();
 
     const linkDist = width < 640 ? 135 : 175;
     const linkDist2 = linkDist * linkDist;
@@ -365,13 +401,15 @@
 
   syncPalette();
   resize();
+  syncScrollProgress();
   start();
 
   setTimeout(() => {
     if (!isCalm()) triggerRipple(width * 0.28, height * 0.28);
   }, 320);
 
-  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('resize', () => { resize(); queueScrollProgress(); }, { passive: true });
+  window.addEventListener('scroll', queueScrollProgress, { passive: true });
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   window.addEventListener('themechange', () => {
     syncPalette();
