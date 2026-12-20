@@ -197,7 +197,8 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
       <h2 data-i18n="dip_h">Nowadays</h2>
       <span data-i18n="now_sub">Merged last week, preprint tomorrow, something else by Friday</span>
     </div>
-    <div class="nowtrack">
+    <div class="nowwrap">
+    <div class="nowtrack" tabindex="0" role="region" aria-label="Nowadays items" data-i18n-aria="aria_rail">
       <div class="now-item wide">
         <span class="now-meta">ddalcu/mlx-serve #1712 · merged 20 dec 2026 · zig</span>
         <div class="grid-2">
@@ -247,6 +248,8 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
           </div>
         </article>
       </div>
+      <div class="now-end" aria-hidden="true"></div>
+    </div>
     </div>
   </section>
 
@@ -434,8 +437,8 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
         </div>
       </article>
     </div>
-    </div>
     <div class="pmore"><button class="chip" id="pmore" type="button" aria-expanded="false" hidden>Show more</button></div>
+    </div>
   </section>
 
   <section id="homelab">
