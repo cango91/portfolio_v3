@@ -189,20 +189,25 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
         <strong class="v" id="status-val" data-i18n="stat_status_v">Ask question → Run controls → Adversarial review</strong>
       </div>
     </div>
-    <p class="cue" aria-hidden="true"><span data-i18n="cue_more">scroll to discover more</span><i></i></p>
   </section>
 
   <section id="nowadays">
     <div class="sec-h">
       <h2 data-i18n="dip_h">Nowadays</h2>
-      <span data-i18n="now_sub">Merged last week, preprint tomorrow, something else by Friday</span>
+      <div class="now-tools">
+        <span data-i18n="now_sub">Merged last week, preprint tomorrow, something else by Friday</span>
+        <div class="now-controls" hidden>
+          <button class="ico-btn" id="now-prev" type="button" aria-controls="nowtrack" aria-label="Previous nowadays item" data-i18n-aria="aria_now_prev">←</button>
+          <button class="ico-btn" id="now-next" type="button" aria-controls="nowtrack" aria-label="Next nowadays item" data-i18n-aria="aria_now_next">→</button>
+        </div>
+      </div>
     </div>
     <div class="nowwrap">
-    <div class="nowtrack" tabindex="0" role="region" aria-label="Nowadays items" data-i18n-aria="aria_rail">
-      <div class="now-item wide">
+    <div class="nowtrack" id="nowtrack" tabindex="0" role="region" aria-label="Nowadays items" data-i18n-aria="aria_rail">
+      <article class="card now-card now-item now-pr wide">
         <span class="now-meta">ddalcu/mlx-serve #1712 · merged 20 dec 2026 · zig</span>
-        <div class="grid-2">
-      <article class="card">
+        <div class="now-split">
+      <div class="now-col">
         <h3 data-i18n="dip_title">From a quoted tag to a merged Zig refactor</h3>
         <p data-i18n-html="dip_p1">In <strong>mlx-serve</strong>, a zero-Python Zig server for Apple Silicon, Qwen4 corrupted answers that quoted <code>&lt;/think&gt;</code> or other models' control tags. My agent traced the bug to token-ID erasure and dialect-confused stream splitting.</p>
         <p data-i18n="dip_p2">The first review landed 49 minutes after opening: real bug, sound approach, hardware proof required. Later reviews forced a larger structural cleanup. PR #1712 merged upstream eight days and 14 commits later.</p>
@@ -216,9 +221,9 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
         <div class="cta" style="margin-top:1.1rem">
           <a class="btn btn-p" href="https://github.com/ddalcu/mlx-serve/pull/1712" target="_blank" rel="noreferrer noopener" data-i18n="dip_cta">Read merged PR #1712 ↗</a>
         </div>
-      </article>
+      </div>
 
-      <article class="card">
+      <div class="now-col">
         <h3 data-i18n="dip_result">What landed upstream</h3>
         <div class="merge-stats">
           <div class="stat"><span class="k" data-i18n="dip_fact1_k">Bug + approach confirmed</span><strong class="v" data-i18n="dip_fact1_v">49 min</strong></div>
@@ -231,11 +236,11 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
         <div class="cta" style="margin-top:1rem">
           <a class="btn" href="https://github.com/ddalcu/mlx-serve/issues/1721" target="_blank" rel="noreferrer noopener" data-i18n="dip_issue_cta">See how the edge case closed ↗</a>
         </div>
-      </article>
-        </div>
       </div>
-      <div class="now-item">
-        <article class="card pcard">
+        </div>
+      </article>
+      <article class="card pcard now-card now-item">
+        <span class="now-meta">beyond-dimensional-collapse · preprint · 2026</span>
           <div>
             <div class="top-row"><h3>Full Rank Is Not Enough: Jacobian Sign Inversion in Gaussianized JEPAs</h3><span class="tag a" data-i18n="st_preprint">PREPRINT</span></div>
             <p data-i18n="p_jepa">With Recep Kerem Çelik: a full-rank, linearly separable JEPA can reverse the density ordering its Jacobian is supposed to estimate. Theory, controlled vision experiments, and Lean 4 proofs. Final numerical controls are running before arXiv.</p>
@@ -246,8 +251,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
             <a href="notes/jepa-score-sign-inversion/" data-i18n="read_research_note">Research Note →</a>
             <span style="color:var(--muted)" data-i18n="arxiv_pending">arXiv link pending</span>
           </div>
-        </article>
-      </div>
+      </article>
       <div class="now-end" aria-hidden="true"></div>
     </div>
     </div>

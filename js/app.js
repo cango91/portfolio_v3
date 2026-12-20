@@ -16,7 +16,6 @@
       lead: '{ago} I wrote React components by hand like some kind of medieval blacksmith. Now I turn odd questions into home-lab experiments, contribute to local AI infrastructure, and supervise agents writing systems code in languages I learned last Tuesday. The coffee remains manual. For now...',
       cta_arxiv: 'arXiv',
       cta_cv: 'Resumé (PDF)',
-      cue_more: 'scroll to discover more',
       stat_stack_k: 'Portfolio Stack',
       stat_stack_v: 'Plain HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Budget (14.6 kB)',
@@ -54,6 +53,8 @@
       art_more: 'Show more',
       art_less: 'Show less',
       aria_rail: 'Nowadays items',
+      aria_now_prev: 'Previous nowadays item',
+      aria_now_next: 'Next nowadays item',
       f_all: 'All (11)',
       f_research: 'Research',
       f_ai: 'AI & Agents',
@@ -160,7 +161,6 @@
       lead: '{ago} React bileşenlerini demir döver gibi tek tek elle yazıyordum. Şimdi tuhaf soruları ev laboratuvarında deneylere dönüştürüyor, yerel YZ altyapısına katkı veriyor ve ismini cismini o an öğrendiğim dillerde sistem kodu yazan ajanları denetliyorum. Kahve (şimdilik) hâlâ elle hazırlanıyor.',
       cta_arxiv: 'arXiv',
       cta_cv: 'Özgeçmiş (PDF)',
-      cue_more: 'kaydır, keşfet',
       stat_stack_k: 'Bu Portföyün Yığını',
       stat_stack_v: 'Saf HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Bütçesi (14.6 kB)',
@@ -198,6 +198,8 @@
       art_more: 'Daha fazla göster',
       art_less: 'Daha az göster',
       aria_rail: 'Bu aralar kalemleri',
+      aria_now_prev: 'Önceki gündem kalemi',
+      aria_now_next: 'Sonraki gündem kalemi',
       f_all: 'Tümü (11)',
       f_research: 'Araştırma',
       f_ai: 'YZ & Ajanlar',
@@ -298,13 +300,13 @@
   pantheonStyle.textContent = `.pantheon{position:relative;display:inline-block}.pantheon-btn{background:none;border:0;padding:0;font:inherit;color:var(--cyan);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.pantheon-btn:hover,.pantheon-btn:focus-visible{color:var(--text)}.pantheon-tip strong{background-image:var(--role-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}.pantheon-tip{position:absolute;bottom:calc(100% + .55rem);left:0;z-index:30;display:grid;gap:.3rem;width:max-content;max-width:min(19rem,calc(100vw - 2rem));padding:.65rem .75rem;border:1px solid var(--border-hi);border-radius:10px;background:var(--surface-hi);color:var(--text);box-shadow:0 12px 32px rgba(0,0,0,.35);font:600 .72rem/1.4 var(--mono);text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px);transition:opacity .16s var(--ease),transform .16s var(--ease),visibility .16s}.pantheon:hover .pantheon-tip,.pantheon:focus-within .pantheon-tip,.pantheon-btn[aria-expanded="true"]+.pantheon-tip{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.pantheon-tip::after{content:"";position:absolute;top:100%;left:1rem;border:6px solid transparent;border-top-color:var(--surface-hi)}`;
   document.head.appendChild(pantheonStyle);
 
-  // Everything the first paint doesn't need: telemetry strip, hero fade and
-  // scroll cue, the Nowadays rail, the artifacts clamp, the mobile section
-  // rail, and the below-the-fold furniture (horizon, notes list, origin,
+  // Everything the first paint doesn't need: the telemetry strip, the
+  // Nowadays rail, the artifacts clamp, the mobile section rail, and the
+  // below-the-fold furniture (horizon, notes list, origin,
   // contact, lightbox). Injected pre-paint like the pantheon tooltip, so
   // index.html keeps its IW10 budget.
   const uiStyle = document.createElement('style');
-  uiStyle.textContent = `.nav{padding:.45rem clamp(1.1rem,4vw,2rem)}.telem{margin-top:2.1rem;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.telem .stat{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;min-width:0;background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}.telem .stat .k{font:600 .66rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.telem .stat .v{margin-top:0;font:700 .82rem/1.6 var(--mono);color:var(--text)}.telem .bar{align-self:center;width:64px;margin:0}.telem .stat+.stat::before{content:"//";color:var(--border-hi);margin-right:.5rem}.merge-stats .stat{display:block;padding:.7rem .8rem;border:1px solid var(--border);border-radius:var(--rad);background:var(--surface)}.merge-stats .k,.merge-stats .v{display:block}.merge-stats .v{margin-top:.35rem;font-size:.82rem}.hero{position:relative}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8rem;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .6s var(--ease)}.hero.scrolled::after{opacity:0}.cue{position:relative;z-index:1;margin:2.4rem auto 0;display:grid;justify-items:center;gap:.5rem;font:600 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:opacity .5s var(--ease),transform .5s var(--ease)}.cue i{width:1px;height:24px;background:linear-gradient(var(--cyan),transparent);animation:cue 1.9s ease-in-out infinite}@keyframes cue{50%{opacity:.2}}.hero.scrolled .cue{opacity:0;transform:translateY(6px)}.nowwrap{position:relative}.nowwrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;transition:opacity .3s var(--ease)}.nowwrap.end::after{opacity:0}.nowtrack{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem .2rem .6rem;scrollbar-width:none}.nowtrack::-webkit-scrollbar{display:none}.now-item{flex:0 0 min(86vw,460px);scroll-snap-align:center;display:flex;flex-direction:column;gap:1rem}.now-item.wide{flex-basis:min(94vw,900px)}.now-end{flex:0 0 252px;scroll-snap-align:end}.pwrap.clamped .pmore{position:absolute;left:0;right:0;bottom:.5rem;margin-top:0;z-index:2}.now-meta{font:600 .7rem/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.pwrap{position:relative}.pwrap.clamped .pgrid{max-height:min(760px,calc(100svh - 350px));overflow:hidden}.pwrap.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--bg) 82%);pointer-events:none}.pmore{display:flex;justify-content:center;margin-top:1rem}@media(max-width:860px){.links{display:flex;order:3;flex-basis:100%;gap:1.1rem;overflow-x:auto;padding:.2rem 0 .4rem;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap}.now-end{flex-basis:0}}.horizon{margin-top:1rem;border-style:dashed;border-color:color-mix(in srgb,var(--amber) 42%,transparent)}.nmini{list-style:none;margin:.85rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--border);display:grid;gap:.5rem}.nmini li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.9rem}.nmini time{font:600 .73rem/1 var(--mono);color:var(--muted)}.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--border)}.hgrid h4{margin:0 0 .25rem;font:700 .84rem/1.3 var(--mono);color:var(--text)}.hgrid p{font-size:.86rem}.origin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;align-items:start}.avatar{width:150px;height:150px;border-radius:20px;object-fit:cover;border:2px solid var(--border-hi);box-shadow:0 0 32px rgba(56,232,212,.16),0 0 18px rgba(255,46,84,.12)}.oracle{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px dashed var(--border-hi);background:var(--surface-hi);display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font:500 .81rem/1.45 var(--mono)}.oracle span{color:var(--cyan)}.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.85rem}.ccard{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--text)}.ccard:hover{text-decoration:none;transform:translateY(-2px)}.ccard small{font:600 .7rem/1 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.08em}.ccard strong{font:700 .92rem/1.3 var(--mono);color:var(--cyan);word-break:break-all}dialog{max-width:min(92vw,860px);padding:0;border:1px solid var(--border-hi);border-radius:var(--rad);background:var(--bg2);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);font:600 .85rem/1 var(--mono)}.dlg-b{padding:.75rem;text-align:center}.dlg-b img{max-width:100%;max-height:74vh;border-radius:8px;display:block;margin:0 auto}`;
+  uiStyle.textContent = `.nav{padding:.45rem clamp(1.1rem,4vw,2rem)}.telem{margin-top:2.1rem;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;align-items:baseline;padding:.8rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.telem .stat{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;min-width:0;background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}.telem .stat .k{font:600 .66rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.telem .stat .v{margin-top:0;font:700 .82rem/1.6 var(--mono);color:var(--text)}.telem .bar{align-self:center;width:64px;margin:0}.telem .stat+.stat::before{content:"//";color:var(--border-hi);margin-right:.5rem}.merge-stats .stat{display:block;padding:.7rem .8rem;border:1px solid var(--border);border-radius:var(--rad);background:var(--surface)}.merge-stats .k,.merge-stats .v{display:block}.merge-stats .v{margin-top:.35rem;font-size:.82rem}.now-tools{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap}.now-controls{display:flex;gap:.35rem}.now-controls .ico-btn{min-width:34px;padding:.42rem .65rem}.now-controls .ico-btn:disabled{opacity:.45;cursor:default;border-color:var(--border);color:var(--muted)}.nowwrap{position:relative}.nowwrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;transition:opacity .3s var(--ease)}.nowwrap.end::after{opacity:0}.nowtrack{display:flex;align-items:stretch;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem .2rem .6rem;scrollbar-width:none;cursor:grab}.nowtrack::-webkit-scrollbar{display:none}.nowtrack.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.now-item{flex:0 0 min(86vw,460px);scroll-snap-align:center;display:flex;flex-direction:column}.now-item.wide{flex-basis:min(94vw,900px)}.now-end{flex:0 0 252px;scroll-snap-align:end}.now-card{width:100%;padding:1.2rem}.now-card.pcard{justify-content:flex-start}.now-card>.now-meta{display:block;margin-bottom:1rem;color:var(--cyan)}.now-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;flex:1}.now-col{display:flex;flex-direction:column;min-width:0}.now-col+.now-col{border-left:1px solid var(--border);padding-left:1.2rem}.now-col .cta{margin-top:auto!important;padding-top:1rem}.now-card .plinks{margin-top:auto}.pwrap.clamped .pmore{position:absolute;left:0;right:0;bottom:.5rem;margin-top:0;z-index:2}.now-meta{font:600 .7rem/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.pwrap{position:relative}.pwrap.clamped .pgrid{max-height:min(760px,calc(100svh - 350px));overflow:hidden}.pwrap.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--bg) 82%);pointer-events:none}.pmore{display:flex;justify-content:center;margin-top:1rem}@media(max-width:860px){.links{display:flex;order:3;flex-basis:100%;gap:1.1rem;overflow-x:auto;padding:.2rem 0 .4rem;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap}.now-tools{flex-basis:100%;justify-content:space-between}.nowtrack{align-items:flex-start}.now-split{grid-template-columns:minmax(0,1fr)}.now-col+.now-col{border-left:0;border-top:1px solid var(--border);padding:1.2rem 0 0}.now-end{flex-basis:0}}.horizon{margin-top:1rem;border-style:dashed;border-color:color-mix(in srgb,var(--amber) 42%,transparent)}.nmini{list-style:none;margin:.85rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--border);display:grid;gap:.5rem}.nmini li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;font-size:.9rem}.nmini time{font:600 .73rem/1 var(--mono);color:var(--muted)}.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--border)}.hgrid h4{margin:0 0 .25rem;font:700 .84rem/1.3 var(--mono);color:var(--text)}.hgrid p{font-size:.86rem}.origin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;align-items:start}.avatar{width:150px;height:150px;border-radius:20px;object-fit:cover;border:2px solid var(--border-hi);box-shadow:0 0 32px rgba(56,232,212,.16),0 0 18px rgba(255,46,84,.12)}.oracle{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px dashed var(--border-hi);background:var(--surface-hi);display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font:500 .81rem/1.45 var(--mono)}.oracle span{color:var(--cyan)}.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.85rem}.ccard{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--text)}.ccard:hover{text-decoration:none;transform:translateY(-2px)}.ccard small{font:600 .7rem/1 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.08em}.ccard strong{font:700 .92rem/1.3 var(--mono);color:var(--cyan);word-break:break-all}dialog{max-width:min(92vw,860px);padding:0;border:1px solid var(--border-hi);border-radius:var(--rad);background:var(--bg2);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);font:600 .85rem/1 var(--mono)}.dlg-b{padding:.75rem;text-align:center}.dlg-b img{max-width:100%;max-height:74vh;border-radius:8px;display:block;margin:0 auto}`;
   document.head.appendChild(uiStyle);
 
   let lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
@@ -506,18 +508,44 @@
     });
   });
 
-  // The Nowadays rail eats vertical wheel until it runs out of track, then
-  // hands the gesture back to the page. Keyboard gets the same via focus.
+  // Nowadays: explicit buttons and mouse dragging make the rail usable
+  // without a trackpad or keyboard. Wheel input still works, and yields to
+  // the page at either end. Links and buttons never initiate a drag.
   const rail = $('.nowtrack');
   const railWrap = rail?.parentElement;
-  const syncRailEnd = () => {
-    if (railWrap) railWrap.classList.toggle('end', rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 8);
-  };
+  const railControls = $('.now-controls');
+  const railPrev = $('#now-prev');
+  const railNext = $('#now-next');
+  const railItems = rail ? $$('.now-item', rail) : [];
+  const railReduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function railMax() { return rail ? rail.scrollWidth - rail.clientWidth : 0; }
+  function syncRailEnd() {
+    if (!rail) return;
+    const max = railMax();
+    if (railWrap) railWrap.classList.toggle('end', rail.scrollLeft >= max - 8);
+    if (railControls) railControls.hidden = max <= 4;
+    if (railPrev) railPrev.disabled = rail.scrollLeft <= 8;
+    if (railNext) railNext.disabled = rail.scrollLeft >= max - 8;
+  }
+  function moveRail(direction) {
+    if (!rail) return;
+    const positions = railItems.map((item) => Math.max(0, item.offsetLeft - (rail.clientWidth - item.offsetWidth) / 2));
+    const current = rail.scrollLeft;
+    const target = direction > 0
+      ? positions.find((p) => p > current + 12)
+      : [...positions].reverse().find((p) => p < current - 12);
+    rail.scrollTo({
+      left: target ?? (direction > 0 ? railMax() : 0),
+      behavior: railReduce.matches ? 'auto' : 'smooth',
+    });
+  }
+  railPrev?.addEventListener('click', () => moveRail(-1));
+  railNext?.addEventListener('click', () => moveRail(1));
   rail?.addEventListener('scroll', syncRailEnd, { passive: true });
+  window.addEventListener('resize', syncRailEnd, { passive: true });
   rail?.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-    const max = rail.scrollWidth - rail.clientWidth;
-    // Within a few pixels of either end, hand the gesture back to the page.
+    const max = railMax();
     if ((e.deltaY > 0 && rail.scrollLeft >= max - 8) || (e.deltaY < 0 && rail.scrollLeft <= 8)) return;
     const next = Math.min(max, Math.max(0, rail.scrollLeft + e.deltaY));
     if (next !== rail.scrollLeft) {
@@ -525,6 +553,44 @@
       rail.scrollLeft = next;
     }
   }, { passive: false });
+  let railDrag = null;
+  let suppressRailClick = false;
+  rail?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button,input,select,textarea')) return;
+    railDrag = { x: e.clientX, left: rail.scrollLeft, moved: false };
+    rail.setPointerCapture(e.pointerId);
+  });
+  rail?.addEventListener('pointermove', (e) => {
+    if (!railDrag) return;
+    const dx = e.clientX - railDrag.x;
+    if (Math.abs(dx) > 4) {
+      railDrag.moved = true;
+      rail.classList.add('dragging');
+    }
+    if (railDrag.moved) {
+      e.preventDefault();
+      rail.scrollLeft = railDrag.left - dx;
+    }
+  });
+  function endRailDrag(e) {
+    if (!railDrag) return;
+    if (railDrag.moved) {
+      suppressRailClick = true;
+      setTimeout(() => { suppressRailClick = false; }, 0);
+    }
+    railDrag = null;
+    rail.classList.remove('dragging');
+    if (rail.hasPointerCapture(e.pointerId)) rail.releasePointerCapture(e.pointerId);
+  }
+  rail?.addEventListener('pointerup', endRailDrag);
+  rail?.addEventListener('pointercancel', endRailDrag);
+  rail?.addEventListener('click', (e) => {
+    if (suppressRailClick) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  syncRailEnd();
 
   // Artifacts clamp: cap the grid's vertical sprawl until the visitor asks
   // for more. No-JS and short filters simply show everything.
@@ -636,12 +702,10 @@
     }, { rootMargin: '-35% 0px -55% 0px' });
     $$('main section[id]').forEach((s) => io.observe(s));
   }
-  const heroSec = $('#top');
   window.addEventListener('scroll', () => {
     const de = document.documentElement;
     bottomLock = innerHeight + scrollY >= de.scrollHeight - 6;
     if (bottomLock && lastHref) setCurrent(lastHref);
-    if (heroSec && scrollY > 70) heroSec.classList.add('scrolled');
   }, { passive: true });
 
   // Lazy on-demand Lab Notes hydration (keeps index.html flat as notes grow)
