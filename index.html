@@ -32,8 +32,8 @@
 <link rel="manifest" href="manifest.json">
 <title>Can Göloğlu | Independent Researcher</title>
 <style>
-:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.78);--surface-hi:rgba(16,27,36,.9);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--max:1060px;--ease:cubic-bezier(.22,1,.36,1)}
-[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.84);--surface-hi:rgba(255,255,255,.96);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800}
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.78);--surface-hi:rgba(16,27,36,.9);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--role-gradient:linear-gradient(100deg,#38e8d4 0%,#a78bfa 52%,#f472b6 100%);--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--max:1060px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.84);--surface-hi:rgba(255,255,255,.96);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800;--role-gradient:linear-gradient(100deg,#007367 0%,#6d28d9 52%,#be185d 100%)}
 [data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
 [data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.85;max-width:64ch}
 [data-dyslexia="1"] .dot{animation:none!important}
@@ -42,6 +42,7 @@
 html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;min-height:100vh;overflow-x:clip;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.11),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.09),transparent 62%),var(--bg)}
 [data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.07),transparent 62%),var(--bg)}
+body,[data-theme="light"] body{background-attachment:fixed}
 #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:var(--on-cyan);padding:.6rem 1rem;font-weight:700;z-index:99}
 .skip:focus{left:1rem;top:1rem;border-radius:8px}
@@ -67,7 +68,7 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backd
 h1{margin:0;font-size:clamp(2.45rem,6.5vw,4.8rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
 .role{margin:.7rem 0 0;font-size:clamp(1.02rem,2.3vw,1.42rem);font-weight:500;color:var(--muted);letter-spacing:0}
 .role strong{color:inherit;font-weight:500}
-.role .hl{color:var(--cyan);font-weight:600}
+.role .hl{background-image:var(--role-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
 .credentials{margin:.5rem 0 0;font:500 .76rem/1.6 var(--mono);color:var(--muted)}
 .lead{margin:1.3rem 0 1.85rem;max-width:64ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:var(--muted)}
 .lead em{color:var(--text);font-style:normal;font-weight:600}
