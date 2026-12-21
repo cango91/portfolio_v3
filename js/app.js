@@ -18,8 +18,6 @@
       k19: 'Resumé (PDF)',
       k109: 'Portfolio Stack',
       k110: 'Plain HTML · CSS · JS',
-      k113: 'TCP IW10 Budget (14.6 kB)',
-      k114: '< 14 kB gzip · 1 RTT ✓',
       k116: 'Load',
       k111: 'Current Loop',
       k112: 'Ask question → Run controls → Adversarial review',
@@ -164,8 +162,6 @@
       k19: 'Özgeçmiş (PDF)',
       k109: 'Bu Portföyün Yığını',
       k110: 'Saf HTML · CSS · JS',
-      k113: 'TCP IW10 Bütçesi (14.6 kB)',
-      k114: '< 14 kB gzip · 1 RTT ✓',
       k116: 'Yükleme',
       k111: 'Güncel Döngü',
       k112: 'Soru sor → Kontrol koş → Çürütmeye çalış',
@@ -468,8 +464,6 @@
   // plus the two clocks — first window (responseEnd, when the IW10 bytes land)
   // and full load (loadEventEnd). The RTT claim is byte-based, not time-based.
   function updateWireStats() {
-    const wireVal = $('#wire-val');
-    const wireBar = $('#wire-bar');
     const loadVal = $('#load-val');
     const loadBar = $('#load-bar');
     const footWire = $('#foot-wire');
@@ -482,19 +476,12 @@
       : nav && nav.domContentLoadedEventEnd > 0 ? Math.round(nav.domContentLoadedEventEnd) : 0;
     const compressed = enc > 0 && dec > 0 && enc < dec * 0.85;
     if (xfer > 0 && compressed) {
-      const kb = (xfer / 1024).toFixed(2);
-      const pct = Math.min(100, Math.round((xfer / 14600) * 100));
-      const ok = xfer <= 14600;
-      if (wireVal) wireVal.textContent = `${kb} kB / 14.6 kB${ok ? ' ✓ 1 RTT' : ''}`;
-      if (wireBar) wireBar.style.width = `${pct}%`;
-      if (footWire) footWire.textContent = `HTML wire: ${kb} kB (${pct}% of IW10)`;
+      if (footWire) footWire.textContent = `(${(enc / 1024).toFixed(2)} kB gzip)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
-      if (wireVal) wireVal.textContent = `~${rawKb} kB raw dev`;
-      if (wireBar) wireBar.style.width = '90%';
-      if (footWire) footWire.textContent = `~${rawKb} kB raw dev`;
+      if (footWire) footWire.textContent = `(${rawKb} kB raw dev)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
     }
