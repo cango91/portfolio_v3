@@ -174,7 +174,7 @@
       k118: "Yerel LLM'ler / MLX",
       k119: 'Doğrulama Testleri',
       k120: 'Klinik Triyaj Zihniyeti',
-      k121: 'Sıfır Şişkinlikli Web (<14kB)',
+      k121: 'Sıfır Yük (zero-bloat) Web (<14kB)',
       curtain_load: 'yükleniyor…',
       curtain_more: 'daha fazlası için kaydır',
       k111: 'Güncel Döngü',
