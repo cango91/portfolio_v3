@@ -538,13 +538,6 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
   // deferred layers load; it invites on load and dissolves on first scroll.
   const curtain = $('#curtain');
   const curtainTxt = $('#curtain-txt');
-  const heroSec = $('.hero');
-  function curtainTop() {
-    if (!curtain || !heroSec) return;
-    const cta = $('.cta');
-    const b = (cta || heroSec).getBoundingClientRect().bottom;
-    curtain.style.top = Math.max(120, Math.min(b + 20, innerHeight - 140)) + 'px';
-  }
   function curtainOnScroll() {
     if (scrollY > 40) {
       curtain.classList.add('gone');
@@ -557,8 +550,6 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
     if (curtain) curtain.classList.toggle('loading', !top);
   }
   curtainInvite();
-  curtainTop();
-  window.addEventListener('resize', curtainTop, { passive: true });
   window.addEventListener('scroll', curtainOnScroll, { passive: true });
   // Live 14kB TCP IW10 Wire Budget Inspector: wire bytes vs the initial window,
   // plus the two clocks — first window (responseEnd, when the IW10 bytes land)
