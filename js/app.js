@@ -24,7 +24,7 @@
       k111: 'Current Loop',
       k112: 'Ask question → Run controls → Adversarial review',
       k28: 'Nowadays',
-      k79: "Stuff I'm working on recently",
+      k79: "Stuff I've worked on recently",
       k36: 'From a quoted tag to a merged Zig refactor',
       k30: "In <strong>mlx-serve</strong>, a zero-Python Zig server for Apple Silicon, Qwen4 corrupted answers that quoted <code>&lt;/think&gt;</code> or other models' control tags. My agent traced the bug to token-ID erasure and dialect-confused stream splitting.",
       k31: 'The first review landed 49 minutes after opening: real bug, sound approach, hardware proof required. Later reviews forced a larger structural cleanup. PR #1712 merged upstream eight days and 14 commits later.',
