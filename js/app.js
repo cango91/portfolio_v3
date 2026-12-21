@@ -428,9 +428,7 @@
     if (btnLang) btnLang.textContent = lang === 'en' ? 'TR' : 'EN';
     const ora = $('#oracle-txt');
     if (ora) ora.textContent = dict.oracles[oracleIdx % dict.oracles.length];
-    if (curtainTxt && curtain && !curtain.classList.contains('gone')) {
-      curtainTxt.textContent = curtain.classList.contains('ready') ? I18N[lang].curtain_more : I18N[lang].curtain_load;
-    }
+    if (curtain && !curtain.classList.contains('gone')) curtainInvite();
     syncControlLabels();
     updateWireStats();
     renderLabNotes();
@@ -479,23 +477,21 @@
     const b = (cta || heroSec).getBoundingClientRect().bottom;
     curtain.style.top = Math.max(120, Math.min(b + 20, innerHeight - 140)) + 'px';
   }
-  document.documentElement.classList.add('curtain-lock');
   function curtainOnScroll() {
     if (scrollY > 40) {
       curtain.classList.add('gone');
       window.removeEventListener('scroll', curtainOnScroll);
     }
   }
-  if (curtainTxt) curtainTxt.textContent = I18N[lang].curtain_load;
+  function curtainInvite() {
+    var top = scrollY === 0;
+    if (curtainTxt) curtainTxt.textContent = top ? I18N[lang].curtain_more : I18N[lang].curtain_load;
+    if (curtain) curtain.classList.toggle('loading', !top);
+  }
+  curtainInvite();
   curtainTop();
   window.addEventListener('resize', curtainTop, { passive: true });
   window.addEventListener('scroll', curtainOnScroll, { passive: true });
-  window.addEventListener('load', () => setTimeout(() => {
-    if (curtainTxt) curtainTxt.textContent = I18N[lang].curtain_more;
-    if (curtain) curtain.classList.add('ready');
-    document.documentElement.classList.remove('curtain-lock');
-  }, 120));
-
   // Live 14kB TCP IW10 Wire Budget Inspector: wire bytes vs the initial window,
   // plus the two clocks — first window (responseEnd, when the IW10 bytes land)
   // and full load (loadEventEnd). The RTT claim is byte-based, not time-based.
