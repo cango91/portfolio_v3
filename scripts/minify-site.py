@@ -5,6 +5,12 @@ HTML rules are deliberately conservative: comments and preformatted text survive
 exactly, prose is collapsed to single spaces, and whitespace-only text nodes are
 removed only when neither neighbouring tag is inline. JS/CSS minification removes
 indentation and unnecessary whitespace without rewriting syntax or discarding comments.
+
+A ship-rules pass then trims what the wire never needs: attribute values that
+need no quotes lose them, `rel`/`type` collapse to their modern equivalents,
+`&amp;` before whitespace becomes a bare ampersand, `rgba()` folds to hex8, and
+comments prune to the SPDX license header — the machine-facing notice that is
+meant to survive into the deployed form.
 """
 
 from __future__ import annotations
@@ -23,6 +29,47 @@ INLINE = {
     "strong", "sub", "sup", "template", "time", "u", "var", "wbr",
 }
 PRESERVE = {"pre", "textarea", "script", "style"}
+
+# ── Ship rules ──────────────────────────────────────────────────────────────
+# Deploy-time trims that cannot change rendering: attribute values that need no
+# quotes lose them, rel/type collapse to their modern equivalents, `&amp;`
+# before whitespace becomes a bare ampersand, and comments prune to the SPDX
+# license header (the machine-facing notice that survives into the wire form).
+SHIP_ATTR = re.compile(r'([\w:.-]+)="([^"]*)"')
+SAFE_VALUE = re.compile(r"""^[^\s"'`=<>&]+$""")
+REL_SHRINK = (("noreferrer noopener", "noreferrer"), ("noopener noreferrer", "noreferrer"))
+AMP_BEFORE_SPACE = re.compile(r"&amp;(?=[\s])")
+
+
+def ship_rules(html_text: str) -> str:
+    has_form = re.search(r"<form[\s>]", html_text, re.I) is not None
+
+    def tag_rule(value: str) -> str:
+        value = SHIP_ATTR.sub(
+            lambda m: f"{m.group(1)}={m.group(2)}" if SAFE_VALUE.match(m.group(2)) else m.group(0),
+            value,
+        )
+        for old, new in REL_SHRINK:
+            value = value.replace(f'rel="{old}"', f"rel={new}")
+        if not has_form:
+            value = value.replace(' type="button"', "").replace(" type=button", "")
+        return value
+
+    pieces: list[str] = []
+    for token in TOKEN.finditer(html_text):
+        kind = token.lastgroup or ""
+        value = token.group()
+        if kind == "tag":
+            pieces.append(tag_rule(value))
+        elif kind == "text":
+            pieces.append(AMP_BEFORE_SPACE.sub("&", value))
+        elif kind == "comment":
+            pieces.append(value if "SPDX" in value else "")
+        else:
+            pieces.append(value)
+    return "".join(pieces)
+
+
 TOKEN = re.compile(
     r"(?P<comment><!--.*?-->)"
     r"|(?P<doctype><!doctype[^>]*>)"
@@ -36,6 +83,15 @@ TOKEN = re.compile(
 )
 TAG_NAME = re.compile(r"^</?\s*([a-zA-Z][^\s/>]*)")
 CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+RGBA = re.compile(r"rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*\.?(\d*\.?\d+)\s*\)")
+
+
+def _hex8(match: re.Match) -> str:
+    r, g, b = int(match.group(1)), int(match.group(2)), int(match.group(3))
+    alpha = match.group(4)
+    # CSS drops the leading zero: ".78" and ".9" are fractions, "0.78" is literal
+    a = float(alpha) if "." in alpha else float("0." + alpha)
+    return f"#{r:02x}{g:02x}{b:02x}{round(a * 255):02x}"
 JS_STRING_OR_COMMENT = re.compile(
     r"('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])*`|//[^\n]*|/\*.*?\*/)",
     re.S,
@@ -56,6 +112,7 @@ def minify_css(css: str) -> str:
 
     css = CSS_COMMENT.sub(keep, css)
     css = re.sub(r"\s+", " ", css)
+    css = RGBA.sub(_hex8, css)
     css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
     css = re.sub(r";}", "}", css)
     for idx, comment in enumerate(comments):
@@ -157,7 +214,7 @@ def minify_path(path: Path) -> tuple[str, str]:
     suffix = path.suffix.lower()
     text = path.read_text(encoding="utf-8")
     if suffix == ".html":
-        output = minify_html(text)
+        output = ship_rules(minify_html(text))
     elif suffix == ".js":
         output = minify_js(text)
     elif suffix == ".css":
