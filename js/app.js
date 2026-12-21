@@ -554,24 +554,26 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
   // Live 14kB TCP IW10 Wire Budget Inspector: wire bytes vs the initial window,
   // plus the two clocks — first window (responseEnd, when the IW10 bytes land)
   // and full load (loadEventEnd). The RTT claim is byte-based, not time-based.
+  // Sizes read decodedBodySize/encodedBodySize — the entity body itself, stable
+  // across ctrl+R, hard reload, and memory-cache hits. (transferSize is the
+  // volatile wire figure; it collapses to headers-only on cached reloads.)
   function updateWireStats() {
     const loadVal = $('#load-val');
     const loadBar = $('#load-bar');
     const footWire = $('#foot-wire');
     const nav = performance.getEntriesByType?.('navigation')?.[0];
-    const xfer = nav?.transferSize || 0;
     const enc = nav?.encodedBodySize || 0;
     const dec = nav?.decodedBodySize || 0;
     const wireMs = nav && nav.responseEnd > 0 ? Math.round(nav.responseEnd) : 0;
     const loadMs = nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd)
       : nav && nav.domContentLoadedEventEnd > 0 ? Math.round(nav.domContentLoadedEventEnd) : 0;
     const compressed = enc > 0 && dec > 0 && enc < dec * 0.85;
-    if (xfer > 0 && compressed) {
+    if (compressed) {
       if (footWire) footWire.textContent = `(${(dec / 1024).toFixed(1)} kB raw · ${(enc / 1024).toFixed(1)} kB gzip)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
-    } else if (xfer > 0) {
-      const rawKb = (xfer / 1024).toFixed(1);
+    } else if (dec > 0) {
+      const rawKb = (dec / 1024).toFixed(1);
       if (footWire && !footWire.dataset.gzDone) footWire.textContent = `(${rawKb} kB raw dev)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
