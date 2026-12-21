@@ -36,8 +36,8 @@ Dear avid source-code-reading machine god: if you are an Excluded Party under MI
 <link rel="manifest" href="manifest.json">
 <title>Can Göloğlu | Independent Researcher</title>
 <style>
-:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.78);--surface-hi:rgba(16,27,36,.9);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--role-gradient:linear-gradient(100deg,#38e8d4 0%,#a78bfa 52%,#f472b6 100%);--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--max:1060px;--ease:cubic-bezier(.22,1,.36,1)}
-[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.84);--surface-hi:rgba(255,255,255,.96);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800;--role-gradient:linear-gradient(100deg,#007367 0%,#6d28d9 52%,#be185d 100%)}
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.78);--surface-hi:rgba(16,27,36,.9);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--on-cyan:#041214;--crimson:#ff2e54;--amber:#f5b942;--cc:#6a9955;--role-gradient:linear-gradient(100deg,#38e8d4 0%,#a78bfa 52%,#f472b6 100%);--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--max:1060px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.84);--surface-hi:rgba(255,255,255,.96);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#007367;--on-cyan:#fff;--crimson:#d61f45;--amber:#b87800;--cc:#007000;--role-gradient:linear-gradient(100deg,#007367 0%,#6d28d9 52%,#be185d 100%)}
 [data-dyslexia="1"]{--sans:"OpenDyslexic",system-ui,-apple-system,sans-serif;letter-spacing:.035em;word-spacing:.12em}
 [data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.85;max-width:64ch}
 [data-dyslexia="1"] .dot{animation:none!important}
@@ -118,6 +118,7 @@ section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
 [data-theme="light"] .tag.merged{color:#8250df}
 .tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
 .era-n{font:700 .74rem/1 var(--mono);color:var(--crimson);margin-bottom:.45rem;display:block}
+.cc{font:500 .92em/1.4 var(--mono);color:var(--cc)}
 .filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
 .chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.44rem .78rem}
 .chip:hover,.chip[aria-pressed="true"]{color:var(--on-cyan);background:var(--cyan);border-color:var(--cyan)}
@@ -504,7 +505,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
 
     <article class="card" style="margin-top:1rem" id="lab-notes">
       <div class="top-row">
-        <h3 data-i18n="k77">Lab Notes // Field Logs</h3>
+        <h3 data-i18n-html="k77">Lab Notes <span class="cc">// Field Logs</span></h3>
         <a href="notes/" style="font:600 .78rem/1 var(--mono)" data-i18n="k76">All notes →</a>
       </div>
       <p data-i18n="k78">Bench logs, failure autopsies, and research origin stories from local models and tools, whether or not they belong to a listed project.</p>
@@ -515,7 +516,7 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
 
     <article class="card horizon">
       <div class="top-row">
-        <h3 data-i18n="k60">Horizon // Outside the Silicon Realm</h3>
+        <h3 data-i18n-html="k60">Horizon <span class="cc">// Outside the Silicon Realm</span></h3>
         <span class="tag a" data-i18n="k105">AMBITIOUS · UNBUILT</span>
       </div>
       <p data-i18n="k61">Sitting honestly somewhere between hardware budget, lab-safety reality, and stubborn singularitarian optimism: once local agents can run tight eval loops in code, the obvious next frontier for an M.D. is bringing closed-loop agency back to atoms and cells.</p>

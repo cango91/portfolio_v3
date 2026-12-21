@@ -89,10 +89,10 @@
       k62: 'Fully agentic game-dev attempt: a deterministic pure-Rust sim bridged into Godot 4.7, built through Godot, Aseprite, and ComfyUI MCPs with asset recipe sidecars and local Qwen coding lanes. Playable 2-player duel demo; paused before repo cleanup.',
       k64: 'JEPA-SCORE sign-inversion research with Recep Kerem Çelik: theory, controlled vision experiments, deterministic ledgers, and Lean 4 proofs. Near-final preprint; last numerical controls in flight.',
       k65: 'Early harness scaffold for conservative local self-improvement around mlx-serve, OpenCode, and frozen local Qwen models: raw-response capture, control-token forensics, deterministic evals, and a gated candidate ledger. Built; live evolution loops not yet proven.',
-      k77: 'Lab Notes // Field Logs',
+      k77: 'Lab Notes <span class="cc">// Field Logs</span>',
       k76: 'All notes →',
       k78: 'Bench logs, failure autopsies, and research origin stories from local models and tools, whether or not they belong to a listed project.',
-      k60: 'Horizon // Outside the Silicon Realm',
+      k60: 'Horizon <span class="cc">// Outside the Silicon Realm</span>',
       k61: 'Sitting honestly somewhere between hardware budget, lab-safety reality, and stubborn singularitarian optimism: once local agents can run tight eval loops in code, the obvious next frontier for an M.D. is bringing closed-loop agency back to atoms and cells.',
       k55: 'Infinite-axis 3D printing',
       k54: 'Non-planar fabrication steered by CAD and toolpath agents.',
@@ -233,10 +233,10 @@
       k62: "Tamamen ajantik oyun geliştirme denemesi: Godot 4.7'ye bağlanan deterministik saf Rust simülasyonu; Godot, Aseprite ve ComfyUI MCP'leri, tarif yan dosyaları ve yerel Qwen kodlama hatlarıyla geliştirildi. Oynanabilir 2 oyunculu düello demosu var; repo temizliği öncesi duraklatıldı.",
       k64: "Recep Kerem Çelik ile JEPA-SCORE işaret tersinmesi araştırması: kuram, kontrollü görüntü deneyleri, deterministik kayıtlar ve Lean 4 kanıtları. Son haline yakın ön baskı; son sayısal kontroller sürüyor.",
       k65: 'mlx-serve, OpenCode ve dondurulmuş yerel Qwen modelleri etrafında temkinli yerel öz-iyileştirme deney iskeleti: ham yanıt kaydı, kontrol-token adli incelemesi, deterministik değerlendirmeler ve kapılı aday defteri. İskelet hazır; canlı evrim döngüleri henüz kanıtlanmadı.',
-      k77: 'Lab Notları // Tezgâh Kayıtları',
+      k77: 'Lab Notları <span class="cc">// Tezgâh Kayıtları</span>',
       k76: 'Tüm notlar →',
       k78: 'Yerel modeller ve araçlardan çıkan tezgâh kayıtları, arıza analizleri ve araştırma hikâyeleri; yukarıdaki projelere bağlı olanlar da, bağımsız notlar da burada.',
-      k60: 'Ufuk // Silikon Dışındaki Tezgâh',
+      k60: 'Ufuk <span class="cc">// Silikon Dışındaki Tezgâh</span>',
       k61: 'Donanım bütçesi, laboratuvar güvenliği gerçeği ve inatçı bir tekillik iyimserliği arasında bir yerde: yerel ajanlar kodda sıkı doğrulama döngüleri kurabildiğine göre, bir tıp doktoru için sıradaki doğal sınır kapalı döngülü ajanlığı yeniden atomlara ve hücrelere taşımak.',
       k55: 'Sonsuz eksenli 3B baskı',
       k54: 'CAD ve takım yolu ajanlarının yönettiği düzlem dışı üretim.',
@@ -476,14 +476,27 @@
       : nav && nav.domContentLoadedEventEnd > 0 ? Math.round(nav.domContentLoadedEventEnd) : 0;
     const compressed = enc > 0 && dec > 0 && enc < dec * 0.85;
     if (xfer > 0 && compressed) {
-      if (footWire) footWire.textContent = `(${(enc / 1024).toFixed(2)} kB gzip)`;
+      if (footWire) footWire.textContent = `(${(dec / 1024).toFixed(1)} kB raw · ${(enc / 1024).toFixed(1)} kB gzip)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
-      if (footWire) footWire.textContent = `(${rawKb} kB raw dev)`;
+      if (footWire && !footWire.dataset.gzDone) footWire.textContent = `(${rawKb} kB raw dev)`;
       if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
       if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
+      // Dev servers speak identity encoding; gzip the live document client-side
+      // so the footer parenthetical states the gzipped size in both regimes.
+      if (footWire && window.CompressionStream && !footWire.dataset.gz) {
+        footWire.dataset.gz = '1';
+        fetch(location.href).then((r) => r.text())
+          .then((t) => new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())
+          .then((b) => {
+            if (!footWire) return;
+            footWire.dataset.gzDone = '1';
+            footWire.textContent = `(${rawKb} kB raw dev · ${(b.byteLength / 1024).toFixed(1)} kB gzip)`;
+          })
+          .catch(() => {});
+      }
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));
