@@ -20,6 +20,7 @@
       k110: 'Plain HTML · CSS · JS',
       k113: 'TCP IW10 Budget (14.6 kB)',
       k114: '< 14 kB gzip · 1 RTT ✓',
+      k116: 'Load',
       k111: 'Current Loop',
       k112: 'Ask question → Run controls → Adversarial review',
       k28: 'Nowadays',
@@ -165,6 +166,7 @@
       k110: 'Saf HTML · CSS · JS',
       k113: 'TCP IW10 Bütçesi (14.6 kB)',
       k114: '< 14 kB gzip · 1 RTT ✓',
+      k116: 'Yükleme',
       k111: 'Güncel Döngü',
       k112: 'Soru sor → Kontrol koş → Çürütmeye çalış',
       k28: 'Bu aralar',
@@ -462,29 +464,36 @@
   $('#btn-dys')?.addEventListener('click', () => applyDyslexia(root.dataset.dyslexia !== '1', true));
   $('#btn-lang')?.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
 
-  // Live 14kB TCP IW10 Wire Budget Inspector
+  // Live 14kB TCP IW10 Wire Budget Inspector: wire bytes vs the initial window,
+  // plus the two clocks — first window (responseEnd, when the IW10 bytes land)
+  // and full load (loadEventEnd). The RTT claim is byte-based, not time-based.
   function updateWireStats() {
     const wireVal = $('#wire-val');
     const wireBar = $('#wire-bar');
+    const loadVal = $('#load-val');
     const footWire = $('#foot-wire');
     const nav = performance.getEntriesByType?.('navigation')?.[0];
     const xfer = nav?.transferSize || 0;
     const enc = nav?.encodedBodySize || 0;
     const dec = nav?.decodedBodySize || 0;
-    const ms = nav && nav.domContentLoadedEventEnd > 0 ? ` · ${Math.round(nav.domContentLoadedEventEnd)}ms` : '';
+    const wireMs = nav && nav.responseEnd > 0 ? Math.round(nav.responseEnd) : 0;
+    const loadMs = nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd)
+      : nav && nav.domContentLoadedEventEnd > 0 ? Math.round(nav.domContentLoadedEventEnd) : 0;
     const compressed = enc > 0 && dec > 0 && enc < dec * 0.85;
     if (xfer > 0 && compressed) {
       const kb = (xfer / 1024).toFixed(2);
       const pct = Math.min(100, Math.round((xfer / 14600) * 100));
       const ok = xfer <= 14600;
-      if (wireVal) wireVal.textContent = `${kb} kB / 14.6 kB ${ok ? '✓ 1 RTT' : ''}${ms}`;
+      if (wireVal) wireVal.textContent = `${kb} kB / 14.6 kB${ok ? ' ✓ 1 RTT' : ''}`;
       if (wireBar) wireBar.style.width = `${pct}%`;
       if (footWire) footWire.textContent = `HTML wire: ${kb} kB (${pct}% of IW10)`;
+      if (loadVal) loadVal.textContent = `${ok ? 'first window' : 'wire'} ${wireMs} ms · load ${loadMs} ms`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
-      if (wireVal) wireVal.textContent = `~13.1 kB gzip · 1 RTT ✓${ms}`;
+      if (wireVal) wireVal.textContent = `~${rawKb} kB raw dev`;
       if (wireBar) wireBar.style.width = '90%';
-      if (footWire) footWire.textContent = `~13.1 kB gzip (${rawKb} kB raw dev)`;
+      if (footWire) footWire.textContent = `~${rawKb} kB raw dev`;
+      if (loadVal) loadVal.textContent = `wire ${wireMs} ms · load ${loadMs} ms`;
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));
