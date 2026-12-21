@@ -471,6 +471,7 @@
     const wireVal = $('#wire-val');
     const wireBar = $('#wire-bar');
     const loadVal = $('#load-val');
+    const loadBar = $('#load-bar');
     const footWire = $('#foot-wire');
     const nav = performance.getEntriesByType?.('navigation')?.[0];
     const xfer = nav?.transferSize || 0;
@@ -487,13 +488,15 @@
       if (wireVal) wireVal.textContent = `${kb} kB / 14.6 kB${ok ? ' ✓ 1 RTT' : ''}`;
       if (wireBar) wireBar.style.width = `${pct}%`;
       if (footWire) footWire.textContent = `HTML wire: ${kb} kB (${pct}% of IW10)`;
-      if (loadVal) loadVal.textContent = `${ok ? 'first window' : 'wire'} ${wireMs} ms · load ${loadMs} ms`;
+      if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
+      if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
       if (wireVal) wireVal.textContent = `~${rawKb} kB raw dev`;
       if (wireBar) wireBar.style.width = '90%';
       if (footWire) footWire.textContent = `~${rawKb} kB raw dev`;
-      if (loadVal) loadVal.textContent = `wire ${wireMs} ms · load ${loadMs} ms`;
+      if (loadVal) loadVal.textContent = `${wireMs} ms / ${loadMs} ms`;
+      if (loadBar) loadBar.style.width = `${loadMs > 0 ? Math.min(100, Math.round((wireMs / loadMs) * 100)) : 0}%`;
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));
