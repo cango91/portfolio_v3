@@ -2,16 +2,16 @@
 title: "No, You Can’t Have an Alpöge, We Have a Kerem at Home: The JEPA-SCORE Accident"
 slug: "jepa-score-sign-inversion"
 date: "2026-12-20"
-summary: "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill."
-summary_tr: "Kerem'in JEPA sorusu, kontrollerde ölen kesirli-bellek fikri, tam ranklı işaret tersinmesi ve bağlam penceresi kuryeliğine dönüşen araştırma süreci."
+summary: "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on Jacobian volume inversion beyond full rank, and I became a context-window courier with an API bill."
+summary_tr: "Kerem'in JEPA sorusu, kontrollerde ölen kesirli-bellek fikri, tam rank ötesinde Jacobian hacim tersinmesi ve bağlam penceresi kuryeliğine dönüşen araştırma süreci."
 tags:
   - ml-research
   - jepa
   - sigreg
   - agentic-research
   - lean4
-project: "beyond-dimensional-collapse"
-repo: "https://github.com/cango91/beyond-dimensional-collapse"
+project: "beyond-full-rank"
+repo: "https://github.com/cango91/beyond-full-rank"
 reading_time: "8 min read"
 ---
 
@@ -21,7 +21,7 @@ At 9:51 PM on 16 December 2026, Recep Kerem Çelik opened a session against my `
 
 A local Qwen4 model searched the wiki and answered. That should have been the end of it. Nine minutes later Kerem asked whether information theory could predict how compact a representation should become from the way information was packed. At 10:10 PM we were discussing fractional derivatives, fuzzy states, and memory. At 10:25 PM the idea had its own repository and instructions to build a cheap empirical test.
 
-Four days later, we have a near-final preprint: **Full Rank Is Not Enough: Jacobian Sign Inversion in Gaussianized JEPAs**, by Kerem and me, with equal contribution. It contains variational bounds, controlled experiments, public TSV ledgers, and Lean 4 proofs checked without `sorry`. It also contains a warning label from reality: the last control experiments are still running, so some numerical entries may change before the arXiv upload.
+Less than a week later, we have an initial-release preprint: **Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs**, by Kerem and me, with equal contribution. It contains variational bounds, controlled experiments, public TSV ledgers, and 53 Lean 4 declarations checked without `sorry`. The paper is available now on [GitHub Releases](https://github.com/cango91/beyond-full-rank/releases/tag/arxiv-endorsement-v1) while we wait on an arXiv endorsement (arXiv now requires endorsement for first-time submissions in these categories), and we may still add follow-up ablations after this first release.
 
 Levent Alpöge's recent work with Claude is the headline-scale example of a mathematician collaborating with AI. Our home-lab version started with Kerem, a local wiki, and a question that refused to stay answered.
 
@@ -35,7 +35,7 @@ The timeline is almost offensively short:
 | 10:00 PM | He asks whether information theory puts a bound on representation compactness. |
 | 10:10 PM | The discussion becomes fractional memory, fuzzy regimes, and Jacobian estimation. |
 | 10:25 PM | We create an experiment repo and choose tests that can run on the home lab or cheap compute. |
-| 10:55 PM | The first synthetic results already include the sign inversion that will outlive the original project. |
+| 10:55 PM | The first synthetic results already include the volume inversion that will outlive the original project. |
 
 Kerem's contribution to this beginning matters more than the prompt count suggests. "Make a breakthrough" is a useless instruction. His suspicion was specific: if a mapping packs information, its structure should constrain the achievable compactness, and the Jacobian should have something to say about it. That gave the agents somewhere interesting to dig.
 
@@ -47,24 +47,24 @@ The original proposal was not the paper we ended up with. We were testing fracti
 
 Then we removed leakage and added the boring baselines. Fuzzy adaptation collapsed to fixed parameters on real vision streams. Pointwise scores won on fast changes, plain uniform averaging won in steadier regimes, and the broad "fractional memory improves streaming OOD" headline stopped being defensible.
 
-The controls did something more useful than rescue that idea. In an early LeJEPA run, JEPA-SCORE had a Spearman correlation of **−0.906** with the quantity it was supposed to estimate. The encoder had not simply collapsed into a useless point. Under the right settings, the density-volume ordering reversed while rank and downstream readout still looked healthy.
+The controls did something more useful than rescue that idea. In controlled LeJEPA runs on a multi-scale 4D mixture, JEPA-SCORE's Spearman correlation with true input log-density dropped to **−0.895** while effective rank stayed near full (**3.99/4**). The encoder had not simply collapsed into a useless point. Under the right settings, the density-volume ordering reversed while rank, covariance, and downstream readout still looked healthy.
 
-We changed the question. Instead of asking how to decorate JEPA-SCORE with fractional memory, we asked when predictive invariance and SIGReg make it point in the wrong direction. The repository eventually became [`beyond-dimensional-collapse`](https://github.com/cango91/beyond-dimensional-collapse), a slightly longer but much more accurate name than its first working title.
+We changed the question. Instead of asking how to decorate JEPA-SCORE with fractional memory, we asked when predictive invariance and SIGReg make it point in the wrong direction. The repository eventually became [`beyond-full-rank`](https://github.com/cango91/beyond-full-rank), a much more accurate name than its first working title.
 
 ## What survived the controls
 
-JEPA-SCORE uses the encoder Jacobian's log-volume: `Σₖ log σₖ(J_f(x))`. Under a square diffeomorphism and an exact Gaussian pushforward, change of variables connects that volume term to input log-density. LeJEPA adds a particularly interesting tension: predictive view invariance pushes representations to ignore augmentations, while SIGReg pushes their distribution toward an isotropic Gaussian through bounded characteristic-function gradients.
+JEPA-SCORE uses the encoder Jacobian's log-volume: `Σₖ log σₖ(J_f(x))`. Under a square diffeomorphism and an exact Gaussian pushforward, change of variables connects that volume term to input log-density. Our preprint isolates two ways view invariance breaks that link. In square dimension (`d = D`), SIGReg pushes embeddings toward an isotropic Gaussian through bounded characteristic-function gradients, which cannot resist view invariance the way a log-determinant barrier does. In rectangular dimension (`d < D`), coarea fibers let crop and color views contract singular values inside dense training orbits while keeping the marginal distribution Gaussian.
 
-We found a regime where those forces reverse the density-volume ranking without dimensional collapse. The important part is not that a score failed somewhere; every score fails somewhere if you bully it long enough. The important part is that familiar health checks stay reassuring while the sign is wrong.
+We found a regime where those forces reverse the density-volume ranking without dimensional collapse. The important part is not that a score failed somewhere; every score fails somewhere if you bully it long enough. The important part is that familiar health checks stay reassuring while the ranking is upside down.
 
-Two results from the current draft make this concrete:
+Two results from the initial release make this concrete:
 
-- On FashionMNIST with small geometric jitter, one setting has **RankMe 31.58/32** and **89.1%** backbone linear-probe accuracy. Full 32D JEPA-SCORE scores **0.087 AUROC** on histogram-matched patch-shuffled images, while the leading singular value alone reaches **0.870**.
-- On native 224×224 external LeJEPA ViT heads, exact 64D scores fall below chance on patch-shuffled Imagenette (**0.228–0.260**) and NINCO (**0.287–0.345**), while fitted feature-space baselines remain useful. These external checkpoints are not treated as the final word on LeJEPA; a clean native-resolution training control is part of the remaining work.
+- On FashionMNIST with small geometric jitter, one setting has **RankMe 31.58/32**, **CovErr 0.309**, and **89.1%** backbone linear-probe accuracy. Full 32D JEPA-SCORE scores **0.087 AUROC** on histogram-matched patch-shuffled images, while the leading singular value alone reaches **0.870**. On CIFAR-10, adding crops and color jitter inverts the entire spectrum: even the leading singular value drops below chance (down to **0.020** full / **0.024** top-1 on SVHN and **0.156** / **0.270** on patch-shuffled images for a 400-epoch ViT-Tiny/4 at **89.0%** probe accuracy).
+- On native 224×224 Vision Transformers, exact 64D scores on external LeJEPA heads fall below chance on patch-shuffled Imagenette (**0.228–0.260**) and NINCO (**0.287–0.345**), and native 224×224 I-JEPA, DINO, DINOv2, and our own Imagenette ViT controls (3-seed Ref-H64 and exploratory NormFree-H64, avoiding the external repo's aliased 3-knot quadrature grid) also invert below chance (while far-OOD texture and species shifts outside dense training orbits stay above chance on most backbones). Fitted feature-space baselines recover detection on 10-class Imagenette (**0.956–0.992** NINCO AUROC on ImageNet-pretrained backbones), though scaling to 1,000-class ImageNet-1K narrows those semantic-OOD gains substantially (**0.511–0.786** depending on the model and scorer, and below chance on I-JEPA-H/14).
 
-The theory gives the empirical anomaly a mechanism rather than a dramatic name. In 1D, we derive an inverse-density slope ceiling, a conditional valley-cliff bound, and a non-collapse window before global amplitude collapse. Bijective KL controls preserve positive density-volume correlation, so non-bijectivity alone does not explain the failure. The central analytical results are formalized in Lean 4 and checked by the kernel.
+The theory gives the empirical anomaly a mechanism rather than a dramatic name. In 1D, we derive an inverse-density slope ceiling, a valley-cliff versus mode-folding dichotomy, and a finite-batch Poincaré window before global collapse. Bijective KL and square-dimension Gaussian KoLeo controls preserve positive density-volume correlation, showing that an explicit log-barrier stops the square-dimension failure (though rectangular `d < D` fibers still weaken KoLeo). We also prove two measurement pitfalls: single-token terminal LayerNorm knocks out two Jacobian singular values (`σ_d = 0`, `σ_{d-1} = O(ε)`) while mean-pooled LayerNorm leaves one exact null mode, and `m < d` orthonormal VJP sketches carry strict upward Jensen bias. The central analytical steps are formalized in Lean 4 and checked by the kernel (53 declarations, zero `sorry`, under explicit continuum and Haar hypotheses).
 
-The scope stays narrow. The main proposition is local and 1D. Sharp manifold and non-local-view constants remain open. Feature-space baselines need in-distribution anchors. The last numerical controls can still change table entries. None of this proves that JEPA-SCORE never works or that SIGReg is broken. It shows that full rank is not enough evidence that the density interpretation survived training.
+The scope stays narrow. The main proposition is local and 1D; multivariate (`D > d`) rates and Lanczos trace-log estimators remain open, and official ImageNet-1K LeJEPA weights are still unreleased. Feature-space baselines need in-distribution anchors and lose ground at 1,000-class ImageNet-1K scale. None of this proves that JEPA-SCORE never works or that SIGReg is broken. Global health checks and local Jacobian volume simply measure different things: an encoder can stay full-rank and linearly separable while view invariance flips its local volume ordering upside down. Reliable density or OOD scores need either an explicit barrier on an invertible map or direct feature-space distances.
 
 ## My role in the autonomous laboratory: USB cable
 
@@ -86,4 +86,4 @@ The leverage does not make a draft correct, peer-reviewed, or important by decla
 
 Kerem's intuition started the loop. The agents supplied breadth and stamina. I supplied context plumbing, hardware, and the occasional instruction to stop admiring our own abstract. The resulting preprint is a symbiotic piece of work, shaped by Kerem's intuition, my context and hardware, and the models' contributions to an extended mind. Responsibility for any remaining mistakes stays with the human authors, who are also the only ones eligible to sign for it.
 
-When the controls settle, the arXiv link will replace the pending label on the portfolio's artifact card. Until then, the [public repository](https://github.com/cango91/beyond-dimensional-collapse) has the code, TSV ledgers, figure scripts, and Lean proofs. Numbers quoted here describe the current draft and will move with it if the final experiments demand a correction.
+You can download the preprint PDF now from the [GitHub release](https://github.com/cango91/beyond-full-rank/releases/tag/arxiv-endorsement-v1) while we sort out an arXiv endorsement (arXiv now enforces endorsement for first submissions in these categories, which is fair enough given the AI-slop flood). The [public repository](https://github.com/cango91/beyond-full-rank) has the full source, code, TSV ledgers, figure scripts, and Lean proofs. We may add further ablations after this initial release, and this note will move with them if anything substantial changes.

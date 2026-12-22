@@ -8,8 +8,8 @@
     "md_url": "notes/jepa-score-sign-inversion/index.md",
     "md_url_tr": "notes/jepa-score-sign-inversion/tr/index.md",
     "date": "2026-12-20",
-    "summary": "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on full-rank sign inversion, and I became a context-window courier with an API bill.",
-    "summary_tr": "Kerem'in JEPA sorusu, kontrollerde ölen kesirli-bellek fikri, tam ranklı işaret tersinmesi ve bağlam penceresi kuryeliğine dönüşen araştırma süreci.",
+    "summary": "Kerem asked for a JEPA explanation. The fractional-memory idea died under controls, the surviving anomaly became a paper on Jacobian volume inversion beyond full rank, and I became a context-window courier with an API bill.",
+    "summary_tr": "Kerem'in JEPA sorusu, kontrollerde ölen kesirli-bellek fikri, tam rank ötesinde Jacobian hacim tersinmesi ve bağlam penceresi kuryeliğine dönüşen araştırma süreci.",
     "tags": [
       "ml-research",
       "jepa",
@@ -17,8 +17,8 @@
       "agentic-research",
       "lean4"
     ],
-    "project": "beyond-dimensional-collapse",
-    "repo": "https://github.com/cango91/beyond-dimensional-collapse",
+    "project": "beyond-full-rank",
+    "repo": "https://github.com/cango91/beyond-full-rank",
     "arxiv": "",
     "reading_time": "8 min read",
     "reading_time_tr": "8 dk okuma"
