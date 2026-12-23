@@ -20,8 +20,8 @@
     "project": "beyond-full-rank",
     "repo": "https://github.com/cango91/beyond-full-rank",
     "arxiv": "",
-    "reading_time": "8 min read",
-    "reading_time_tr": "8 dk okuma"
+    "reading_time": "10 min read",
+    "reading_time_tr": "10 dk okuma"
   },
   {
     "title": "Scaling a Local LLM-Wiki Past 700 Pages: What Broke for Qwen4-35B and the Harness That Fixed It",

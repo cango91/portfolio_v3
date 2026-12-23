@@ -108,6 +108,10 @@ ARTICLE_EXTRA_CSS = """.wrap{max-width:780px}
 .prose pre code{padding:0;border:0;background:none;color:#d6ecee;font-size:.82rem;line-height:1.55}
 .prose blockquote{margin:1.1rem 0;padding:.7rem 1rem;border-left:3px solid var(--cyan);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
 .prose blockquote p:last-child{margin-bottom:0}
+.prose .callout{margin:1.15rem 0 1.45rem;padding:.95rem 1.15rem;border-radius:11px;border:1px solid rgba(245,185,66,.42);border-left:4px solid var(--amber);background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,185,66,.08))}
+[data-theme="light"] .prose .callout{border-color:rgba(184,120,0,.38);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(251,191,36,.10))}
+.prose .callout-title{margin:0 0 .55rem;font:700 .78rem/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+.prose .callout p:last-child{margin-bottom:0}
 .tbl-wrap{margin:1.1rem 0 1.35rem;overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
 .prose table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.45}
 .prose th,.prose td{padding:.62rem .78rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
@@ -370,13 +374,43 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
             )
             continue
 
-        # Blockquote
+        # Blockquote / Callout alert (> [!WARNING] Optional title)
         if stripped.startswith(">"):
             q_lines: list[str] = []
             while i < n and lines[i].strip().startswith(">"):
                 q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
                 i += 1
-            out.append(f"<blockquote><p>{render_inline(' '.join(q_lines))}</p></blockquote>")
+            callout_m = re.match(r"^\[!(WARNING|NOTE|TIP)\](?:\s+(.*))?$", q_lines[0]) if q_lines else None
+            if callout_m:
+                kind = callout_m.group(1).lower()
+                title_txt = (callout_m.group(2) or kind.title()).strip()
+                body_lines = q_lines[1:]
+            else:
+                kind = ""
+                title_txt = ""
+                body_lines = q_lines
+            paras: list[list[str]] = []
+            cur_p: list[str] = []
+            for ql in body_lines:
+                if not ql.strip():
+                    if cur_p:
+                        paras.append(cur_p)
+                        cur_p = []
+                else:
+                    cur_p.append(ql)
+            if cur_p:
+                paras.append(cur_p)
+            inner_html = "".join(f"<p>{render_inline(' '.join(p))}</p>" for p in paras)
+            if callout_m:
+                cls = "warn" if kind == "warning" else kind
+                prefix = "⚠ " if kind == "warning" else ""
+                out.append(
+                    f'<aside class="callout {cls}" role="note">'
+                    f'<p class="callout-title">{prefix}{render_inline(title_txt)}</p>'
+                    f"{inner_html}</aside>"
+                )
+            else:
+                out.append(f"<blockquote>{inner_html}</blockquote>")
             continue
 
         # Unordered list
