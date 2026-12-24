@@ -472,6 +472,8 @@ def build_article_html(
     project = note.get("project", "")
     repo = note.get("repo", "")
     arxiv = note.get("arxiv", "")
+    alphaxiv = note.get("alphaxiv", "")
+    zenodo = note.get("zenodo", "")
     reading_time = note.get("reading_time", "")
     labels = {
         "en": {
@@ -515,6 +517,10 @@ def build_article_html(
         meta_bits.append(f'<a href="{html.escape(repo, quote=True)}" target="_blank" rel="noreferrer noopener">{labels["repo"]}</a>')
     if arxiv:
         meta_bits.append(f'<a href="{html.escape(arxiv, quote=True)}" target="_blank" rel="noreferrer noopener">arXiv ↗</a>')
+    if alphaxiv:
+        meta_bits.append(f'<a href="{html.escape(alphaxiv, quote=True)}" target="_blank" rel="noreferrer noopener">alphaXiv ↗</a>')
+    if zenodo:
+        meta_bits.append(f'<a href="{html.escape(zenodo, quote=True)}" target="_blank" rel="noreferrer noopener">Zenodo ↗</a>')
     meta_bits.append(f'<a href="index.md">{labels["raw"]}</a>')
 
     tags_html = "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in tags)
@@ -662,6 +668,10 @@ def build_index_html(notes: list[dict]) -> str:
             links.append(f'<a href="{html.escape(n["repo"], quote=True)}" target="_blank" rel="noreferrer noopener">GitHub ↗</a>')
         if n.get("arxiv"):
             links.append(f'<a href="{html.escape(n["arxiv"], quote=True)}" target="_blank" rel="noreferrer noopener">arXiv ↗</a>')
+        if n.get("alphaxiv"):
+            links.append(f'<a href="{html.escape(n["alphaxiv"], quote=True)}" target="_blank" rel="noreferrer noopener">alphaXiv ↗</a>')
+        if n.get("zenodo"):
+            links.append(f'<a href="{html.escape(n["zenodo"], quote=True)}" target="_blank" rel="noreferrer noopener">Zenodo ↗</a>')
         links.append(f'<a href="{md_href_en}" data-href-en="{md_href_en}" data-href-tr="{md_href_tr}">raw .md</a>')
 
         sum_en = html.escape(n["summary"])
@@ -802,7 +812,7 @@ def main() -> int:
             tr_meta["has_tr"] = True
             if not isinstance(tr_meta.get("tags"), list):
                 tr_meta["tags"] = meta["tags"]
-            for key in ("project", "repo", "arxiv"):
+            for key in ("project", "repo", "arxiv", "alphaxiv", "zenodo"):
                 tr_meta.setdefault(key, meta.get(key, ""))
             translations[slug] = (tr_meta, tr_body, tr_raw)
             meta["title_tr"] = tr_meta["title"]
@@ -856,6 +866,8 @@ def main() -> int:
                 "project": meta.get("project", ""),
                 "repo": meta.get("repo", ""),
                 "arxiv": meta.get("arxiv", ""),
+                "alphaxiv": meta.get("alphaxiv", ""),
+                "zenodo": meta.get("zenodo", ""),
                 "reading_time": meta.get("reading_time", ""),
                 "reading_time_tr": meta.get("reading_time_tr", meta.get("reading_time", "")),
             }

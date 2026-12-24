@@ -11,6 +11,8 @@ tags:
   - lean4
 project: "beyond-full-rank"
 repo: "https://github.com/cango91/beyond-full-rank"
+alphaxiv: "https://www.alphaxiv.org/abs/2612.beyond-full-rank"
+zenodo: "https://doi.org/10.5281/zenodo.25578374"
 reading_time: "10 dk okuma"
 ---
 
@@ -30,7 +32,7 @@ reading_time: "10 dk okuma"
 
 Yerel Qwen4 modeli wiki'yi aradı ve JEPA (Joint-Embedding Predictive Architecture) sorusunu yanıtladı. Hikâye burada bitmeliydi. Dokuz dakika sonra Kerem, bilginin paketlenme biçiminin temsildeki sıkıştırılabilirlik sınırını enformasyon kuramı (information theory) ile öngörüp öngöremeyeceğimizi sordu. Saat 22.10'da kesirli türevler (fractional derivatives), bulanık durumlar (fuzzy states) ve hafızayı tartışıyorduk. Saat 22.25'te fikrin kendi deposu ve ev laboratuvarında ya da ucuz bulut kapasitesinde koşulacak deney talimatları vardı.
 
-Bir hafta bile dolmadan ilk ön baskımızı (preprint) çıkardık: Kerem'le eşit katkıyla yazdığımız **Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs**. O ilk `v0.1.0` sürümünden bu yana çok tohumlu `224×224` ViT eksiltme deneyleri, 1.000 sınıflı ImageNet-1K sıfır-örnek (zero-shot) kontrolleri ve baştan sona bir okunabilirlik düzenlemesiyle `v0.2.0`'ı yayımladık. Aynı varyasyonel sınırları, herkese açık TSV kayıtlarını ve `sorry` kullanılmadan doğrulanmış 53 Lean 4 bildirimini koruyor; son PDF sürümü [GitHub Releases](https://github.com/cango91/beyond-full-rank/releases/latest) üzerinden indirilebiliyor. arXiv artık bu kategorilerdeki ilk gönderimlerde onay (endorsement) şartı aradığı için arXiv bağlantısı şimdilik beklemede.
+Bir hafta bile dolmadan ilk ön baskımızı (preprint) çıkardık: Kerem'le eşit katkıyla yazdığımız **Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs**. O ilk `v0.1.0` sürümünden bu yana çok tohumlu `224×224` ViT eksiltme deneyleri, 1.000 sınıflı ImageNet-1K sıfır-örnek (zero-shot) kontrolleri ve baştan sona bir okunabilirlik düzenlemesiyle `v0.2.0`'ı yayımladık. Aynı varyasyonel sınırları, herkese açık TSV kayıtlarını ve `sorry` kullanılmadan doğrulanmış 53 Lean 4 bildirimini koruyor. Makale artık [alphaXiv](https://www.alphaxiv.org/abs/2612.beyond-full-rank)'de yayımlandı; depo da [Zenodo](https://doi.org/10.5281/zenodo.25578374)'da arşivlendi.
 
 Levent Alpöge'nin Claude ile yürüttüğü son çalışmalar, bir matematikçinin YZ ile işbirliğinin manşetlere taşınan örneği. Bizim ev laboratuvarındaki versiyonumuz ise Kerem, yerel bir wiki ve yanıtlandıktan sonra da peşimizi bırakmayan bir soruyla başladı.
 
@@ -97,4 +99,4 @@ Bu kaldıraç bir taslağı kendiliğinden doğru, hakemden geçmiş ya da önem
 
 Kerem'in sezgisi döngüyü başlattı. Ajanlar genişlik ve dayanıklılık verdi. Ben bağlam tesisatını, donanımı ve ara sıra kendi özetimize hayranlığı bırakma talimatını sağladım. Ortaya çıkan ön baskı simbiyotik bir çalışma; Kerem'in sezgisi, benim bağlam ve donanım yönetimim ve modellerin genişletilmiş zihne (extended mind) katkıları aynı sürecin parçası. Kalan hataların sorumluluğu ise insan yazarlarda; imzayı da zaten yalnızca onlar atabilir.
 
-Ön baskının en güncel PDF sürümünü (`v0.2.0`) [GitHub Releases](https://github.com/cango91/beyond-full-rank/releases/latest) üzerinden indirebilirsiniz; arXiv yapay zekâ çöpüne karşı bu kategorilerdeki ilk gönderimlerde onay (endorsement) şartı uyguladığı için arXiv bağlantısı henüz eklenmedi. Makale kaynağı, değişiklik günlüğü, kod, TSV kayıtları, grafik betikleri ve Lean kanıtları [açık depoda](https://github.com/cango91/beyond-full-rank) duruyor. Çalışmanın İngilizce sesli video anlatımı [YouTube'da yayında](https://youtu.be/OSM9VNKW52s), Türkçe sürümü de yolda.
+Ön baskıyı (`v0.2.0`) [alphaXiv](https://www.alphaxiv.org/abs/2612.beyond-full-rank)'de okuyabilirsiniz. Makale kaynağı, değişiklik günlüğü, kod, TSV kayıtları, grafik betikleri ve Lean kanıtları [açık depoda](https://github.com/cango91/beyond-full-rank) duruyor; depo [Zenodo](https://doi.org/10.5281/zenodo.25578374)'da arşivlendi. Çalışmanın İngilizce sesli video anlatımı [YouTube'da yayında](https://youtu.be/OSM9VNKW52s), Türkçesi de yolda.

@@ -20,6 +20,8 @@
     "project": "beyond-full-rank",
     "repo": "https://github.com/cango91/beyond-full-rank",
     "arxiv": "",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.beyond-full-rank",
+    "zenodo": "https://doi.org/10.5281/zenodo.25578374",
     "reading_time": "10 min read",
     "reading_time_tr": "10 dk okuma"
   },
@@ -43,6 +45,8 @@
     "project": "second_brain",
     "repo": "https://github.com/cango91/llm-wiki-template",
     "arxiv": "",
+    "alphaxiv": "",
+    "zenodo": "",
     "reading_time": "9 min read",
     "reading_time_tr": "9 dk okuma"
   }

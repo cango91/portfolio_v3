@@ -12,6 +12,8 @@ tags:
   - lean4
 project: "beyond-full-rank"
 repo: "https://github.com/cango91/beyond-full-rank"
+alphaxiv: "https://www.alphaxiv.org/abs/2612.beyond-full-rank"
+zenodo: "https://doi.org/10.5281/zenodo.25578374"
 reading_time: "10 min read"
 ---
 
@@ -31,7 +33,7 @@ At 9:51 PM on 16 December 2026, Recep Kerem Çelik opened a session against my `
 
 A local Qwen4 model searched the wiki and answered. That should have been the end of it. Nine minutes later Kerem asked whether information theory could predict how compact a representation should become from the way information was packed. At 10:10 PM we were discussing fractional derivatives, fuzzy states, and memory. At 10:25 PM the idea had its own repository and instructions to build a cheap empirical test.
 
-Less than a week later, we had our first public preprint: **Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs**, by Kerem and me, with equal contribution. Since that initial `v0.1.0` drop we have released `v0.2.0`, adding multi-seed `224×224` ViT ablations, 1,000-class ImageNet-1K zero-shot controls, and a full readability overhaul. It keeps the same variational bounds, public TSV ledgers, and 53 Lean 4 declarations checked without `sorry`, and the latest PDF lives on [GitHub Releases](https://github.com/cango91/beyond-full-rank/releases/latest) while we wait on an arXiv endorsement (arXiv now requires endorsement for first-time submissions in these categories).
+Less than a week later, we had our first public preprint: **Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs**, by Kerem and me, with equal contribution. Since that initial `v0.1.0` drop we have released `v0.2.0`, adding multi-seed `224×224` ViT ablations, 1,000-class ImageNet-1K zero-shot controls, and a full readability overhaul. It keeps the same variational bounds, public TSV ledgers, and 53 Lean 4 declarations checked without `sorry`. The paper is now published on [alphaXiv](https://www.alphaxiv.org/abs/2612.beyond-full-rank), with the repository archived on [Zenodo](https://doi.org/10.5281/zenodo.25578374).
 
 Levent Alpöge's recent work with Claude is the headline-scale example of a mathematician collaborating with AI. Our home-lab version started with Kerem, a local wiki, and a question that refused to stay answered.
 
@@ -98,4 +100,4 @@ The leverage does not make a draft correct, peer-reviewed, or important by decla
 
 Kerem's intuition started the loop. The agents supplied breadth and stamina. I supplied context plumbing, hardware, and the occasional instruction to stop admiring our own abstract. The resulting preprint is a symbiotic piece of work, shaped by Kerem's intuition, my context and hardware, and the models' contributions to an extended mind. Responsibility for any remaining mistakes stays with the human authors, who are also the only ones eligible to sign for it.
 
-You can download the latest preprint PDF (`v0.2.0`) from [GitHub Releases](https://github.com/cango91/beyond-full-rank/releases/latest) while we sort out an arXiv endorsement (arXiv now enforces endorsement for first submissions in these categories, which is fair enough given the AI-slop flood). The [public repository](https://github.com/cango91/beyond-full-rank) has the full source, changelog, code, TSV ledgers, figure scripts, and Lean proofs. The English narrated video explainer is [up on YouTube](https://youtu.be/OSM9VNKW52s), with a Turkish version on the way.
+You can read the preprint (`v0.2.0`) on [alphaXiv](https://www.alphaxiv.org/abs/2612.beyond-full-rank). The [public repository](https://github.com/cango91/beyond-full-rank) has the full source, changelog, code, TSV ledgers, figure scripts, and Lean proofs, and is archived on [Zenodo](https://doi.org/10.5281/zenodo.25578374). The English narrated video explainer is [up on YouTube](https://youtu.be/OSM9VNKW52s), with a Turkish version on the way.
