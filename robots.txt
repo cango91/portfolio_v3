@@ -1,5 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
-# MITNC-1.0 Section 2: no pass-through to Anthropic, PBC or its Affiliates.
+# MITNC-1.1 Section 2: no pass-through to Excluded Parties.
 User-agent: Claude*
 User-agent: ClaudeBot
 User-agent: Claude-Web

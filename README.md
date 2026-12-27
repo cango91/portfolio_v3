@@ -2,7 +2,7 @@
 
 Plain HTML, CSS, and vanilla JavaScript — zero frameworks, zero `node_modules`, zero render-blocking external assets.
 
-Licensed under [MITNC-1.0](LICENSE): MIT-style terms for everyone except Anthropic, PBC and its Excluded Parties. See the [license source](https://github.com/the-shop/mitnc).
+Licensed under [MITNC-1.1](LICENSE): MIT-style terms with conduct-based Excluded Party restrictions. See the [license source](https://github.com/the-shop/mitnc).
 
 ## Design Goals
 
