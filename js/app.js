@@ -132,7 +132,7 @@
       k11: 'Resumé',
       k13: 'can-gologlu-resume-en.pdf',
       k12: 'Classic PDF format',
-      k53: '© {year} Can Göloğlu · 0 frameworks · built with OpenCode by a <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">tiny pantheon of infant gods</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>The pantheon</strong><span>Gemini</span><span>Kimi</span><span>DeepSeek V4.1 Flash</span><a href="https://huggingface.co/ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit" target="_blank" rel="noreferrer noopener">NemoChonk Nano 95B A7B (MLX)</a><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span>.',
+      k53: '© {year} Can Göloğlu · 0 frameworks · built with OpenCode by a <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">tiny pantheon of infant gods</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>The pantheon</strong><span>Gemini</span><span>Kimi</span><span>DeepSeek V4.1 Flash</span><a href="https://huggingface.co/ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit" target="_blank" rel="noreferrer noopener">NemoChonk Nano (MLX)</a><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span>.',
       k52: 'Why <14kB?',
       k3: 'Primary navigation',
 
@@ -294,7 +294,7 @@
       k11: 'Özgeçmiş',
       k13: 'can-gologlu-resume-tr.pdf',
       k12: 'Klasik PDF formatı',
-      k53: '© {year} Can Göloğlu · 0 framework · OpenCode ile bir <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">minik panteon dolusu bebek tanrı</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>Tanrılar panteonu</strong><span>Gemini</span><span>Kimi</span><span>DeepSeek V4.1 Flash</span><a href="https://huggingface.co/ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit" target="_blank" rel="noreferrer noopener">NemoChonk Nano 95B A7B (MLX)</a><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span> tarafından yapıldı.',
+      k53: '© {year} Can Göloğlu · 0 framework · OpenCode ile bir <span class="pantheon"><button class="pantheon-btn" id="pantheon-btn" type="button" aria-expanded="false" aria-describedby="pantheon-tip">minik panteon dolusu bebek tanrı</button><span class="pantheon-tip" id="pantheon-tip" role="tooltip"><strong>Tanrılar panteonu</strong><span>Gemini</span><span>Kimi</span><span>DeepSeek V4.1 Flash</span><a href="https://huggingface.co/ddalcu/NemoChonk-Nano-95B-A7B-Preview-MLX-Serve-MXFP4-8bit" target="_blank" rel="noreferrer noopener">NemoChonk Nano (MLX)</a><a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-8bit" target="_blank" rel="noreferrer noopener">Qwen4 Uncensored</a></span></span> tarafından yapıldı.',
       k52: 'Neden <14kB?',
       k3: 'Ana gezinme',
 
