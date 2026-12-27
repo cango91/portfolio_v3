@@ -1,5 +1,31 @@
 [
   {
+    "title": "NemoChonk fixed the engine it was running on: a human in the loop",
+    "title_tr": "NemoChonk, üzerinde çalıştığı motoru düzeltmiş: İnsan döngüde kalıyor",
+    "slug": "nemochonk-recursive-open-source",
+    "url": "notes/nemochonk-recursive-open-source/",
+    "url_tr": "notes/nemochonk-recursive-open-source/tr/",
+    "md_url": "notes/nemochonk-recursive-open-source/index.md",
+    "md_url_tr": "notes/nemochonk-recursive-open-source/tr/index.md",
+    "date": "2026-12-27",
+    "summary": "A local 95B MoE found an unclaimed mlx-serve memory bug, wrote the regression and patch, survived adversarial review, and got PR #2123 merged.",
+    "summary_tr": "Yerel 95B MoE, mlx-serve'deki daha önce talep edilmemiş bir bellek hatasını buldu, regresyon testi ve yamayı yazdı, adversarial incelemeden geçti ve PR #2123'ün birleştirilmesini sağladı.",
+    "tags": [
+      "local-llm",
+      "mlx-serve",
+      "nemochonk",
+      "open-source",
+      "agentic-systems"
+    ],
+    "project": "mlx-serve",
+    "repo": "https://github.com/ddalcu/mlx-serve/pull/2123",
+    "arxiv": "",
+    "alphaxiv": "",
+    "zenodo": "",
+    "reading_time": "7 min read",
+    "reading_time_tr": "7 dk okuma"
+  },
+  {
     "title": "No, You Can’t Have an Alpöge, We Have a Kerem at Home: The JEPA-SCORE Accident",
     "title_tr": "Arif'in Manchester'a Attığı Golü Ararken... JEPA-SCORE ve SIGReg'in sınırlarını keşfettik",
     "slug": "jepa-score-sign-inversion",

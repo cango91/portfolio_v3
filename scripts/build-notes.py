@@ -349,6 +349,8 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
             headers = split_table_row(line)
             seps = split_table_row(lines[i + 1])
             aligns = ["num" if s.endswith(":") and not s.startswith(":") else "" for s in seps]
+            ledger_headers = ("Cloud cost in the session ledger", "Oturum defterindeki bulut maliyeti")
+            table_class = ' class="ledger-table"' if any(h in ledger_headers for h in headers) else ""
             i += 2
             rows: list[list[str]] = []
             while i < n and lines[i].strip() and "|" in lines[i]:
@@ -366,7 +368,7 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
                 )
                 trs.append(f"<tr>{tds}</tr>")
             out.append(
-                '<div class="tbl-wrap"><table><thead><tr>'
+                '<div class="tbl-wrap"><table' + table_class + '><thead><tr>'
                 + ths
                 + "</tr></thead><tbody>"
                 + "".join(trs)
@@ -459,6 +461,11 @@ def build_article_html(
     lang: str = "en",
 ) -> str:
     is_tr = lang == "tr"
+    ledger_css = (
+        "\n.prose .ledger-table td.num{white-space:normal;text-align:left}"
+        if 'class="ledger-table"' in body_html
+        else ""
+    )
     slug = note["slug"]
     title = note["title"]
     summary = note["summary"]
@@ -580,7 +587,7 @@ def build_article_html(
 <title>{html.escape(title)} — Can Göloğlu</title>
 <style>
 {SHARED_CSS}
-{ARTICLE_EXTRA_CSS}
+{ARTICLE_EXTRA_CSS}{ledger_css}
 </style>
 </head>
 <body>
