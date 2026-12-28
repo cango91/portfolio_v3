@@ -24,4 +24,4 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 The homepage keeps its active language in the address bar as `?lang=en` or `?lang=tr`. A valid query parameter takes precedence over the saved language and browser locale, so shared links reopen in the selected language. Other query parameters and the hash are preserved when switching languages.
 
-The homepage's local JavaScript URLs carry a `?v=20261228.1` release stamp. Bump that stamp when deploying JavaScript changes so returning visitors do not keep cached copies.
+The homepage's local JavaScript URLs carry a `?v=20261228.2` release stamp. Bump that stamp when deploying JavaScript changes so returning visitors do not keep cached copies.

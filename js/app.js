@@ -368,6 +368,7 @@ uiStyle.textContent = `[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface
 .tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
 .tag.merged{background:rgba(130,80,223,.18);border-color:rgba(163,113,247,.45);color:#a371f7}
 .tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+[data-theme="light"] .tag.r{color:#c2185b}[data-theme="light"] .tag.a{color:#8a5a00}
 .era-n{font:700 .74rem/1 var(--mono);color:var(--crimson);margin-bottom:.45rem;display:block;background-image:var(--role-gradient);-webkit-background-clip:text;background-clip:text}
 .era-n .m,.era-n .d,.era-n .p,.era-n .t{color:inherit;font-weight:inherit;background:none}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.era-n{color:transparent}}
@@ -380,6 +381,7 @@ uiStyle.textContent = `[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface
 .pcard.hide{display:none}
 .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
 .pcard .plinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem;font:600 .77rem/1 var(--mono);align-items:center}
+.pcard .plinks a,.pcard .plinks button{display:inline-flex;align-items:center;min-height:2.75rem}
 .pcard .plinks button{background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .55rem;border-radius:6px;font:inherit;cursor:pointer}
 .pcard .plinks button:hover{border-color:var(--cyan);color:var(--cyan)}
 footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
