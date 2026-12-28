@@ -389,8 +389,10 @@ footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted)
 @media(max-width:560px){.origin{grid-template-columns:minmax(0,1fr)}.avatar{width:112px;height:112px}}`;
 document.head.appendChild(uiStyle);
 document.documentElement.classList.add('ui');
-let lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
-if (!I18N[lang]) lang = 'en';
+const queryLang = new URLSearchParams(window.location.search).get('lang');
+const savedLang = localStorage.getItem('lang');
+const validLang = (value) => value === 'en' || value === 'tr';
+let lang = validLang(queryLang) ? queryLang : validLang(savedLang) ? savedLang : (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
 // Whisper oracle: draw from a shuffled deck (Fisher–Yates) so each visit
 // starts on a random gag and every unique phrase appears exactly once per
 // pass, in uniformly random order, with no repeats until the deck is spent.
@@ -472,8 +474,12 @@ function fmtDynamic(str, l) {
 return str.replace('{ago}', yearsAgoPhrase(l)).replace('{year}', String(NOW_YEAR));
 }
 function applyLang(next) {
+if (!validLang(next)) return;
 lang = next;
 localStorage.setItem('lang', lang);
+const url = new URL(window.location.href);
+url.searchParams.set('lang', lang);
+window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
 root.lang = lang;
 const dict = I18N[lang];
 if (dict.page_title) document.title = dict.page_title;
